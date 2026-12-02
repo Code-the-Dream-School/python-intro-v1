@@ -1,234 +1,343 @@
 # Connecting API Data to Dicts and Lists
-
+ 
 **Objective**: By the end of this lesson, you will be able to:
   * Navigate nested JSON structures by chaining key lookups
   * Extract specific fields from a raw API response
   * Build a clean list of dicts from API data using a loop
   * Handle missing keys safely using `.get()`
   * Write a reusable function that fetches and returns structured data
-
 ---
-
+ 
+## Before You Start: Get an API Key
+ 
+This lesson uses the [REST Countries API](https://restcountries.com/). The API requires an **API key**: a private string that identifies you when you make a request.
+ 
+1. Create a free account at [restcountries.com/sign-up](https://restcountries.com/sign-up). The free plan does not require a credit card.
+2. Copy your API key from your account's **API Keys** page.
+3. Store the key in an environment variable called `REST_COUNTRIES_API_KEY`, so you do not have to type it into your code.
+On macOS or Linux:
+ 
+```bash
+export REST_COUNTRIES_API_KEY="paste-your-key-here"
+```
+ 
+On Windows (PowerShell):
+ 
+```powershell
+$env:REST_COUNTRIES_API_KEY="paste-your-key-here"
+```
+ 
+These commands set the variable only for the current terminal window. If you open a new terminal, run the command again.
+ 
+**Keep your key private.** Do not paste it directly into a `.py` file, and do not commit it to GitHub. Anyone who has your key can use your account's request limit. If your key is ever exposed, delete it on the API Keys page and create a new one.
+ 
+In Python, you read the key from the environment like this:
+ 
+```python
+import os
+ 
+api_key = os.environ.get("REST_COUNTRIES_API_KEY")
+```
+ 
+You send the key with each request in a **header** called `Authorization`:
+ 
+```python
+headers = {"Authorization": f"Bearer {api_key}"}
+```
+ 
+The word `Bearer` followed by a space is required. It tells the server what kind of key you are sending.
+ 
+---
+ 
 ## Navigating Nested JSON
-
-A real API response is rarely a flat dictionary. Most responses are **nested** — dicts containing lists containing more dicts. Learning to trace through this structure is the main challenge of working with APIs.
-
-Here's a simplified version of what one entry looks like from the [REST Countries API](https://restcountries.com/):
-
+ 
+A real API response is rarely a flat dictionary. Most responses are **nested**: dicts containing lists containing more dicts. Learning to trace through this structure is the main challenge of working with APIs.
+ 
+Here is a simplified version of what one country entry looks like in the REST Countries API (the real entry has many more keys):
+ 
 ```json
 {
-  "name": {
+  "names": {
     "common": "Finland",
     "official": "Republic of Finland"
   },
-  "capital": ["Helsinki"],
+  "capitals": [
+    { "name": "Helsinki" }
+  ],
   "region": "Europe",
   "population": 5530719
 }
 ```
-
+ 
 Notice:
-- `"name"` is itself a dict with multiple keys — it's nested one level deep
-- `"capital"` is a **list** (some countries have multiple capitals)
-- `"region"` and `"population"` are flat values you can access directly
-
-If Python stored one of these entries in a variable called `country`, here's how you'd reach each field:
-
+- `"names"` is itself a dict with multiple keys. It is nested one level deep.
+- `"capitals"` is a **list** (some countries have more than one capital). Each item in the list is a **dict**, and the city name is stored under the key `"name"`.
+- `"region"` and `"population"` are flat values you can access directly.
+If Python stored one of these entries in a variable called `country`, here is how you would reach each field:
+ 
 ```python
-country["name"]["common"]     # "Finland"  — access the nested dict, then the key
-country["name"]["official"]   # "Republic of Finland"
-country["capital"][0]         # "Helsinki"  — capital is a list, take index 0
-country["region"]             # "Europe"
-country["population"]         # 5530719
+country["names"]["common"]        # "Finland"  — access the nested dict, then the key
+country["names"]["official"]      # "Republic of Finland"
+country["capitals"][0]["name"]    # "Helsinki" — capitals is a list: take index 0, then the "name" key
+country["region"]                 # "Europe"
+country["population"]             # 5530719
 ```
-
+ 
+The capital lookup has three steps. Read it from left to right:
+ 
+1. `country["capitals"]` gives you the list of capitals.
+2. `[0]` gives you the first item in that list, which is a dict.
+3. `["name"]` gives you the city name from that dict.
 When you encounter a new API response, **slow down and trace the structure before writing code**. Ask yourself: *is this value a dict, a list, or a plain value? What keys or indices do I need to get where I'm going?*
-
+ 
 ---
-
+ 
 ## Extracting Fields from a Response
-
-Once you understand the structure, extracting the fields you need is straightforward. Here's how you fetch a list of European countries and look at the raw response:
-
+ 
+Once you understand the structure, extracting the fields you need is straightforward. Here is how you fetch a list of European countries and look at the raw response:
+ 
 ```python
+import os
 import requests
-
+ 
+api_key = os.environ.get("REST_COUNTRIES_API_KEY")
+ 
 response = requests.get(
-    "https://restcountries.com/v3.1/region/europe",
-    params={"fields": "name,capital,region,population"}
+    "https://api.restcountries.com/countries/v5/region/Europe",
+    headers={"Authorization": f"Bearer {api_key}"},
+    params={
+        "response_fields": "names.common,names.official,capitals,region,population",
+        "limit": 100
+    }
 )
 response.raise_for_status()
-countries = response.json()   # countries is a list of dicts
-
+result = response.json()          # result is a dict, not a list
+ 
+print(type(result))               # <class 'dict'>
+print(result.keys())              # dict_keys(['data'])
+```
+ 
+The full response is a **dict**. The list of countries is two levels down, inside `"data"` and then `"objects"`. The overall shape looks like this:
+ 
+```json
+{
+  "data": {
+    "objects": [
+      { "names": { "common": "Albania", ... }, ... },
+      { "names": { "common": "Andorra", ... }, ... },
+      ...
+    ],
+    "meta": {
+      "total": ...,
+      "count": ...,
+      "limit": 100,
+      "offset": 0,
+      "more": false
+    }
+  }
+}
+```
+ 
+So to get the list of countries, you chain two key lookups:
+ 
+```python
+countries = result["data"]["objects"]   # countries is a list of dicts
+ 
 print(type(countries))        # <class 'list'>
-print(len(countries))         # 44 (number of countries returned)
+print(len(countries))         # the number of countries returned
 print(countries[0])           # the first country dict, raw from the API
 ```
-
-The full response is a **list**, so `countries[0]` gives you the first item — one country dict in its raw nested form.
-
+ 
+A few notes about the request parameters:
+ 
+- `response_fields` tells the API to send back only the fields you list. Without it, each country includes 90+ fields.
+- `limit` controls how many countries come back in one response. The API sends **25 by default**, so without `limit` you would only get the first 25 European countries. On the free plan, the maximum is 100.
+- The `"meta"` dict describes the results. If `"more"` is `true`, there are more results than fit in this response. You do not need to handle this case in this lesson, because 100 is enough for all European countries.
 ---
-
+ 
 ## Building a Clean List of Dicts
-
-Raw API data often contains more fields than you need and can be awkward to work with (like that nested `"name"` dict or the `"capital"` list). A common pattern is to **transform** the raw data into a cleaner, flatter structure before using it elsewhere in your program:
-
+ 
+Raw API data often contains more fields than you need and can be awkward to work with (like the nested `"names"` dict or the `"capitals"` list of dicts). A common pattern is to **transform** the raw data into a cleaner, flatter structure before using it elsewhere in your program:
+ 
 ```python
 cleaned = []
-
+ 
 for country in countries:
+    capital_list = country.get("capitals")
     cleaned.append({
-        "name": country["name"]["common"],
-        "capital": country["capital"][0] if country.get("capital") else "N/A",
+        "name": country["names"]["common"],
+        "capital": capital_list[0]["name"] if capital_list else "N/A",
         "region": country["region"],
         "population": country["population"]
     })
-
+ 
 print(cleaned[0])
-# Output: {'name': 'Finland', 'capital': 'Helsinki', 'region': 'Europe', 'population': 5530719}
+# Output (the population number will be the current value from the API):
+# {'name': 'Albania', 'capital': 'Tirana', 'region': 'Europe', 'population': ...}
 ```
-
-Now `cleaned` is a list of flat, consistent dicts. Notice how similar this is to the list-of-dicts you built when parsing CSV files in Week 7 — the pattern shows up everywhere data comes from an external source.
-
+ 
+Now `cleaned` is a list of flat, consistent dicts. Notice how similar this is to the list-of-dicts you built when parsing CSV files in Week 7. The same pattern appears whenever data comes from an external source.
+ 
 ---
-
+ 
 ## Handling Missing Data with `.get()`
-
-Not every country in the API response has a capital. Some territories have no capital city, so the `"capital"` key is absent entirely. Accessing a missing key with `country["capital"]` raises a `KeyError` and crashes your program.
-
+ 
+Not every place in the API has a capital. Some territories have no capital city, so the `"capitals"` key may be missing or the list may be empty. Accessing a missing key with `country["capitals"]` raises a `KeyError` and crashes your program.
+ 
 `.get()` provides a safe alternative:
-
+ 
 ```python
-# Risky — raises KeyError if "capital" is missing
-capital = country["capital"][0]
-
-# Safe — returns None if "capital" is missing, then we handle it
-capital_list = country.get("capital")
-capital = capital_list[0] if capital_list else "N/A"
+# Risky — raises KeyError if "capitals" is missing
+capital = country["capitals"][0]["name"]
+ 
+# Safe — returns None if "capitals" is missing, then we handle it
+capital_list = country.get("capitals")
+capital = capital_list[0]["name"] if capital_list else "N/A"
 ```
-
-The second version reads as: *"if the country has a capital list and it's not empty, take the first item; otherwise use 'N/A'."*
-
+ 
+The second version reads as: *"if the country has a capitals list and it is not empty, take the name of the first item; otherwise use 'N/A'."*
+ 
 You can write this as a one-liner:
-
+ 
 ```python
-capital = country["capital"][0] if country.get("capital") else "N/A"
+capital = country["capitals"][0]["name"] if country.get("capitals") else "N/A"
 ```
-
-Whenever you're pulling data out of an API response, ask: *could this key be missing?* If there's any chance it could be, use `.get()`.
-
+ 
+Whenever you are pulling data out of an API response, ask: *could this key be missing?* If there is any chance it could be, use `.get()`.
+ 
 ---
-
+ 
 ### AI Prompt: Scaffold Removal
-
+ 
 Before moving on, try this on your own.
-
+ 
 Write a function called `largest_by_population` that takes a list of country dicts in the cleaned format (with keys `"name"`, `"capital"`, `"region"`, `"population"`) and returns the **name** of the most populated country.
-
+ 
 1. Try writing it without help first.
 2. If you're stuck, open your preferred AI chatbot:
    - *"I'm writing a Python function that finds the country with the highest population from a list of dicts. Each dict has keys 'name', 'capital', 'region', 'population'. Can you give me 3 hints without giving me the answer?"*
    - *"I wrote this function: [paste your code]. What's wrong with it? Point me to the concept I should review instead of just fixing it."*
-
 ---
-
+ 
 ## Wrapping It in a Function
-
+ 
 Once the fetch-and-clean logic is working, put it in a function. A function that makes a request and returns structured data is the core building block of the final project:
-
+ 
 ```python
+import os
 import requests
-
+ 
 def fetch_european_countries():
-    url = "https://restcountries.com/v3.1/region/europe"
-    params = {"fields": "name,capital,region,population"}
-
+    api_key = os.environ.get("REST_COUNTRIES_API_KEY")
+    if not api_key:
+        print("Error: the REST_COUNTRIES_API_KEY environment variable is not set.")
+        return []
+ 
+    url = "https://api.restcountries.com/countries/v5/region/Europe"
+    headers = {"Authorization": f"Bearer {api_key}"}
+    params = {
+        "response_fields": "names.common,capitals,region,population",
+        "limit": 100
+    }
+ 
     try:
-        response = requests.get(url, params=params)
+        response = requests.get(url, headers=headers, params=params)
         response.raise_for_status()
-        countries = response.json()
+        countries = response.json()["data"]["objects"]
     except requests.exceptions.RequestException as e:
         print(f"Error fetching data: {e}")
         return []
-
+ 
     cleaned = []
     for country in countries:
-        capital_list = country.get("capital")
+        capital_list = country.get("capitals")
         cleaned.append({
-            "name": country["name"]["common"],
-            "capital": capital_list[0] if capital_list else "N/A",
+            "name": country["names"]["common"],
+            "capital": capital_list[0]["name"] if capital_list else "N/A",
             "region": country["region"],
             "population": country["population"]
         })
-
+ 
     return cleaned
 ```
-
+ 
 This function:
+- Checks that the API key is set before making a request
 - Makes the request inside a `try/except` block
 - Returns an empty list if something goes wrong (so the caller doesn't crash)
 - Transforms the raw data before returning it
 - Has a clear, predictable return type: a list of dicts with consistent keys
-
-You can now call it from anywhere in your program without thinking about HTTP details:
-
+If your API key is wrong or expired, the server responds with an error status code. `raise_for_status()` turns that into an exception, and the `except` block prints it. If you see an error that mentions `401` or `403`, check your API key first.
+ 
+You can now call the function from anywhere in your program without thinking about HTTP details:
+ 
 ```python
 countries = fetch_european_countries()
 print(f"Found {len(countries)} countries")
 ```
-
-This separation — network logic in one function, display logic somewhere else — is what makes programs maintainable. It also directly mirrors how the final project is structured.
-
+ 
+This separation (network logic in one function, display logic somewhere else) is what makes programs maintainable. It also directly mirrors how the final project is structured.
+ 
 ---
-
+ 
 ## Putting It All Together
-
-Here's a complete script that fetches data, cleans it, and prints a formatted summary. This is the same structure you'll use for the assignment mini-project and the final project:
-
+ 
+Here is a complete script that fetches data, cleans it, and prints a formatted summary. This is the same structure you'll use for the assignment mini-project and the final project:
+ 
 ```python
+import os
 import requests
-
-
+ 
+ 
 def fetch_european_countries():
-    url = "https://restcountries.com/v3.1/region/europe"
-    params = {"fields": "name,capital,region,population"}
-
+    api_key = os.environ.get("REST_COUNTRIES_API_KEY")
+    if not api_key:
+        print("Error: the REST_COUNTRIES_API_KEY environment variable is not set.")
+        return []
+ 
+    url = "https://api.restcountries.com/countries/v5/region/Europe"
+    headers = {"Authorization": f"Bearer {api_key}"}
+    params = {
+        "response_fields": "names.common,capitals,region,population",
+        "limit": 100
+    }
+ 
     try:
-        response = requests.get(url, params=params)
+        response = requests.get(url, headers=headers, params=params)
         response.raise_for_status()
-        countries = response.json()
+        countries = response.json()["data"]["objects"]
     except requests.exceptions.RequestException as e:
         print(f"Error fetching data: {e}")
         return []
-
+ 
     cleaned = []
     for country in countries:
-        capital_list = country.get("capital")
+        capital_list = country.get("capitals")
         cleaned.append({
-            "name": country["name"]["common"],
-            "capital": capital_list[0] if capital_list else "N/A",
+            "name": country["names"]["common"],
+            "capital": capital_list[0]["name"] if capital_list else "N/A",
             "region": country["region"],
             "population": country["population"]
         })
-
+ 
     return cleaned
-
-
+ 
+ 
 def print_summary(countries):
     print(f"\n{'Country':<20} {'Capital':<20} {'Population':>15}")
     print("-" * 56)
     sorted_countries = sorted(countries, key=lambda c: c["population"], reverse=True)
     for c in sorted_countries[:10]:
         print(f"{c['name']:<20} {c['capital']:<20} {c['population']:>15,}")
-
-
+ 
+ 
 if __name__ == "__main__":
     countries = fetch_european_countries()
     if countries:
         print_summary(countries)
 ```
-
-Sample output:
+ 
+Sample output (the API updates population data regularly, so your numbers will be different):
 ```
 Country              Capital              Population
 --------------------------------------------------------
@@ -239,75 +348,77 @@ United Kingdom       London                67,215,293
 Italy                Rome                  59,037,798
 ...
 ```
-
+ 
 Notice the two separate functions: one that knows how to fetch and parse data, and one that knows how to display it. This division of responsibility makes each piece easier to test, debug, and reuse.
-
+ 
 ---
-
+ 
 ## Videos & Further Practice
-
+ 
 **"Working with JSON Data using the json Module"** (Corey Schafer)
-
+ 
 [Watch the video](https://youtu.be/9N6a-VLBa2I?si=Zad1rg7c-F9i5hqq) — covers JSON parsing, reading and writing JSON, and working with nested structures in Python.
-
+ 
 **"Python API Tutorial: Getting Started with APIs"** (Dataquest)
-
+ 
 [Watch the video](https://youtu.be/Na8h09Goovk?si=vqnwf73rxQRKAWG1) — a practical walkthrough of fetching and parsing real API data, including nested JSON navigation.
-
+ 
 ---
-
+ 
 ## Check for Understanding
-
+ 
 **Question 1:** A country dict from the REST Countries API looks like this:
-
+ 
 ```python
-{"name": {"common": "Germany"}, "capital": ["Berlin"], "region": "Europe"}
+{"names": {"common": "Germany"}, "capitals": [{"name": "Berlin"}], "region": "Europe"}
 ```
-
+ 
 How do you access the string `"Germany"`?
-
-* A) `country["name"]`
-* B) `country["name"]["common"]`
-* C) `country["name"][0]`
+ 
+* A) `country["names"]`
+* B) `country["names"]["common"]`
+* C) `country["names"][0]`
 * D) `country["common"]`
-
 <details>
 <summary>Answer</summary>
-
-**B) `country["name"]["common"]`** — `country["name"]` returns the inner dict `{"common": "Germany"}`. You then access `"common"` on that dict to get the string. `country["name"][0]` would try to use integer index `0` on a dict, which raises a `KeyError`.
-
+**B) `country["names"]["common"]`** — `country["names"]` returns the inner dict `{"common": "Germany"}`. You then access `"common"` on that dict to get the string. `country["names"][0]` would try to use the integer `0` as a key in a dict, which raises a `KeyError`.
+ 
 </details>
-
-**Question 2:** You want to safely access the `"nickname"` key from a dict that might not have it. Which options are safe?
-
+**Question 2:** Using the same country dict from Question 1, how do you access the string `"Berlin"`?
+ 
+* A) `country["capitals"]["name"]`
+* B) `country["capitals"][0]`
+* C) `country["capitals"][0]["name"]`
+* D) `country["name"][0]["capitals"]`
+<details>
+<summary>Answer</summary>
+**C) `country["capitals"][0]["name"]`** — `country["capitals"]` is a list, so you use `[0]` to get the first item. That item is a dict, so you use `["name"]` to get the city name. Option B stops one step too early: it returns the dict `{"name": "Berlin"}`, not the string. Option A raises a `TypeError`, because you cannot use a string key on a list.
+ 
+</details>
+**Question 3:** You want to safely access the `"nickname"` key from a dict that might not have it. Which options are safe?
+ 
 * A) `data["nickname"]`
 * B) `data.get("nickname")`
 * C) `data.get("nickname", "Unknown")`
 * D) Both B and C are safe
-
 <details>
 <summary>Answer</summary>
-
 **D) Both B and C are safe** — `.get("nickname")` returns `None` if the key is missing (no `KeyError`). `.get("nickname", "Unknown")` returns `"Unknown"` as the default. Both avoid crashing. Direct access with `data["nickname"]` will raise a `KeyError` if the key doesn't exist.
-
+ 
 </details>
-
-**Question 3:** You call `response.json()` on a REST Countries API response and get a list of 250 dicts. What expression gives you the `"region"` of the first country?
-
-* A) `response.json()["region"]`
-* B) `response.json()[0]["region"]`
-* C) `response.json()["0"]["region"]`
-* D) `response.json().region`
-
+**Question 4:** You call `response.json()` on a REST Countries API response. The list of countries is inside `"data"`, then `"objects"`. What expression gives you the `"region"` of the first country?
+ 
+* A) `response.json()[0]["region"]`
+* B) `response.json()["objects"][0]["region"]`
+* C) `response.json()["data"]["objects"][0]["region"]`
+* D) `response.json()["data"][0]["region"]`
 <details>
 <summary>Answer</summary>
-
-**B) `response.json()[0]["region"]`** — The response is a list, so you index it with `[0]` to get the first dict, then `["region"]` to access the field. It's often cleaner to store the parsed list first: `countries = response.json()`, then `countries[0]["region"]`.
-
+**C) `response.json()["data"]["objects"][0]["region"]`** — The response is a dict. `["data"]` gives you the inner dict, `["objects"]` gives you the list of countries, `[0]` gives you the first country dict, and `["region"]` gives you the field. It is often cleaner to store the list first: `countries = response.json()["data"]["objects"]`, then `countries[0]["region"]`.
+ 
 </details>
-
-**Question 4:** What does the following function return if the network request raises a `RequestException`?
-
+**Question 5:** What does the following function return if the network request raises a `RequestException`?
+ 
 ```python
 def fetch_data():
     try:
@@ -317,44 +428,40 @@ def fetch_data():
     except requests.exceptions.RequestException:
         return []
 ```
-
+ 
 * A) `None`
 * B) `{}`
 * C) `[]`
 * D) It re-raises the exception
-
 <details>
 <summary>Answer</summary>
-
 **C) `[]`** — When a `RequestException` occurs, the `except` block runs and returns an empty list. This is a deliberate design choice: the caller gets back an empty list instead of a crash, and can check `if data:` before using the result.
-
+ 
 </details>
-
-**Question 5:** You're building a list of dicts from an API response. What is wrong with this code?
-
+**Question 6:** You're building a list of dicts from an API response. What is wrong with this code?
+ 
 ```python
 result = []
 for item in api_data:
     result = {"name": item["name"], "count": item["count"]}
 ```
-
+ 
 * A) `api_data` should be parsed with `.json()` first
 * B) `result` is being overwritten on each iteration instead of appended to
 * C) The dict keys should be integers, not strings
 * D) Nothing — the code is correct
-
 <details>
 <summary>Answer</summary>
-
 **B) `result` is being overwritten on each iteration instead of appended to** — `result = {...}` replaces the variable each time through the loop, so you end up with only the last item. The fix is `result.append({...})` to add each dict to the list.
-
+ 
 </details>
-
 ---
-
+ 
 ## Further Reading
-
+ 
 - [requests Documentation — JSON Response Content](https://requests.readthedocs.io/en/latest/user/quickstart/#json-response-content)
-- [REST Countries API Documentation](https://restcountries.com/)
+- [requests Documentation — Custom Headers](https://requests.readthedocs.io/en/latest/user/quickstart/#custom-headers)
+- [REST Countries API Documentation](https://restcountries.com/docs/countries)
 - [W3Schools — Python JSON](https://www.w3schools.com/python/python_json.asp)
 - [Real Python — Working with JSON Data in Python](https://realpython.com/python-json/)
+ 
