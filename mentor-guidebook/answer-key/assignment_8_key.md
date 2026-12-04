@@ -3,52 +3,71 @@
 ## File Setup
 
 - Forked `python-intro-homework` repo → `assignment-8` branch off `main` → work in `week-8/assignment-8/`.
-- Files expected: `warmup1.py`, `warmup2.py`, `warmup3.py`, `warmup4.py`, `mini_project.py` (plus `requirements.txt`).
+- Files expected: `read_first.txt`, `warmup1.py`, `warmup2.py`, `warmup3.py`, `test_warmup1.py`, `mini_project.py`. A practice file for Read First Task A may or may not be present; either is fine.
+- Changes from the previous version: "Validate Numeric Input" was removed (it repeated Week 5's input-validation warmup). The `requests` virtual-environment warmup became "Install `pytest`", which installs from the homework repo's `requirements.txt` (Week 9 still installs `requests` itself). Safe Division is now a function, so Warmup 4 can test it with `pytest`.
 - **URL1** = PR link (`assignment-8` → `main`, into their own fork); URL2 = video (not assessed).
 
 ---
 
-## Warmup 1: Validate Numeric Input (`warmup1.py`) — **Objective**
+## Read First — Task A: The program that never complains — **Graded on the explanations, fix, and judgment**
 
-Loop asking for input; catch `ValueError` from `float()`/`int()`, reprint prompt; break on success.
+Real output: `Total: 21.25` (Alice 12.50 + Bob 8.75).
 
-Expected output:
+**Rows not counted:**
+- Cleo: `"abc"` cannot be converted, so `float()` raises `ValueError`. This is the bad input the programmer expected.
+- Dev: the key is misspelled `"ammount"`, so `row["amount"]` raises `KeyError`. This is a bug in the data that someone needs to know about.
+
+**Fix:**
+
+```python
+        except ValueError:
+            print("Skipping", row["name"], "- amount is not a number")
 ```
-Enter a number: hello
-That's not a valid number. Try again.
-Enter a number: abc
-That's not a valid number. Try again.
-Enter a number: 42
-You entered: 42.0
-```
 
-**Correct if:** `try`/`except ValueError` wraps the conversion; invalid input reprompts instead of crashing; a valid number is printed and the loop stops. (`42.0` implies `float()` — `int()` printing `42` is also acceptable.)
-**Common miss:** conversion left outside the `try`; bare `except:` or `except Exception:` instead of `ValueError`; no loop (only one retry); `input` itself inside the `except`.
+The fixed program prints `Skipping Cleo - amount is not a number`, then stops with `KeyError: 'amount'` on Dev's row.
+
+**Judgment (question 5):** there is no single right answer, but a strong answer says the crash is more useful: the original program printed a wrong total with total confidence, and nobody would know Dev's 20.00 was missing. The crash points straight at the misspelled key. Students who argue "the crash is worse for the user" should also see that the silent total was wrong. This is the course's first judgment call, so reward clear reasoning more than the side chosen.
+**Common misses:** naming only Cleo (missing the typo); fixing the typo in the data instead of changing the `except` block (that fixes this data but not the hidden-error problem).
+
+## Read First — Task B: Read a test report — **Objective**
+
+1. 1 passed, 1 failed.
+2. `test_twenty_percent_off`.
+3. Returned `49.8`; expected `40`.
+4. The bug is in `discount.py`. 20% off a price of 50 is 40, so the test's expected value is right and the function's result is wrong.
+5. `apply_discount(50, 0)` computes `50 - 0 / 100`, which is 50, so the wrong formula gives the right answer when the percent is 0.
+6. `return price - price * percent / 100` (or `return price * (1 - percent / 100)`).
+
+**Common misses:** reading `assert 49.8 == 40` backwards (the left side is what the code returned); blaming the test.
 
 ---
 
-## Warmup 2: Safe Division (`warmup2.py`) — **Objective**
+## Warmup 1: Safe Division Function (`warmup1.py`) — **Objective**
 
-Read two numbers, divide, catch `ZeroDivisionError`.
+```python
+def safe_divide(numerator, denominator):
+    try:
+        return numerator / denominator
+    except ZeroDivisionError:
+        return None
 
-Expected output:
-```
-Enter the numerator: 10
-Enter the denominator: 0
-Can't divide by zero — please try a non-zero denominator.
-```
-```
-Enter the numerator: 10
-Enter the denominator: 4
-10.0 ÷ 4.0 = 2.5
+
+if __name__ == "__main__":
+    a = float(input("Enter the numerator: "))
+    b = float(input("Enter the denominator: "))
+    result = safe_divide(a, b)
+    if result is None:
+        print("Can't divide by zero — please try a non-zero denominator.")
+    else:
+        print(f"{a} ÷ {b} = {result}")
 ```
 
-**Correct if:** division wrapped in `try`/`except ZeroDivisionError`; zero denominator prints a friendly message instead of a traceback; valid case prints the quotient.
-**Common miss:** catching the wrong/overly broad exception; message wording differs (fine — judge behavior, not text); crashes on non-numeric input (not required to handle, but a `ValueError` guard is a plus, not a penalty).
+**Correct if:** `safe_divide` catches `ZeroDivisionError` inside the function and returns `None`; the `input()` lines are inside the `if __name__ == "__main__":` block.
+**Common misses:** printing the message inside `safe_divide` instead of returning `None` (Warmup 4's failure-path test then has nothing to check); `input()` at the top level, which makes `pytest` fail with `OSError: pytest: reading from stdin while output is captured!` in Warmup 4.
 
 ---
 
-## Warmup 3: Handle a Missing File (`warmup3.py`) — **Objective**
+## Warmup 2: Handle a Missing File (`warmup2.py`) — **Objective**
 
 Attempt to open `../data/missing.txt`; catch `FileNotFoundError`.
 
@@ -62,19 +81,43 @@ Error: "missing.txt" was not found. Please check the file path and try again.
 
 ---
 
-## Warmup 4: Virtual Environment Setup (`warmup4.py`) — **hybrid (Objective output / Subjective setup)**
+## Warmup 3: Install `pytest` (`warmup3.py`) — **hybrid (Objective output / Subjective setup)**
 
-Create a venv, `pip install requests`, `pip freeze > requirements.txt`, import `requests`, print its version. `requirements.txt` contents pasted as a top comment.
+Activate the venv, run `pip install -r requirements.txt` from the top of the homework repo, then paste `pytest --version` and `pip freeze` output as comments in a script that prints `pytest.__version__`.
 
-Expected output (version will vary by install date):
+Expected output (version depends on the pin in the homework repo's `requirements.txt`, currently `pytest==8.3.4`):
+
 ```
-requests version: 2.31.0
+pytest version: 8.3.4
 ```
 
-**Correct if:** script imports `requests` and prints `requests.__version__`; a `requirements.txt` comment block is present and includes `requests` plus its transitive deps (`certifi`, `charset-normalizer`, `idna`, `urllib3`). Exact version numbers will differ from the sample — do not penalize newer versions.
-**Common miss:** hardcoding the version string instead of reading `requests.__version__`; `requirements.txt` missing or lacking the dependency pins; committing the `.venv/` folder into the PR (should be gitignored).
+**Correct if:** the script imports `pytest` and prints `pytest.__version__`; the pasted `pip freeze` output includes `pytest` and its dependencies (`iniconfig`, `packaging`, `pluggy`).
+**Common misses:** hardcoding the version string; `pip freeze` output without `pytest` (installed outside the active venv); committing the `.venv/` folder.
+**Env gotchas:** the venv from Week 2 lives in the student's `working/` folder, not inside the homework repo. That is fine: an active venv stays active when they `cd` into the homework repo. `command not found: pytest` almost always means the venv is not active.
 
-**Env gotchas:** the printed version must match the pin in their `requirements.txt`; a mismatch suggests they froze before installing or ran outside the activated venv. A `requirements.txt` with only `requests==...` (no transitive deps) means `pip freeze` wasn't actually used.
+---
+
+## Warmup 4: Test Your Safe Division Function (`test_warmup1.py`) — **Objective**
+
+```python
+# 3 passed in 0.01s
+from warmup1 import safe_divide
+
+
+def test_whole_number_result():
+    assert safe_divide(10, 2) == 5
+
+
+def test_decimal_result():
+    assert safe_divide(10, 4) == 2.5
+
+
+def test_divide_by_zero_returns_none():
+    assert safe_divide(10, 0) is None
+```
+
+**Correct if:** at least three `test_` functions, at least two on the success path (one with a non-whole result), at least one checking that a zero denominator returns `None`, and a pasted summary with no failures.
+**Common misses:** a file named `warmup1_test.py` or functions without the `test_` prefix (`no tests ran`); `ModuleNotFoundError` from running `pytest` in a different folder than `warmup1.py`; the `OSError` from top-level `input()` (see Warmup 1).
 
 ---
 
