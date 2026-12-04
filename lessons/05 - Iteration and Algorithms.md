@@ -12,6 +12,7 @@ This week, I can...
 * Write a list comprehension and explain when to use one instead of a loop.
 * Implement a linear search and explain how binary search works conceptually.
 * Identify and fix common loop bugs: off-by-one errors, infinite loops, and incorrect accumulator logic.
+* Trace a loop by hand with a trace table, and find loop bugs that do not cause an error message.
 
 ## Topics
 
