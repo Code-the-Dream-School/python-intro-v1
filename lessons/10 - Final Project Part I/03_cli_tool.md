@@ -244,6 +244,8 @@ def main():
 
 This is the outline, your `main()` will look different depending on your API and which interaction pattern you chose. The important thing is that each function does one job: `fetch_data()` fetches, `process_data()` transforms, `display_results()` prints. `main()` calls them in order and handles the user input in between.
 
+> **Tip:** Put your filter, lookup, or comparison logic in its own function, such as `filter_by_region(records, region)`, that takes the records and the user's query and returns the results. `main()` still asks for the input, then calls the function. A function that does not call `input()` is easy to test: add a test to `test_main.py` that passes in a few sample records and a query, and checks the results.
+
 > **Note:** If you add a second interaction (for example, a menu that lets the user choose between filter, lookup, or compare), that logic lives in `main()` too. A `while True` loop with a menu and a `break` condition is a common pattern for this.
 
 ---
