@@ -15,6 +15,68 @@ The PR URL should look like `github.com/your-username/python-intro-homework/pull
 
 ---
 
+## Read First: Functions That Do Not Do What They Seem To
+
+This week you will read two short functions with bugs, and you will write your first test. Both programs run, but neither gives the result the programmer wanted.
+
+Write your answers in a plain text file named `read_first.txt` in your `assignment-6/` folder. To run the code, copy it into a new practice file in the same folder. You do not need to submit the practice file.
+
+### Task A: Print or return?
+
+This function should calculate an average so the program can use it. Copy it exactly as written:
+
+```python
+def average(numbers):
+    total = 0
+    for n in numbers:
+        total += n
+    print(total / len(numbers))
+
+result = average([80, 90, 70])
+print("The average is", result)
+```
+
+Do not run it yet.
+
+1. **Predict.** What will the program print?
+2. **Run.** Run the program and write the real output.
+3. **Explain.** Why does the last line print `None`, when the function clearly calculated the average?
+4. **Test.** Add this line to the bottom of your practice file and run it again:
+
+   ```python
+   assert average([80, 90, 70]) == 80.0
+   ```
+
+   Paste the last line of the error message. Explain in one sentence why this test fails.
+5. **Fix.** Change one line in the function so that the test passes. Write the corrected line, and run the file again to check that the `AssertionError` is gone.
+
+### Task B: Why does the level not go up?
+
+This program should raise a player's level by 1 each time `level_up` is called. Copy it exactly as written:
+
+```python
+level = 1
+
+def level_up(level):
+    level = level + 1
+    print("Level up! You are now level", level)
+
+level_up(level)
+level_up(level)
+print("Final level:", level)
+```
+
+Do not run it yet.
+
+1. **Predict.** What will each of the three lines of output say?
+2. **Run.** Run the program and write the real output.
+3. **Explain.** Inside the function, `level` changes. Why does the `level` outside the function stay the same?
+4. **Fix.** Write a corrected version of the program so that the final level is 3. Use `return`, not the `global` keyword.
+
+> You are not graded on whether your predictions are correct. You are graded on your explanations, your test, and your fixes.
+
+---
+
 ## Part 1: Warmup Exercises
 
 Complete each of the following short exercises as a separate Python file.
@@ -61,22 +123,13 @@ Example output — your test values and wording might differ:
 
 ---
 
-### Warmup 3: Scope in Action
-
-Demonstrate variable scope with two short examples in one file:
-
-1. Define a variable inside a function. Try to access it outside the function and show the `NameError` — paste the error in a comment, then remove or comment out the line that causes it.
-2. Show how `return` solves the problem: return the value from the function and assign it to a variable in the outer scope. Print it to confirm it worked.
-
-**Save as:** `warmup3.py`
-
----
-
-### Warmup 4: Validation Function
+### Warmup 3: Validation Function with Tests
 
 Write a function `is_valid_score(score)` that returns `True` if `score` is an integer between 0 and 100 (inclusive), and `False` otherwise. Then use `input()` to ask the user for a score and convert it to an integer with `int()` before you check it. Call your function inside an `if` statement and print either `"Valid score."` or `"Invalid score — must be between 0 and 100."`.
 
-**Save as:** `warmup4.py`
+Before the `input()` line, add at least four `assert` statements that test `is_valid_score`. Test two scores that should be valid and two that should not. Include the edge values `0` and `100`, and one value just outside each edge. Then run the file. If an `assert` fails, fix your function, not the test.
+
+**Save as:** `warmup3.py`
 
 ---
 
@@ -201,7 +254,30 @@ duplicated or stray code, and do not fault the student for leaving the Week 5
 file unchanged (the assignment tells them not to modify it). The reviewer cannot
 see Assignment 5's file or the provided `week-5/data/numbers.py` — grade the new
 file on its own and do not fail anything that depends on seeing them. Expected
-files: `warmup1.py`, `warmup2.py`, `warmup3.py`, `warmup4.py`, `mini_project.py`.
+files: `read_first.txt`, `warmup1.py`, `warmup2.py`, `warmup3.py`,
+`mini_project.py`. Students may also include a practice file used to run the
+Read First code. Do NOT fail a submission for including it or leaving it out.
+This assignment has three warmups. The old "Scope in Action" warmup was removed;
+do NOT ask for it.
+
+- **Read First — Task A: Print or return? (`read_first.txt`)** — five answers.
+  **Grade the explanations, the test, and the fix, not the prediction.** Do NOT
+  fail a student because a prediction was wrong. The real output is `80.0`
+  followed by `The average is None`. A sound explanation says that the function
+  prints the average but does not return it, so the function returns `None`, and
+  `result` is `None`. For the test, the last line of the error is
+  `AssertionError`, and a sound sentence says that `average()` returns `None`,
+  and `None` is not equal to `80.0`. The fix replaces the `print(...)` line with
+  `return total / len(numbers)`.
+- **Read First — Task B: Why does the level not go up? (`read_first.txt`)** —
+  four answers. **Grade the explanation and the fix, not the prediction.** The
+  real output is `Level up! You are now level 2` twice, then `Final level: 1`. A
+  sound explanation says that the parameter `level` is a local variable inside
+  the function: changing it does not change the global `level`, so every call
+  starts again from 1. The fix must use `return`: the function returns the new
+  level, and each call stores the result, for example
+  `level = level_up(level)`. The fixed program ends with `Final level: 3`. The
+  assignment says not to use `global`, so a `global` fix does not pass this task.
 
 - **Warmup 1 — Default Parameters** — a function `greet(name, greeting="Hello")`
   that prints a greeting, called three ways: with the name only, with a name and a
@@ -219,15 +295,7 @@ files: `warmup1.py`, `warmup2.py`, `warmup3.py`, `warmup4.py`, `mini_project.py`
   student's own — check the math instead (0°C → 32.0°F, 100°C → 212.0°F,
   72°F → 22.2°C). Required: both functions `return` a value, and results show one
   decimal place.
-- **Warmup 3 — Scope in Action** — one file with two demonstrations: a variable
-  defined inside a function that is inaccessible outside it, with the `NameError`
-  pasted in a comment and the offending line removed or commented out; then the
-  same value returned from the function, assigned in the outer scope, and printed.
-  Required: the submitted file runs without error (the failing line is not left
-  live), and the second demonstration uses `return`. `Example — adapt to your own
-  layout`: the variable names, the pasted error text, and all wording are the
-  student's own.
-- **Warmup 4 — Validation Function** — a function `is_valid_score(score)` that
+- **Warmup 3 — Validation Function with Tests** — a function `is_valid_score(score)` that
   returns `True` for an integer from 0 to 100 inclusive and `False` otherwise, then
   `input()` for a score, converted to an integer with `int()`, and the function
   called inside an `if` that prints one of the two messages. `Use exactly as
@@ -237,7 +305,14 @@ files: `warmup1.py`, `warmup2.py`, `warmup3.py`, `warmup4.py`, `mini_project.py`
   input is converted to an integer with `int()` before it is checked, and 0 and 100
   both count as valid. Do NOT additionally require `try`/`except` around the
   conversion — the assignment does not ask for it, so a crash on non-numeric input
-  is not a failure.
+  is not a failure. Also required: at least four `assert` statements that call
+  `is_valid_score`, placed before the `input()` line, with at least two valid
+  and two invalid scores, including `0` and `100` and one value just outside each
+  edge (such as `-1` and `101`). The file must run without an `AssertionError`.
+  `Example — adapt to your own layout`: the exact test values beyond the edges
+  are the student's choice, and comparing with `== True` or using
+  `assert is_valid_score(0)` and `assert not is_valid_score(101)` are both
+  fine.
 - **Mini-Project — Refactor the Number Cruncher (`mini_project.py`)** — a new file
   with the `numbers` list copied in, defining six functions: `find_min(numbers)`,
   `find_max(numbers)`, `search(numbers, target)`, `bubble_sort(numbers)`,
