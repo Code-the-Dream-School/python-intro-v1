@@ -10,13 +10,14 @@ This week, I can...
 
 * Define a function with parameters, default values, and a return value.
 * Explain the difference between local and global scope and identify scope-related bugs.
+* Write `assert` statements that test my own functions, and recognize a function that prints a value instead of returning it.
 * Refactor a script into named functions and explain why the result is easier to read and reuse.
 
 ## Topics
 
 1. **[Defining Functions: Parameters and Return Values](https://github.com/Code-the-Dream-School/python-intro-v1/blob/main/lessons/06%20-%20Functions%20and%20Scope/01_defining_functions.md)**
 
-   `def` syntax; positional parameters; default parameter values; `return`; calling functions and using return values
+   `def` syntax; positional parameters; default parameter values; `return`; calling functions and using return values; checking a function with `assert`
 
 3. **[Variable Scope](https://github.com/Code-the-Dream-School/python-intro-v1/blob/main/lessons/06%20-%20Functions%20and%20Scope/02_variable_scope.md)**
    
