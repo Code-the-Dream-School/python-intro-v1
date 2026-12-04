@@ -3,8 +3,54 @@
 ## File Setup
 
 - Forked `python-intro-homework` repo → `assignment-6` branch off `main` → all work in `week-6/assignment-6/` → PR into `main`. **URL1** = PR link; URL2 = video (not assessed).
-- Expected files in `week-6/assignment-6/`: `warmup1.py`, `warmup2.py`, `warmup3.py`, `warmup4.py`, `mini_project.py`.
+- Expected files in `week-6/assignment-6/`: `read_first.txt`, `warmup1.py`, `warmup2.py`, `warmup3.py`, `mini_project.py`. A practice file for running the Read First code may or may not be present; either is fine.
+- The old Warmup 3 ("Scope in Action") was removed; Read First Task B covers scope. The old Warmup 4 is now Warmup 3, with `assert` tests added.
 - Video reflection is NOT graded. Grade code only.
+
+---
+
+## Read First — Task A: Print or return? — **Graded on the explanations, test, and fix**
+
+Real output:
+
+```
+80.0
+The average is None
+```
+
+**Explanation:** the function prints the average but does not return it. A function with no `return` returns `None`, so `result` is `None`.
+**Test:** `assert average([80, 90, 70]) == 80.0` fails with `AssertionError` (the function also prints `80.0` again first). The function returns `None`, and `None` is not equal to `80.0`.
+**Fix:** replace `print(total / len(numbers))` with `return total / len(numbers)`. After the fix, the program prints `The average is 80.0`, and the test passes silently.
+**Common misses:** keeping the `print` and adding a `return` below it (this works, but prints the average twice; mention it, do not fail); explaining the problem as "the function did not run."
+
+## Read First — Task B: Why does the level not go up? — **Graded on the explanation and fix**
+
+Real output:
+
+```
+Level up! You are now level 2
+Level up! You are now level 2
+Final level: 1
+```
+
+**Explanation:** the parameter `level` is a local variable. Changing it inside the function does not change the global `level`, so each call starts from 1 again.
+**Fix (must use `return`):**
+
+```python
+level = 1
+
+def level_up(level):
+    level = level + 1
+    print("Level up! You are now level", level)
+    return level
+
+level = level_up(level)
+level = level_up(level)
+print("Final level:", level)
+```
+
+The fixed program prints levels 2 and 3, then `Final level: 3`.
+**Common misses:** adding `return level` but not storing the result (`level_up(level)` instead of `level = level_up(level)`), so the final level is still 1. This is the most useful mistake to discuss. A fix with `global` does not pass, because the task says to use `return`.
 
 ---
 
@@ -40,15 +86,7 @@ Expected output (using the assignment's sample values):
 
 ---
 
-## Warmup 3: Scope in Action — `warmup3.py` — **Subjective (hybrid)**
-
-- Part 1: a variable is defined inside a function; the outside access that raised `NameError` is shown/pasted in a comment, then the offending line is removed or commented out (file must still run cleanly).
-- Part 2: the same value is `return`ed, assigned in the outer scope, and printed to prove it works.
-- Correct if the file runs without error and clearly demonstrates the local-vs-returned contrast; exact wording of the pasted `NameError` doesn't matter.
-
----
-
-## Warmup 4: Validation Function — `warmup4.py` — **Objective (logic) / hybrid (uses input)**
+## Warmup 3: Validation Function with Tests — `warmup3.py` — **Objective (logic) / hybrid (uses input)**
 
 `is_valid_score(score)` returns `True` only when `score` is an int in `0..100` inclusive, else `False`. Program reads `input()`, calls the function in an `if`, and prints one of the two messages.
 
@@ -60,6 +98,18 @@ Invalid score — must be between 0 and 100.
 
 **Correct if:** Function `return`s a boolean (not prints); range is inclusive on both ends; `input()` is converted to `int` before the check; both branches print the correct message. No fixed output — output depends on user input.
 **Common miss:** Comparing a raw string from `input()` (never converting to `int`); exclusive bounds (`> 0 and < 100`); function prints instead of returning; the int-check requirement is dropped (e.g. accepting `50.5`). An `int()` conversion that crashes on non-numeric input is acceptable at this level.
+
+**Tests (new):** at least four `assert` statements before the `input()` line, for example:
+
+```python
+assert is_valid_score(0) == True
+assert is_valid_score(100) == True
+assert is_valid_score(-1) == False
+assert is_valid_score(101) == False
+```
+
+**Correct if:** the edges `0` and `100` and one value just outside each edge are tested, and the file runs without an `AssertionError`.
+**Common misses:** testing only middle values like `50` and `150`, which do not catch exclusive bounds (`> 0 and < 100`); "fixing" a failing test by changing the expected value instead of the function. A student with exclusive bounds should see `assert is_valid_score(0) == True` fail. That is the test doing its job.
 
 ---
 
