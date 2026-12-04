@@ -12,6 +12,7 @@ This week, I can...
 * Create variables that store different data types and convert between them.
 * Use `print()` to display output and `input()` to collect user input.
 * I can read a Python error message and identify what went wrong and where.
+* I can predict what a line of code will print, run it, and explain any difference.
 * I can write and run a short Python script that produces meaningful output.
 * I can create a GitHub repository and explain what version control is used for.
 
