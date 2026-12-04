@@ -16,6 +16,7 @@ This week, I can...
 * Explore a public API in the browser and identify the fields I'll use before writing any code.
 * Fetch data from an API, parse the response into a list of dictionaries, and wrap the call in `try/except`.
 * Build a CLI (command-line interface) that accepts user input, applies at least one meaningful interaction, and handles unexpected input without crashing.
+* Write `pytest` tests for the function that transforms my API data, using sample records copied from a real response, without calling the API.
 
 ## Topics
 
@@ -25,7 +26,7 @@ This week, I can...
 
 3. **[Building the Core Program](https://github.com/Code-the-Dream-School/python-intro-v1/blob/main/lessons/10%20-%20Final%20Project%20Part%20I/02_core_program.md)**
 
-   Phase 1: fetching data with `requests`; parsing the JSON response into a list of dictionaries; wrapping calls in `try/except`; organizing logic into functions with clear parameters and return values
+   Phase 1: fetching data with `requests`; parsing the JSON response into a list of dictionaries; wrapping calls in `try/except`; organizing logic into functions with clear parameters and return values; testing `process_data()` with sample data and `pytest`
 
 5. **[Building the CLI](https://github.com/Code-the-Dream-School/python-intro-v1/blob/main/lessons/10%20-%20Final%20Project%20Part%20I/03_cli_tool.md)**
 
