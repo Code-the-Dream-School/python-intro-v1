@@ -1,6 +1,6 @@
 # Week 3 — Control Flow (Mentor Summary)
 
-**Environment this week:** Students now work locally in VS Code (installed Week 2) and run scripts from the terminal. No new install. `input()`-driven scripts run in the terminal, not the online IDE.
+**Environment this week:** Students now work locally in VS Code (installed Week 2) and run scripts from the terminal. No new install. `input()`-driven scripts run in the terminal, not Google Colab.
 
 **Git thread:** This week *unpacks* the full Git workflow — branch → add → commit → push → PR → merge → pull back to `main` — rather than introducing it cold. Students already forked, branched, and opened a PR in Week 2; the lesson slows down to explain what each step does (staging states, commit hygiene, why branches). Work happens in their forked `python-intro-homework` repo on an `assignment-3` branch (inside a `week-3/assignment-3/` folder), submitted as a **PR link** (not the repo homepage) plus a video reflection. Expect friction with the mechanics, not the Python.
 
@@ -19,11 +19,12 @@
 
 ## The assignment — "Warmups + Day Planner"
 
-Four warmup scripts plus one mini-project, each a separate `.py` file, submitted via first PR + a 3–5 min video reflection.
+Four warmup scripts plus one mini-project, each a separate `.py` file, submitted via PR + a 3–5 min video reflection.
 
+- **Read First (new, `read_first.txt`)** — two short programs with logic bugs that run without an error: a grade chain that checks `>= 80` before `>= 90` (so `A` can never print), and `if answer == "yes" or "y":` (always true). Students predict, run, explain, and fix. Graded on the explanation and fix, not the prediction. Both bugs preview this week's trouble spots.
 - **Warmup 1 (`warmup1.py`)** — hardcoded `score` → letter grade via `if`/`elif`/`else`.
 - **Warmup 2 (`warmup2.py`)** — `int(input())` age → Child/Teen/Adult/Senior using ranges with `and`.
-- **Warmup 3 (`warmup3.py`)** — evaluate 5 boolean expressions, comment *why* each result holds (precedence practice).
+- **Warmup 3 (`warmup3.py`)** — evaluate 3 boolean expressions, comment *why* each result holds (precedence practice).
 - **Warmup 4 (`warmup4.py`)** — one number, **two separate** `if` blocks (sign, then parity); `0` is its own sign case.
 - **Mini-project (`mini_project.py`)** — Day Planner: day + time-of-day → activity, ≥9 combinations, case-normalized input, friendly fallback for unrecognized input.
 - **Video reflection** — explain branch selection, what `and`/`or` do, and walk through the Git workflow they used.
