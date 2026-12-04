@@ -4,7 +4,7 @@
 
 Every program you've written so far assumed things would go right. The user enters a valid number. The file exists. The calculation makes sense. That assumption works fine while you're learning — but real programs can't make it.
 
-This week you'll learn to write code that handles the unexpected: invalid input, missing files, network failures, and more. You'll meet Python's error-handling tools (`try`, `except`, `raise`) and learn a design philosophy — defensive programming — that shapes how you structure functions from the start. You'll also pick up two tools that will be with you for the rest of your career: the `logging` module for structured program output, and `pip` with virtual environments for managing the packages your projects depend on.
+This week you'll learn to write code that handles the unexpected: invalid input, missing files, network failures, and more. You'll meet Python's error-handling tools (`try`, `except`, `raise`) and learn a design philosophy — defensive programming — that shapes how you structure functions from the start. You'll also learn three tools that you will use for the rest of your career: the `logging` module for structured program output, `pip` with virtual environments for managing the packages your projects depend on, and `pytest` for testing your code.
 
 **Learning Objectives**
 
@@ -14,6 +14,8 @@ This week, I can...
 * Apply defensive programming patterns: validating input, using guard clauses, and checking for `None`.
 * Refactor a script to fail gracefully: returning safe defaults and logging errors instead of crashing.
 * Create a virtual environment, install packages with `pip`, and generate a `requirements.txt`.
+* Install `pytest`, read its failure reports, and write tests for the success and failure paths of a function.
+* Recognize an `except` block that hides real errors.
 
 ## Topics
 
@@ -32,3 +34,7 @@ This week, I can...
 4. **[pip and Virtual Environments](https://github.com/Code-the-Dream-School/python-intro-v1/blob/main/lessons/08%20-%20Errors%20and%20Debugging/04_pip_virtual_environments.md)**
 
    What `pip` is and how it connects to PyPI; why global package installation causes problems; what a virtual environment is and how it solves those problems; creating and activating `.venv`; `pip freeze > requirements.txt` and `pip install -r requirements.txt`
+
+5. **[Testing Your Code with `pytest`](https://github.com/Code-the-Dream-School/python-intro-v1/blob/main/lessons/08%20-%20Errors%20and%20Debugging/05_testing_with_pytest.md)**
+
+   What a test is; installing `pytest`; test files and test functions named `test_`; running `pytest` and reading its report; reading a failing test; testing the success path and the failure path; keeping `input()` out of tested code with `if __name__ == "__main__":`. This lesson is also the testing introduction for Python for Data Analysis and Python for Cloud & AI.
