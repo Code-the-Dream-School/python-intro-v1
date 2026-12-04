@@ -8,13 +8,13 @@ The most common sticking point in a project like this isn't writing Python, it's
 
 ## Step 1 — Choosing Your API
 
-You'll work with the same API across both weeks, so pick one that genuinely interests you. Three recommended options are listed below. All are free, require no API key, and return data that works well for this project.
+You will work with the same API across both weeks, so pick one that genuinely interests you. Three recommended options are listed below. All are free and return data that works well for this project. Open Library and PokeAPI need no API key. REST Countries needs the free key that you set up in Assignment 9.
 
 ### Option 1 — REST Countries
 
 A database of every country in the world, with data on population, area, region, languages, capital city, and more.
 
-- **Base endpoint:** `https://restcountries.com/v3.1/all`
+- **Base endpoint:** `https://api.restcountries.com/countries/v5` (send your key in an `Authorization` header, as you did in Assignment 9)
 - **CLI ideas:** filter countries by region, find the largest or most populous country, compare two countries side by side
 - **Option A:** bar chart of the top 10 countries by population or area
 - **Option B:** export a clean CSV of country names, regions, populations, and areas
@@ -41,13 +41,15 @@ A complete Pokémon database with stats (HP, attack, defense, speed, special att
 - **Option B:** build a list from user input and export each Pokémon's stats to CSV
 - **Docs:** https://pokeapi.co/docs/v2
 
-> **Using a different API:** If you'd like to use an API not listed here, check with your class's Cohort Instructional Leader (CIL) first. It must be free, require no API key for basic access, and return a list of records that can be structured as a list of dictionaries.
+> **Using a different API:** If you'd like to use an API not listed here, check with your class's Cohort Instructional Leader (CIL) first. It must be free for the number of requests your project makes and return a list of records that can be structured as a list of dictionaries. An API that needs a free API key is fine. Keep the key in an environment variable, the same way you did with REST Countries in Assignment 9, and never commit it.
 
 ---
 
 ## Step 2 — Explore Your API in the Browser
 
 Before opening VS Code, open your API's base URL directly in a browser tab. You'll see the raw JSON response.
+
+If your API needs a key, such as REST Countries, the browser cannot send it, so you will see an error instead of data. Read the saved response from Assignment 9, `sample_countries.json`, to see the structure. In Phase 1, you will also learn how to save a full response from your own code.
 
 Spend a few minutes reading it:
 
@@ -79,6 +81,8 @@ Describe the one core interaction in one sentence. For example: *"A user can typ
 **5. Where could things go wrong?**
 Name two things that could fail at runtime — a bad network connection, a missing field, unexpected user input — and where in your code you'd handle each one.
 
+Keep this list. In Phase 1, you will write tests for your parsing function, and a missing field from this list is a good first test.
+
 ---
 
 ## Step 4 — Set Up the Starter Repository
@@ -90,7 +94,7 @@ Clone the [starter repository](https://github.com/Code-the-Dream-School/python-i
 ```
 final-project/
 ├── main.py           ← Start here. Function stubs are defined; you write the bodies.
-├── requirements.txt  ← Add third-party packages here (start with: requests)
+├── requirements.txt  ← Add third-party packages here (start with: requests and pytest)
 └── README.md         ← Fill this in as you build. Required for submission.
 ```
 
@@ -131,7 +135,7 @@ python -m venv .venv
 source .venv/bin/activate       # macOS/Linux
 # .venv\Scripts\activate        # Windows
 
-pip install requests
+pip install requests pytest
 pip freeze > requirements.txt
 python main.py                  # Should run without errors (does nothing yet)
 ```
