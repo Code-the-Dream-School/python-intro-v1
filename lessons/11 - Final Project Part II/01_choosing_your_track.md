@@ -12,13 +12,13 @@ Week 11 has two options. Both take what you built in Week 10 and add a meaningfu
 
 You'll write a function that takes your processed data and generates a bar chart answering a specific question you pose. You'll save the chart as a PNG file and write a short explanation of what it shows. This helps you prepare for some of the data visualization work you'll do in Python for Data Engineering & Analysis.
 
-What you turn in: a PNG image, a written explanation in your `README.md`, and the code that produced it.
+What you turn in: a PNG image, a written explanation in your `README.md`, the code that produced it, and tests for the function that prepares your chart data.
 
 **Option B — Data Pipeline**
 
 You'll write a function that cleans your API data — handling missing values, normalizing types, filtering out invalid records — and exports it to a well-structured CSV file. You'll document the cleaning decisions you made and why. This helps you prepare for the full ETL pipeline you'll build in Python for Cloud & AI.
 
-What you turn in: a sample CSV file, a written explanation in your `README.md`, and the code that produced it.
+What you turn in: a sample CSV file, a written explanation in your `README.md`, the code that produced it, and tests for your cleaning function.
 
 ---
 
@@ -55,6 +55,7 @@ Check these off before you open a new file:
 - [ ] Your Week 10 project runs without errors from start to finish
 - [ ] `fetch_data()` successfully returns data from your API
 - [ ] `process_data()` returns a list of dictionaries with the fields you need
+- [ ] `pytest` runs your Week 10 tests in `test_main.py`, and they all pass
 - [ ] Your CLI tool accepts user input and displays results
 - [ ] All Week 10 work is committed and submitted via pull request
 
