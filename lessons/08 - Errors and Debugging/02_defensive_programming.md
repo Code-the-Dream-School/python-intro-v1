@@ -6,7 +6,7 @@
   * Use guard clauses to return early when a precondition is not met
   * Check for `None` and empty values before accessing them
   * Explain why silently swallowing exceptions is dangerous
-  * Use `assert` to check assumptions during development
+  * Use `assert` to check assumptions during development, and explain how this is different from using `assert` in a test
 
 ---
 
@@ -167,7 +167,7 @@ The rule: **never use `except: pass` or `except Exception: pass` in real code.**
 
 ## `assert` for Development Checks
 
-`assert` is a lightweight way to verify assumptions while you're building a program. If the condition is `False`, Python raises an `AssertionError` immediately:
+In Week 6, you used `assert` to **test** a function from the outside: you called the function and checked its result. You can also put `assert` **inside** a function, to check an assumption while you build the program. If the condition is `False`, Python raises an `AssertionError` immediately:
 
 ```python
 def calculate_average(numbers):
@@ -177,7 +177,7 @@ def calculate_average(numbers):
 
 `assert` is best for catching **programmer mistakes** — wrong assumptions about how your own code works — rather than bad user input. For user-facing validation, use explicit `if/raise` checks as shown above.
 
-One important note: `assert` statements can be disabled when running Python with the `-O` (optimize) flag. Don't use them for checks that must always run in production.
+One important note: `assert` statements can be disabled when running Python with the `-O` (optimize) flag. Do not use them inside your program for checks that must always run in production. This limit does not apply to tests. In a test file, `assert` is the normal way to check a result, and you will use it that way in this week's lesson on testing with `pytest`.
 
 ---
 

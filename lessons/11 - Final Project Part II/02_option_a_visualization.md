@@ -91,6 +91,61 @@ Then pass them to `plt.bar()` exactly as before. The rest of the chart code does
 
 ---
 
+## Testing Your Chart Data
+
+Your chart is only as correct as the numbers that go into it. A bar chart with a wrong count still looks like a good chart, so you cannot check the numbers by looking at the picture.
+
+Split the work into two functions:
+
+1. A function that **prepares the chart data** from your records. It returns the numbers, for example a dict that maps each label to a value. It does not call `matplotlib`.
+2. A function that **draws the chart** from that data. It calls `plt.bar()`, adds the labels and title, and saves the PNG.
+
+You test the first function with `pytest`. You check the second one by opening the PNG and looking at it.
+
+For example, this function counts how many countries are in each region:
+
+```python
+def count_by_region(records):
+    """Return a dict that maps each region to the number of countries in it."""
+    counts = {}
+    for record in records:
+        region = record.get("region", "Unknown")
+        counts[region] = counts.get(region, 0) + 1
+    return counts
+```
+
+The drawing function can then use `list(counts.keys())` as the labels and `list(counts.values())` as the values.
+
+Here are tests for `count_by_region()`, with a few sample records written by hand. Add tests like these to your `test_main.py`, and import your function at the top of the file:
+
+```python
+sample_records = [
+    {"name": "Kenya", "region": "Africa"},
+    {"name": "Japan", "region": "Asia"},
+    {"name": "Nigeria", "region": "Africa"},
+    {"name": "Antarctica"},
+]
+
+
+def test_counts_each_region():
+    counts = count_by_region(sample_records)
+    assert counts["Africa"] == 2
+    assert counts["Asia"] == 1
+
+
+def test_missing_region():
+    counts = count_by_region(sample_records)
+    assert counts["Unknown"] == 1
+
+
+def test_no_records():
+    assert count_by_region([]) == {}
+```
+
+Choose sample records so that you can work out the right answer by hand. Two African countries are easy to count, so you know that `counts["Africa"]` must be `2`. Include a record that is missing a field, and test what happens with an empty list. If your function sorts or keeps only the top 10, use more records than that in one test, and check that the order and the count are correct.
+
+---
+
 ## Making It Readable
 
 A chart without labels is just a picture and can be confusing to your audience. Before submitting, check:

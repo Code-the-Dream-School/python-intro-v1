@@ -2,9 +2,39 @@
 
 ## File Setup
 
-- One script, `assignment-1.py`, written in [online-python.com](https://www.online-python.com/) (no local setup this week).
+- One script, `assignment-1.py`, written in a single [Google Colab](https://colab.research.google.com/) cell and copied into the file (no local setup this week).
 - Submitted through GitHub's **web editor**: file committed to an `assignment-1` branch, then a pull request opened. **URL1** = the PR link; URL2 = video (not assessed).
 - All five sections live in the **same file**, added in order — expect earlier sections to remain above later ones.
+
+- Read First answers are `#` comments at the top of the file. The practice code from Tasks A and B does not need to be in the file.
+
+---
+
+## Read First — Task A: Predict, then run — **Graded on the explanation**
+
+Real output, line by line:
+
+| Code | Output | Why |
+|---|---|---|
+| `print(int("42") + 8)` | `50` | `int()` converts the string to a number, so `+` adds. |
+| `print("42" + "8")` | `428` | Both values are strings, so `+` joins them. |
+| `print(int(7.9))` | `7` | `int()` drops the decimal part. It does not round. |
+| `print(10 / 2)` | `5.0` | `/` always returns a float, even when the result is a whole number. |
+| `print(float("3") * 2)` | `6.0` | A float times an int gives a float. |
+
+**Correct if:** each line has a prediction and the real output, and at least one sentence explains a difference (or, if every prediction was right, explains one line).
+**Do not grade the predictions.** A wrong prediction with a clear explanation is the best kind of answer, because it shows the student learned something. Grading the explanation removes any reason to run the code first and copy the output.
+**Common misses:** `int(7.9)` predicted as `8` (rounding), and `10 / 2` predicted as `5`. Both are good explanation opportunities.
+
+## Read First — Task B: Read the traceback — **Objective**
+
+1. Error type: `TypeError`
+2. Line: `print("Next year you will be", age + 1)` (line 2 of the snippet)
+3. Meaning: `input()` always returns a string, and Python cannot add a string and an integer.
+4. Fix: `print("Next year you will be", int(age) + 1)`, or convert on the first line with `age = int(input(...))`.
+
+**Correct if:** all four answers are present, and the explanation names the string-plus-integer cause in the student's own words. Copying the last line of the traceback is not an explanation by itself.
+**Mentor note:** this is the same bug that Section 2 sets up. Students who understand Task B usually get Section 2 right.
 
 ---
 

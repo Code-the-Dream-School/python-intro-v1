@@ -10,6 +10,7 @@ This week, I can...
 
 * Create and manipulate lists and tuples and explain why mutability matters.
 * Create and access dictionaries and sets and choose the right structure for a given problem.
+* Predict what happens when two variables refer to the same list, and read a `KeyError` message.
 * Write `for` and `while` loops, including using `break` and `continue`.
 * Loop over a list of dictionaries to access and display structured data.
 

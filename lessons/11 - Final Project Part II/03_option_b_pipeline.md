@@ -99,6 +99,64 @@ The specific fields and cleaning rules depend on your chosen API and what you wa
 
 ---
 
+## Testing Your Cleaning Decisions
+
+Each cleaning decision is a rule: "skip a record with no name," or "a population that is not a number becomes 0." A test checks that your code follows each rule. If you write one test for each decision, your tests and your `## Data Cleaning Decisions` section describe the same rules. Your tests then prove that the code does what your README says.
+
+Here is a complete `clean_data()` function with two decisions: skip records with no name, and convert the population to an `int`, using `0` when it is missing or not a number:
+
+```python
+def clean_data(records):
+    """
+    Clean raw API records and return a list of dicts ready for CSV export.
+    Skips records missing a name. Normalizes population to int.
+    """
+    cleaned = []
+    for record in records:
+        if not record.get("name"):
+            continue
+
+        try:
+            population = int(record.get("population", 0))
+        except (ValueError, TypeError):
+            population = 0
+
+        cleaned.append({
+            "name": record["name"],
+            "population": population,
+        })
+    return cleaned
+```
+
+Here is one test for each decision. Each test builds a small list of records by hand, with exactly the problem that the test checks:
+
+```python
+def test_skips_record_without_name():
+    records = [{"name": "", "population": 500}, {"name": "Kenya", "population": 53771300}]
+    assert clean_data(records) == [{"name": "Kenya", "population": 53771300}]
+
+
+def test_converts_text_population():
+    records = [{"name": "Kenya", "population": "53771300"}]
+    assert clean_data(records)[0]["population"] == 53771300
+
+
+def test_invalid_population_becomes_zero():
+    records = [{"name": "Kenya", "population": "N/A"}]
+    assert clean_data(records)[0]["population"] == 0
+
+
+def test_missing_population_becomes_zero():
+    records = [{"name": "Kenya"}]
+    assert clean_data(records)[0]["population"] == 0
+```
+
+Add tests like these to your `test_main.py`, and import your cleaning function at the top of the file.
+
+Now imagine that you forgot the `try`/`except` around `int()`. Three tests still pass, but `test_invalid_population_becomes_zero` fails with a `ValueError`, because `int("N/A")` cannot work. Without the test, this bug would appear only when the API sent a value like `"N/A"`, and your export would crash.
+
+---
+
 ## Exporting with csv.DictWriter
 
 You used `csv.DictWriter` in Week 7. A quick review:

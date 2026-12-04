@@ -12,7 +12,23 @@ Complete Phase 1 before moving to Phase 2.
 - If your chosen API requires an API key (REST Countries does), keep the key in an environment variable and read it with `os.environ.get()`, the same way you did in Assignment 9. Never commit your key — your repository is public.
 - Parse the JSON response into a list of dictionaries with relevant fields extracted
 - Handle connection errors and bad status codes with `try/except`
-- Organize all fetching and parsing logic into functions with clear parameters and return values
+- Organize all fetching and parsing logic into functions with clear parameters and return values. Keep fetching and parsing in separate functions: your parsing function (for example, `process_data()`) takes the response data as a parameter and does not call the API.
+- Test your parsing function with `pytest` (see "Testing Your Parsing Function" below)
+
+### Testing Your Parsing Function
+
+Write tests for your parsing function in a file named `test_main.py`, in the same folder as `main.py`. The "Building the Core Program" lesson, Step 5, shows how.
+
+1. Copy two or three records from a real response from your API into a variable at the top of `test_main.py`. Keep the same structure as the real response. You can keep only the fields that your parsing function uses.
+2. Include at least one record that is missing a field that your parsing function uses. If your API's response has no such record, copy a record and delete one field from it.
+3. Write at least three test functions:
+   - one that checks every field of one complete record after parsing;
+   - one that checks what your function does with the record that is missing a field;
+   - one that checks what your function does when the request failed, for example `process_data([])` when your `fetch_data()` returns an empty list on failure.
+4. Your tests must not call the API. Run `pytest` from your project folder. All of your tests should pass.
+5. Check that your tests can fail. Break one line of your parsing function on purpose, for example by misspelling a key, run `pytest`, and read the report. Change the line back before you commit.
+
+`pytest` must be in your `requirements.txt`. If it is not there yet, run `pip install pytest`, then `pip freeze > requirements.txt`.
 
 ### Phase 2: CLI Tool
 
@@ -30,14 +46,15 @@ Complete after Phase 1.
 Your repository must include:
 
 - `main.py` — the entry point for your CLI tool
-- `requirements.txt` — list all third-party packages used (at minimum: `requests`)
-- `README.md` — must include: project title, which API you used, how to install and run the program, and a description of the CLI interaction(s) you implemented
+- `test_main.py` — your `pytest` tests for your parsing function
+- `requirements.txt` — list all third-party packages used (at minimum: `requests` and `pytest`)
+- `README.md` — must include: project title, which API you used, how to install and run the program, how to run the tests, and a description of the CLI interaction(s) you implemented
 
 **Pull request**
 
 Submit your work by opening a pull request from a feature branch (use `week-10-final-project` as the branch name). Your PR description should briefly explain what you built and which API you chose.
 
-Your commit history should show incremental progress: at minimum, separate commits for getting the API working, parsing the data, and adding the CLI. Don't submit everything in a single commit.
+Your commit history should show incremental progress: at minimum, separate commits for getting the API working, parsing the data, adding the tests, and adding the CLI. Do not submit everything in a single commit.
 
 **Video Reflection**
 
@@ -48,6 +65,7 @@ Your video should address:
 1. Walk through your data-fetching function (for example, `fetch_data()`). What does it do if the API call fails?
 2. Demonstrate your CLI interaction live — show it running with at least one real input. What happens if a user enters something unexpected?
 3. Walk through one decision you made about how to organize your code into functions and explain why you made it that way.
+4. Show one of your tests and run `pytest`. What bug would that test catch?
 
 Requirements:
 - 3–5 minutes
@@ -68,6 +86,7 @@ Upload to YouTube (unlisted) or Loom and paste the link in your PR description.
 | **Data Transformation** | JSON response is not parsed, or program crashes when accessing data fields. | JSON is parsed into a list of dicts with relevant fields accessible by key. | Transformation is in a dedicated function. `.get()` is used to handle missing keys without crashing. |
 | **CLI Tool** | No user interaction — program prints raw output with no input. | Accepts at least one form of user input and returns formatted results. At least one meaningful interaction is implemented. | Multiple interaction modes available. Output is clearly formatted. Unexpected input is handled without crashing. |
 | **Error Handling** | No error handling — connection errors cause unhandled tracebacks. | `try/except` catches connection errors and bad status codes. User sees a clear error message instead of a traceback. | Errors are caught at the right level of the code. Program continues or exits gracefully with a helpful message. |
+| **Testing** | No tests, tests that call the API, or tests that fail. | `test_main.py` tests the parsing function with sample records copied from a real response: one complete record, one record with a missing field, and the empty result from a failed request. All tests pass. | Tests also cover the CLI logic, such as a filter or lookup function, or each of the things that could go wrong that the student listed in Phase 0. |
 | **Code Organization** | All logic in one long script with no functions, or functions without parameters and return values. | Logic is split into functions with clear names, parameters, and return values. Each function has one responsibility. | Fetching, parsing, and display are cleanly separated. Code is readable without requiring comments to understand. |
 | **Version Control** | Work submitted in a single commit or without a pull request. | Multiple commits show incremental progress. Work submitted via pull request. | Commit messages are descriptive and reflect meaningful stages of development. |
 
@@ -141,7 +160,7 @@ git pull origin main          # bring the merged changes back to your local mach
 
 This is **Part I of a two-week final project**, submitted from a feature branch named
 `week-10-final-project` with a pull request. `Example — adapt to your own layout`: the
-repo layout is not specified by this assignment — the three required files may sit at
+repo layout is not specified by this assignment — the four required files may sit at
 the repo root, in a `week-10/` folder, or in a project folder of the student's choosing.
 Do NOT fail correct work over where the files live; the reviewer cannot see the
 student's filesystem. The branch for this assignment is `week-10-final-project`, not an
@@ -172,6 +191,26 @@ structurally correct.
   logic lives in functions rather than at the top level. `Example — adapt to your own
   layout`: **function names are the student's own.** The video question mentions
   `fetch_data()` as an example — do not require that name, or any particular name.
+  Required: the parsing function is separate from the fetching function, takes the
+  response data as a parameter, and does not call the API itself.
+- **Testing — `test_main.py`** — `pytest` tests for the student's parsing function.
+  Required: sample data written in the test file (or loaded from a small `.json`
+  file the student committed), with the structure of the chosen API's real
+  response and at least one record that is missing a field; **at least three**
+  `test_` functions that check (1) every field of one complete parsed record,
+  (2) the result for the record with the missing field, and (3) the result when
+  the request failed, such as calling the parsing function with an empty list (or
+  whatever the student's fetch function returns on failure — for example `None`).
+  No test may call the API or use `requests`. Because the reviewer cannot run
+  `pytest`, check that each `assert` matches what the parsing function would
+  return for the sample data, and flag one that clearly would not.
+  `Use exactly as written`: the filename `test_main.py`, and the `test_` prefix on
+  each test function name (`pytest` does not run functions without it).
+  `Example — adapt to your own layout`: the sample records and field names (they
+  come from the student's own API), the test names after `test_`, the default value
+  chosen for a missing field, and the number of tests beyond three. Do not ask for
+  evidence of the step where students break their code on purpose; it leaves nothing
+  in the submission.
 - **Phase 2 — CLI Tool** — accepts user input (`input()` prompts or `argparse`),
   implements a meaningful interaction, displays results readably, and handles unexpected
   input without crashing. Required: **at least one** form of input and **at least one**
@@ -180,14 +219,15 @@ structurally correct.
   do not prefer one kind over another. `Example — adapt to your own layout`: all prompt
   wording, output formatting, and the choice of interaction.
 - **`main.py`** — the CLI entry point. `Use exactly as written`: the filename `main.py`.
-- **`requirements.txt`** — lists the third-party packages used, including `requests`.
+- **`requirements.txt`** — lists the third-party packages used, including `requests`
+  and `pytest`.
   `Use exactly as written`: the filename. `Example — adapt to your own layout`: the
   package list and all version numbers, which depend on when the student installed.
 - **`README.md`** — includes the project title, which API was used, how to install and
-  run the program, and a description of the CLI interaction(s) implemented. Required:
-  all four of those pieces are present. `Example — adapt to your own layout`: the
+  run the program, how to run the tests, and a description of the CLI interaction(s)
+  implemented. Required: all five of those pieces are present. `Example — adapt to your own layout`: the
   wording, structure, and length are the student's own.
-- **Video reflection** — a 3–5 minute video answering the three listed questions, with
+- **Video reflection** — a 3–5 minute video answering the four listed questions, with
   the link in the pull request description (this assignment routes the link through the
   PR, not a separate submission field). It is not part of the code and is not assessed
   here. Do not fail the code submission for anything about the video.
@@ -211,6 +251,10 @@ down, a student for omitting any of the following:**
   reads clearly without comments. Phase 1 requires functions with clear parameters and
   return values, not a particular decomposition.
 - **Descriptive commit messages reflecting meaningful development stages.** Multiple
-  commits are required; their wording is not.
+  commits are required; their wording is not. A separate commit for the tests is
+  suggested, but do not fail a submission whose commits are grouped differently.
+- **Tests beyond the required three** — tests for a filter, lookup, or comparison
+  function, or one test for each risk listed in Phase 0 planning. The Testing row's
+  Exceeds column. Three tests of the parsing function meet the requirement.
 
 </details>

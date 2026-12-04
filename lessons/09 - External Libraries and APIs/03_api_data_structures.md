@@ -6,6 +6,7 @@
   * Build a clean list of dicts from API data using a loop
   * Handle missing keys safely using `.get()`
   * Write a reusable function that fetches and returns structured data
+  * Test a parsing function with `pytest` and a saved response, without calling the API
 ---
  
 ## Before You Start: Get an API Key
@@ -353,6 +354,119 @@ Notice the two separate functions: one that knows how to fetch and parse data, a
  
 ---
  
+## Testing Your Parser with a Saved Response
+ 
+In Week 8, you learned to test your functions with `pytest`. Code that calls an API is harder to test, for four reasons:
+ 
+- The live data changes, so you cannot know the expected values ahead of time.
+- Each test run needs a network connection and an API key.
+- Each test run uses up requests from your monthly limit.
+- A rare case, such as a country with no capital, might not be in the data that you get back.
+ 
+The solution is to split the work into two functions. One function **fetches** the data. The other function **parses** it: it takes the data that `response.json()` returns and turns it into a clean list of dicts. The parsing function never calls the API, so you can test it with data that never changes.
+ 
+Here is `fetch_european_countries()` from earlier in this lesson, split into two functions. Save it as `countries.py`:
+ 
+```python
+import os
+import requests
+ 
+ 
+def parse_countries(result):
+    cleaned = []
+    for country in result["data"]["objects"]:
+        capital_list = country.get("capitals")
+        cleaned.append({
+            "name": country["names"]["common"],
+            "capital": capital_list[0]["name"] if capital_list else "N/A",
+            "region": country["region"],
+            "population": country["population"]
+        })
+    return cleaned
+ 
+ 
+def fetch_european_countries():
+    api_key = os.environ.get("REST_COUNTRIES_API_KEY")
+    if not api_key:
+        print("Error: the REST_COUNTRIES_API_KEY environment variable is not set.")
+        return []
+ 
+    url = "https://api.restcountries.com/countries/v5/region/Europe"
+    headers = {"Authorization": f"Bearer {api_key}"}
+    params = {
+        "response_fields": "names.common,capitals,region,population",
+        "limit": 100
+    }
+ 
+    try:
+        response = requests.get(url, headers=headers, params=params)
+        response.raise_for_status()
+    except requests.exceptions.RequestException as e:
+        print(f"Error fetching data: {e}")
+        return []
+ 
+    return parse_countries(response.json())
+```
+ 
+Now you can test `parse_countries()` with a small response that you write yourself. It has the same structure as a real response, but it includes only the fields and the countries you need. Save the tests in `test_countries.py`, in the same folder:
+ 
+```python
+from countries import parse_countries
+ 
+sample_response = {
+    "data": {
+        "objects": [
+            {
+                "names": {"common": "Finland"},
+                "capitals": [{"name": "Helsinki"}],
+                "region": "Europe",
+                "population": 5530719
+            },
+            {
+                "names": {"common": "Antarctica"},
+                "capitals": [],
+                "region": "Antarctic",
+                "population": 1000
+            }
+        ]
+    }
+}
+ 
+ 
+def test_country_with_capital():
+    countries = parse_countries(sample_response)
+    assert countries[0] == {
+        "name": "Finland",
+        "capital": "Helsinki",
+        "region": "Europe",
+        "population": 5530719
+    }
+ 
+ 
+def test_country_without_capital():
+    countries = parse_countries(sample_response)
+    assert countries[1]["capital"] == "N/A"
+```
+ 
+Run `pytest` from that folder, and both tests pass. These tests make no requests and need no API key.
+ 
+Now imagine that someone changes the capital line to `capital_list[0]["name"]`, without the check for an empty list. Run `pytest` again, and **both** tests fail with `IndexError: list index out of range`. Even the Finland test fails, because `parse_countries()` crashes on Antarctica before it can return any list at all. The test for the rare case caught a bug that the live data might have hidden.
+ 
+### Loading a Saved Response from a File
+ 
+A real response is often too long to type into a test file. Instead, you can save a response as a `.json` file and load it in your tests. The `json` module from the standard library does this. `json.load()` reads a JSON file and turns it into Python dicts and lists, in the same way that `response.json()` does for an API response:
+ 
+```python
+import json
+ 
+with open("sample_countries.json", encoding="utf-8") as file:
+    data = json.load(file)
+```
+ 
+The `encoding="utf-8"` part makes sure that names with accents, such as Brasília, load correctly on every computer. You will use a saved response like this one to test your parser in this week's assignment.
+ 
+---
+ 
 ## Videos & Further Practice
  
 **"Working with JSON Data using the json Module"** (Corey Schafer)
@@ -453,6 +567,17 @@ for item in api_data:
 <details>
 <summary>Answer</summary>
 **B) `result` is being overwritten on each iteration instead of appended to** — `result = {...}` replaces the variable each time through the loop, so you end up with only the last item. The fix is `result.append({...})` to add each dict to the list.
+ 
+</details>
+**Question 7:** Why should you test your parsing function with a saved response instead of live data from the API?
+ 
+* A) A saved response has the same values every time, so your tests can check exact values
+* B) The tests do not need a network connection or an API key
+* C) The tests do not use up your monthly requests
+* D) All of the above
+<details>
+<summary>Answer</summary>
+**D) All of the above** — live data changes, needs a network connection and a key, and counts against your request limit. A saved response gives the same result on every run. You can also add rare cases to it, such as a country with no capital, so that your tests always check them.
  
 </details>
 ---

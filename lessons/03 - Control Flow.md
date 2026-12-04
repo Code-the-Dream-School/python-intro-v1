@@ -10,6 +10,7 @@ This week, I can...
 
 * Write if/elif/else statements that respond to different conditions.
 * Combine conditions using and, or, and not, and identify truthy and falsy values.
+* Predict which branch of an if/elif chain will run, and find logic bugs that do not cause an error message.
 * Build an interactive, text-based program that uses input() together with control flow.
 * Clone a repository, make a commit, and open a pull request on GitHub.
 

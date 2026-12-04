@@ -3,9 +3,52 @@
 ## File Setup
 
 - Forked `python-intro-homework` repo, `assignment-7` branch, work in a `week-7/assignment-7/` folder. PR from `assignment-7` into `main`. **URL1** = PR link; URL2 = video (not assessed).
-- Six files expected: `warmup1.py`–`warmup4.py`, `mini_project.py`, and the generated `food_report.txt`.
+- Seven files expected: `read_first.txt`, `warmup1.py`–`warmup4.py`, `mini_project.py`, and the generated `food_report.txt`. A practice file and the Read First output files (`quiz_scores.csv`, `visits.txt`) may or may not be present; either is fine.
 - Data files (provided in `week-7/data/`, referenced as `../data/...`): `notes.txt`, `students.csv`, `expenses.csv`. These are not in the student's folder — paths use `../data/`.
 - `argparse` and `try/except` are **deferred**. File-existence guarding is done with `os.path.exists()`, not exception handling. Flag a student who wraps `open()` in `try/except` — not wrong, but ahead of the curriculum; the intended tool is `os.path.exists()`.
+
+---
+
+## Read First — Task A: Who has the top score? — **Graded on the explanations and fixes**
+
+Uses a student-created `quiz_scores.csv` (`name,score` / `Ana,9` / `Ben,10` / `Cleo,7`).
+
+| Stage | Output |
+|---|---|
+| As written | `Top student: name with score` |
+| After `next(reader)` | `Top student: Ana with 9` |
+| After converting to `int` | `Top student: Ben with 10` |
+
+**First bug:** `csv.reader` returns the header row as a normal row. The string `"score"` is greater than `""`, and letters sort after digits, so the header "wins."
+**Second bug:** the scores are strings. Strings are compared character by character, so `"10"` < `"9"` because `"1"` comes before `"9"`.
+**Final fix:**
+
+```python
+import csv
+
+best_name = ""
+best_score = -1
+with open("quiz_scores.csv") as file:
+    reader = csv.reader(file)
+    next(reader)
+    for row in reader:
+        score = int(row[1])
+        if score > best_score:
+            best_name = row[0]
+            best_score = score
+
+print("Top student:", best_name, "with", best_score)
+```
+
+**Common misses:** adding `int()` but leaving `best_score = ""`, which causes a `TypeError` (`'>' not supported between instances of 'int' and 'str'`). That is a good thing for a student to hit and explain. Switching to `csv.DictReader` is also fine if the rest of the code matches.
+
+## Read First — Task B: Where did the visitors go? — **Graded on the explanations and fix**
+
+Real output: `Cleo` only.
+**Explanation:** `"w"` mode overwrites the file every time it opens, so each call erased the previous name.
+**Fix:** `"a"` instead of `"w"`. Output: `Ana`, `Ben`, `Cleo`.
+**Second run:** the file now has six lines (the three names twice), because `"a"` adds to whatever is already there, including the first run's names.
+**Mentor note:** question 5 is the judgment part: append mode is right for a log, but it means a test run leaves data behind. Students who notice this are thinking about how the program will really be used.
 
 ---
 
@@ -23,20 +66,32 @@ Line 4: Always close your files when you're done.
 **Correct if:** uses a `with` block, strips the trailing newline, and prepends a line number.
 **Common miss:** no `.strip()` → blank lines between rows (double-spaced output); manual line counter off by one, or `enumerate` starting at 0.
 
-## Warmup 2: Read a CSV with DictReader — **Objective**
+## Warmup 2: Parse a CSV with a Function, and Test It — **Objective**
 
-`csv.DictReader` on `../data/students.csv`; print `name` and `score`:
+```python
+import csv
 
+def load_students(path):
+    students = []
+    with open(path) as file:
+        reader = csv.DictReader(file)
+        for row in reader:
+            row["score"] = int(row["score"])
+            students.append(row)
+    return students
+
+students = load_students("../data/students.csv")
+
+assert len(students) == 5
+assert students[0]["name"] == "Jazmine"
+assert students[0]["score"] == 88
+
+for student in students:
+    print(f"{student['name']}: {student['score']}")
 ```
-Jazmine: 88
-Luis: 74
-Sara: 91
-Marcus: 83
-Priya: 95
-```
 
-**Correct if:** uses `csv.DictReader` and accesses fields by key (`row['name']`, `row['score']`).
-**Common miss:** using `csv.reader` and indexing by position (or forgetting to skip the header, so a `name: score` header row prints). Scores are strings — fine here since no math is done.
+**Correct if:** the function returns the list (does not print it), converts `score` with `int()` inside the function, there are at least three asserts (count, first name, first score as the integer `88`), and the file runs without an `AssertionError`. The provided CSV has 5 data rows.
+**Common misses:** counting the header row (`assert len(students) == 6`); converting the score in the print loop instead of inside the function, so the score test fails; writing `assert students[0]["score"] == "88"`, which tests for the string and would pass without the conversion. That last one is the important one to catch: a test that passes with the bug present is not testing anything.
 
 ## Warmup 3: Use the os Module — **Objective**
 

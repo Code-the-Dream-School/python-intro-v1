@@ -28,6 +28,34 @@ The PR URL should look like `github.com/your-username/python-intro-homework/pull
 > It's normal to have questions about GitHub — don't wait until the last minute to ask for help!
 ---
 
+## Read First: Terminal Error Messages
+
+Before you write any code this week, you will read some error messages. Last week, every error came from Python. In the terminal, some errors come from Python and some come from the terminal itself. When you can tell them apart, you know where to look for the problem.
+
+Create a plain text file named `read_first.txt` in your `assignment-2/` folder. You will write your answers there.
+
+Run each of the three commands below in your terminal. Each one fails on purpose. Copy each command exactly as written, including the spelling mistakes. If you run Python with `python3` instead of `python`, use `python3` in the first command.
+
+```bash
+python not_a_real_file.py
+pyhton --version
+cd week-9000
+```
+
+For each command, write these three answers in `read_first.txt`:
+
+1. The error message. Copy and paste it from your terminal.
+2. Which program reported the error. It can be Python, or it can be the terminal itself. On most computers, the terminal program is called `bash` or `zsh`. Look at the start of the message for a clue.
+3. What went wrong, in your own words.
+
+Then answer one more question about the first command:
+
+4. Imagine that you see the same error for a file that **does** exist on your computer. Give two different reasons this could happen.
+
+> Your error messages might look different from a classmate's. The exact text depends on your operating system and your terminal. That is normal. You are graded on your explanations, not on the exact text of the messages.
+
+---
+
 ## Part 1: Warmup Exercises
 
 Complete each of the following short exercises as a separate Python file. Run each script from your terminal using `python warmup1.py`, etc.
@@ -76,7 +104,11 @@ At the top of the file, paste the two or three terminal commands you used to nav
 
 ### Warmup 3: First Git Commit
 
-Make at least one meaningful commit with your warmup files so far, and run `git log --oneline`. Paste the output as a comment. Your hash and message will differ from the example below:
+Before you commit, read what Git can see. Run `git status`, then `git add .`, then `git status` again. Paste both `git status` outputs as comments at the top of `warmup3.py`. Below them, write one or two sentences, in your own words, that describe what changed between the first output and the second.
+
+Your output will look different from a classmate's, and that is fine. You will learn the names for each part of this output next week.
+
+Now make at least one meaningful commit with your warmup files so far, and run `git log --oneline`. Paste the output as a comment. Your hash and message will differ from the example below:
 
 ```python
 # git log --oneline output:
@@ -89,13 +121,28 @@ Then write a short script that prints a message of your choice — something tha
 
 ---
 
-### Warmup 4: Read an Error Message
+### Warmup 4: Fix a Script You Did Not Write
 
-Write a script that contains a deliberate bug — for example, use a variable name that hasn't been defined, or forget to convert a string to an integer before doing math. Run it, read the error message, then fix the bug. Add a comment block describing:
+Someone else wrote this tip calculator, and it has a bug. Copy it into `warmup4.py` exactly as written:
 
-1. What the error message said (paste it)
-2. What caused it
-3. How you fixed it
+```python
+print("Starting the tip calculator")
+bill = "40.50"
+bill = int(bill)
+tip = bill * 0.2
+print(f"Tip: {tip:.2f}")
+print(f"Total: {bill + tip:.2f}")
+```
+
+Do not run it yet. Write your answers as comments at the top of the file.
+
+1. **Predict.** Which lines will print before Python stops? Write your prediction.
+2. **Run.** Run `python warmup4.py` in your terminal. Paste the last line of the error message.
+3. **Read.** Which line number caused the error, according to the error message? In your own words, why did that line fail?
+4. **Explain.** Python stopped at the error. What happened to the lines after it?
+5. **Fix.** Change the code so the script runs and the bill is still 40.50. Run it again and paste the new output.
+
+> You are not graded on whether your prediction is correct. You are graded on your explanations and on a script that runs.
 
 **Save as:** `warmup4.py`
 
@@ -185,7 +232,28 @@ Work happens in the student's **forked** `python-intro-homework` repo, on an
 organizational conventions — do NOT fail correct code for sitting in a different
 folder or path; the reviewer cannot see the student's filesystem. Submission
 mechanics (fork, branch, PR base) are not graded from the code. Expected files:
-`warmup1.py`, `warmup2.py`, `warmup3.py`, `warmup4.py`, `mini_project.py`.
+`read_first.txt`, `warmup1.py`, `warmup2.py`, `warmup3.py`, `warmup4.py`,
+`mini_project.py`.
+
+- **Read First — Terminal Error Messages (`read_first.txt`)** — for each of the
+  three commands (`python not_a_real_file.py`, `pyhton --version`,
+  `cd week-9000`): the pasted error message, which program reported it, and what
+  went wrong in the student's own words. Plus question 4: two reasons the first
+  error could appear for a file that does exist. **Grade the explanations, not
+  the exact message text.** The pasted messages differ by operating system and
+  terminal (bash, zsh, or Git Bash on Windows), and the Python message may start
+  with a long path to the Python program. Do NOT fail a message because its
+  wording differs from another student's. Sound answers:
+  - Command 1: reported by Python; the file does not exist in the current folder.
+  - Command 2: reported by the terminal (`bash` or `zsh`); there is no command
+    named `pyhton` because it is misspelled.
+  - Command 3: reported by the terminal (`bash` or `zsh`); there is no folder
+    named `week-9000` in the current folder.
+  - Question 4: accept any two real causes, for example: the terminal is in a
+    different folder from the file, the file name is misspelled or has different
+    capitalization, or the file has a different extension (such as `.txt`).
+  `Example — adapt to your own layout`: any readable layout in the text file is
+  fine.
 
 - **Warmup 1 — Prove Python Is Working** — script prints the message, and a
   comment block at the top shows the `python warmup1.py` command and its output.
@@ -196,17 +264,33 @@ mechanics (fork, branch, PR base) are not graded from the code. Expected files:
   ("April 24, 2026") and the navigation paths (`cd Desktop/python-intro-homework`,
   etc.) are samples — the date comes from input and the student's paths will
   differ; do not require the literal example text.
+- **Warmup 3 — `git status` reading** — comments at the top of `warmup3.py`
+  show two pasted `git status` outputs, one before `git add .` and one after,
+  plus one or two sentences describing what changed. A sound description says
+  that the files (or folder) listed as untracked before `git add` are listed as
+  changes to be committed afterward. Do NOT require the words "staged" or
+  "untracked"; students learn these terms in Week 3. `Example — adapt to your own
+  layout`: file names, branch name, and paths in the output will differ. Git may
+  list the folder (for example `../` or `week-2/`) instead of single files before
+  `git add`, and that is correct.
 - **Warmup 3 — First Git Commit** — a comment block shows real `git log --oneline`
   output (short hash + message, at least one meaningful commit), and the script
   prints a "what I learned" message. `Example — adapt to your own layout`: the hash
   (`a3f91bc`) and commit message are samples — do not require the literal example;
   any real-looking log output and any learning message pass.
-- **Warmup 4 — Read an Error Message** — the file contains a deliberate bug that
-  the student then FIXED, so the submitted file runs cleanly, plus a comment naming
-  the error, its cause, and the fix. `Example — adapt to your own layout`: the
-  specific bug and error type are the student's choice — do not require a
-  particular one. Required: the submitted file runs without error (bug fixed, not
-  left broken).
+- **Warmup 4 — Fix a Script You Did Not Write** — `warmup4.py` contains the
+  provided tip calculator with the bug FIXED, so the submitted file runs cleanly,
+  plus five comment answers. `Use exactly as written`: the provided script,
+  apart from the fix. **Grade the explanations, not the prediction.** Do NOT fail
+  a student because the prediction (answer 1) was wrong. Sound answers:
+  (2) `ValueError: invalid literal for int() with base 10: '40.50'`;
+  (3) line 3, because `int()` cannot convert a string that contains a decimal
+  point; (4) the lines after the error never ran, so the tip and total were not
+  printed; (5) output `Tip: 8.10` and `Total: 48.60`. Accept any fix that keeps
+  the bill at 40.50, such as `float(bill)` on line 3, or `bill = 40.50` with the
+  conversion line removed. Required: the submitted file runs without error, and
+  the bill is still 40.50. A fix that changes the bill to a whole number (for
+  example `"40"`) avoids the bug instead of fixing it, so do not accept it.
 - **Mini-Project — Temperature Converter (`mini_project.py`)** — prompts for a
   Fahrenheit temperature with `input()`, converts it, and prints the result rounded
   to one decimal place using an f-string. `Use exactly as written`: the conversion

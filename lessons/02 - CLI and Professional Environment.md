@@ -11,6 +11,7 @@ This week, I can...
 * Install Python and VS Code and verify that both are working.
 * Navigate my file system using terminal commands (`pwd`, `ls`, `cd`, `mkdir`).
 * Run a Python script from the command line.
+* Read a terminal error message and tell whether Python or the terminal reported it.
 * Configure Git with my name and email and explain the difference between Git and GitHub.
 
 ## Topics

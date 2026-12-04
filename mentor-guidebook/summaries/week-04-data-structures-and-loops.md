@@ -18,11 +18,14 @@
 
 Normal Git workflow: `assignment-4` branch, `week-4/assignment-4/` folder, submit PR link + video reflection link in CTD Learns. Assignment reprints the full GitHub cycle as a reference at the bottom.
 
+- **Read First (new, `read_first.txt`)** — Task A: `roommate_list = my_list`, then `.append()`; predict `my_list`, explain why it changed, and fix it with a real copy (`[:]` works with what they know). Task B: look up `scores["luis"]` in a dictionary with the key `"Luis"`, read the `KeyError`, explain it, and fix it so both a lowercase name and an unknown name work; then explain why a dictionary fits better than two parallel lists. Graded on the explanation and fix, not the prediction.
 - **Part 1 — three warmups, separate files.** `warmup1.py`: list indexing/slicing/reverse, no loops. `warmup2.py`: student dict (incl. a `subjects` list), loop with `.items()`, add a key. `warmup3.py`: two lists → sets → union/intersection/difference.
 - **Part 2 — `mini_project.py`, "Student Roster Analyzer."** Copy a provided `students` list (dicts with `name`, `score`, `subject`) from `week-4/data/roster.py`. Must: find top scorer (loop-tracked — **`max()` on the list explicitly disallowed**), compute class average by accumulation, collect unique subjects into a set, and append names of students scoring above 75.
 - **Video reflection (3–5 min):** list vs. dict tradeoff, walk through the manual top-scorer loop, and what was confusing about nested data.
 
 ## Likely trouble spots
+
+- **Two names for one list (Read First Task A)** — the lesson covers mutability but not aliasing, so most students will predict wrong. That is expected. Check that the explanation says both names refer to the same list.
 
 - **Manual top-scorer loop** — the assignment bans `max()`, so students must hand-roll the max-tracking pattern (init a best score + name, compare each iteration). Common bug: not updating both variables together, or initializing badly.
 - **`{}` is a dict, not a set** — empty-set gotcha called out in the lesson; watch for it in warmup3.

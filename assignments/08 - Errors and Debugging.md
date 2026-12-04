@@ -15,32 +15,115 @@ The PR URL should look like `github.com/your-username/python-intro-homework/pull
 
 ---
 
+## Read First: Errors You Cannot See, and a Test Report
+
+This week you will read a program that hides its own errors, and a report from `pytest`, a testing tool you will install later in this assignment.
+
+Write your answers in a plain text file named `read_first.txt` in your `assignment-8/` folder. For Task A, copy the code into a new practice file in the same folder to run it. You do not need to submit the practice file. Task B is reading only.
+
+### Task A: The program that never complains
+
+This function should add up the amounts in a list of rows. Copy it exactly as written:
+
+```python
+def total_amount(rows):
+    total = 0
+    for row in rows:
+        try:
+            total += float(row["amount"])
+        except:
+            pass
+    return total
+
+
+rows = [
+    {"name": "Alice", "amount": "12.50"},
+    {"name": "Bob", "amount": "8.75"},
+    {"name": "Cleo", "amount": "abc"},
+    {"name": "Dev", "ammount": "20.00"},
+]
+
+print("Total:", total_amount(rows))
+```
+
+1. **Predict.** What will the program print?
+2. **Run.** Run the program and write the real output.
+3. **Explain.** Two rows were not counted. For each one, name the row and the error that the `except` block caught and hid. Read the rows carefully.
+4. **Fix.** Change the `except` block so that it catches only `ValueError` and prints a message that names the skipped row. Run the program again and paste the new output.
+5. **Judge.** Your fixed program now crashes on one of the rows. Is that crash better or worse than the original program, which printed a total and never crashed? Explain your answer in two or three sentences.
+
+### Task B: Read a test report
+
+A student wrote this function and these tests. They are shown here so you can read them. You do not need to run them.
+
+```python
+# discount.py
+def apply_discount(price, percent):
+    """Return the price after taking off a percent (for example, 20 means 20% off)."""
+    return price - percent / 100
+```
+
+```python
+# test_discount.py
+from discount import apply_discount
+
+
+def test_no_discount():
+    assert apply_discount(50, 0) == 50
+
+
+def test_twenty_percent_off():
+    assert apply_discount(50, 20) == 40
+```
+
+When the student ran `pytest`, they saw this report:
+
+```
+============================= test session starts ==============================
+platform darwin -- Python 3.12.0, pytest-8.3.4, pluggy-1.7.0
+rootdir: /Users/you/python-intro-homework/week-8/assignment-8
+collected 2 items
+
+test_discount.py .F                                                      [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_twenty_percent_off ____________________________
+
+    def test_twenty_percent_off():
+>       assert apply_discount(50, 20) == 40
+E       assert 49.8 == 40
+E        +  where 49.8 = apply_discount(50, 20)
+
+test_discount.py:9: AssertionError
+=========================== short test summary info ============================
+FAILED test_discount.py::test_twenty_percent_off - assert 49.8 == 40
+========================= 1 failed, 1 passed in 0.01s ==========================
+```
+
+Use the "Reading a Failing Test" section of the `pytest` lesson to help you read it. Answer these questions:
+
+1. How many tests passed, and how many failed?
+2. What is the name of the test that failed?
+3. What value did `apply_discount(50, 20)` return, and what value did the test expect?
+4. Is the bug in `discount.py` or in `test_discount.py`? Explain how you know.
+5. `test_no_discount` passed, but the function has a bug. Why did that test pass?
+6. Write a corrected `return` line for `apply_discount`.
+
+> You are not graded on whether your predictions are correct. You are graded on your explanations, your fixes, and your judgment.
+
+---
+
 ## Part 1: Warmup Exercises
 
-Complete each of the following short exercises as a separate Python file. Data files for this week are in the `week-8/data/` folder — reference them from your `assignment-8/` working directory using the path `../data/filename`.
+Complete each of the following short exercises as a separate file. Data files for this week are in the `week-8/data/` folder — reference them from your `assignment-8/` working directory using the path `../data/filename`.
 
 ---
 
-### Warmup 1: Validate Numeric Input
+### Warmup 1: Safe Division Function
 
-Write a loop that asks the user to enter a number. If they enter something that can't be converted to a number, catch the `ValueError` with `try`/`except`, print a message, and ask again. Once you have a valid number, print it and stop. The example session below shows the format — your inputs and message wording might differ:
+Write a function `safe_divide(numerator, denominator)` that returns the result of dividing `numerator` by `denominator`. Inside the function, use `try`/`except ZeroDivisionError` so that dividing by zero returns `None` instead of crashing.
 
-```
-Enter a number: hello
-That's not a valid number. Try again.
-Enter a number: abc
-That's not a valid number. Try again.
-Enter a number: 42
-You entered: 42.0
-```
-
-**Save as:** `warmup1.py`
-
----
-
-### Warmup 2: Safe Division
-
-Ask the user for two numbers. Compute the result of dividing the first by the second. Use `try`/`except ZeroDivisionError` to catch division by zero and print a friendly message instead of crashing. The example sessions below show the format for two different inputs — your numbers and message wording might differ:
+Below the function, write a short program that asks the user for two numbers, calls `safe_divide`, and prints either the result or a friendly message when the result is `None`. Put this program inside an `if __name__ == "__main__":` block, so that `pytest` can import your function in Warmup 4 without running the `input()` lines. The example sessions below show the format — your numbers and message wording might differ:
 
 ```
 Enter the numerator: 10
@@ -54,11 +137,11 @@ Enter the denominator: 4
 10.0 ÷ 4.0 = 2.5
 ```
 
-**Save as:** `warmup2.py`
+**Save as:** `warmup1.py`
 
 ---
 
-### Warmup 3: Handle a Missing File
+### Warmup 2: Handle a Missing File
 
 Write a script that attempts to open `../data/missing.txt` (this file does not exist). Use `try`/`except FileNotFoundError` to catch the error and print a helpful message rather than a traceback. The example below shows the format — your message wording might differ:
 
@@ -66,30 +149,53 @@ Write a script that attempts to open `../data/missing.txt` (this file does not e
 Error: "missing.txt" was not found. Please check the file path and try again.
 ```
 
+**Save as:** `warmup2.py`
+
+---
+
+### Warmup 3: Install `pytest`
+
+Your `python-intro-homework` repository has a `requirements.txt` file at its top level. It lists the packages for this course, including `pytest`.
+
+1. Activate your virtual environment. Check that you see `(.venv)` at the start of your terminal prompt.
+2. Go to the top level of your `python-intro-homework` folder and run `pip install -r requirements.txt`.
+3. Run `pytest --version` and `pip freeze`.
+4. Write a short script that imports `pytest` and prints its version with `pytest.__version__`. At the top of the script, paste the output of `pytest --version` and the output of `pip freeze` as comments.
+
+The example below shows the format — your version numbers and package list will differ:
+
+```python
+# pytest --version output:
+# pytest 8.3.4
+#
+# pip freeze output:
+# iniconfig==2.0.0
+# packaging==24.2
+# pluggy==1.5.0
+# pytest==8.3.4
+import pytest
+
+print("pytest version:", pytest.__version__)
+```
+
+> If you see `command not found: pytest`, your virtual environment is not active, or you installed `pytest` while a different environment was active. The Common Problems table in the `pytest` lesson can help.
+
 **Save as:** `warmup3.py`
 
 ---
 
-### Warmup 4: Virtual Environment Setup
+### Warmup 4: Test Your Safe Division Function
 
-Set up a virtual environment for your project, install the `requests` library, and generate a `requirements.txt` with `pip freeze`. Then write a short script that imports `requests` and prints its version. Paste the contents of your `requirements.txt` as a comment at the top of the file. The example below shows the format — your package list and version numbers will differ depending on when you install:
+Create a test file named `test_warmup1.py` in your `assignment-8/` folder. Import `safe_divide` from `warmup1` and write at least three test functions:
 
-```python
-# requirements.txt contents:
-# certifi==2024.2.2
-# charset-normalizer==3.3.2
-# idna==3.6
-# requests==2.31.0
-# urllib3==2.2.1
-```
+- At least two tests for the **success path**. Use at least one division that does not give a whole number, such as `10 / 4`.
+- At least one test for the **failure path**: dividing by zero returns `None`.
 
-Example output — your version number will differ:
+Give each test a name that starts with `test_` and describes what it checks. Run `pytest` from your `assignment-8/` folder, and paste the last line of the report (the summary line) as a comment at the top of `test_warmup1.py`. All of your tests should pass.
 
-```
-requests version: 2.31.0
-```
+Then check that your tests can fail. Change the `return` line in `safe_divide` so that it gives a wrong answer, run `pytest`, and read the failure report. Change the line back before you submit.
 
-**Save as:** `warmup4.py`
+**Save as:** `test_warmup1.py`
 
 ---
 
@@ -230,40 +336,74 @@ Do not fail a path, and do not fail anything that depends on seeing the provided
 data files, since the reviewer cannot read them. Submission mechanics (branch, PR
 base) are not graded from the code. This repo is cumulative — folders from earlier
 weeks are expected to remain; do not tell the student to remove prior-week work.
-Expected files: `warmup1.py`, `warmup2.py`, `warmup3.py`, `warmup4.py`,
-`mini_project.py`.
+Expected files: `read_first.txt`, `warmup1.py`, `warmup2.py`, `warmup3.py`,
+`test_warmup1.py`, and `mini_project.py`. Students may also include a practice
+file for Read First Task A. Do NOT fail a submission for including it or leaving
+it out. This assignment has four warmups, and the fourth one is the test file
+`test_warmup1.py`, not `warmup4.py`. The old "Validate Numeric Input" and
+"Virtual Environment Setup" (`requests`) warmups were removed; do NOT ask for
+them.
 
-- **Warmup 1 — Validate Numeric Input** — a loop that asks for a number, catches
-  `ValueError` with `try`/`except` when the input cannot be converted, prints a
-  message, and asks again, stopping once a valid number is entered. Required,
-  because the assignment states each one: `try`/`except` catching `ValueError`
-  specifically, a loop that repeats on bad input, and the value printed at the
-  end. `Example — adapt to your own layout`: the sample inputs (hello, abc, 42),
-  all prompt and message wording, and whether the result prints as `42.0` or `42`
-  — grade the behavior, not the strings.
-- **Warmup 2 — Safe Division** — asks for two numbers, divides the first by the
-  second, and catches `ZeroDivisionError` with `try`/`except` so a zero
-  denominator prints a message instead of crashing. `Use exactly as written`:
-  `except ZeroDivisionError` (not a bare `except`). `Example — adapt to your own
-  layout`: the sample numbers, the `÷` symbol, and all message wording are the
-  student's own.
-- **Warmup 3 — Handle a Missing File** — attempts to open a file that does not
+- **Read First — Task A: The program that never complains (`read_first.txt`)**
+  — five answers. **Grade the explanations, the fix, and the judgment, not the
+  prediction.** Do NOT fail a student because a prediction was wrong. The real
+  output is `Total: 21.25`. (3) The two rows not counted are Cleo, whose amount
+  `"abc"` is not a number (a `ValueError`), and Dev, whose key is misspelled as
+  `"ammount"` (a `KeyError`). (4) The fix uses `except ValueError:` and prints a
+  message naming the row; the new output prints a message for Cleo, and then the
+  program stops with `KeyError: 'amount'` on Dev's row. Accept any message
+  wording. (5) This is a judgment question with no single right answer. A sound
+  answer says that the crash is better, or at least more useful, because it
+  reveals a real bug (the misspelled key) that the original program hid while
+  printing a wrong total. An answer that argues the crash is worse passes only
+  if it also recognizes that the original total of 21.25 was wrong and that the
+  student would not have known.
+- **Read First — Task B: Read a test report (`read_first.txt`)** — six answers.
+  (1) 1 passed, 1 failed. (2) `test_twenty_percent_off`. (3) It returned `49.8`;
+  the test expected `40`. (4) The bug is in `discount.py`: 20% off 50 is 40, so
+  the test's expected value is correct, and the function's result is wrong. (5)
+  With a 0 percent discount, subtracting `0 / 100` gives the right answer by
+  chance, so the bug does not show. (6) A correct line, such as
+  `return price - price * percent / 100` or `return price * (1 - percent / 100)`.
+  Task B is reading only; do not require evidence that the student ran the code.
+- **Warmup 1 — Safe Division Function** — a function
+  `safe_divide(numerator, denominator)` that returns the result, catches
+  `ZeroDivisionError` inside the function, and returns `None` for a zero
+  denominator; then a program inside an `if __name__ == "__main__":` block that
+  asks for two numbers, calls the function, and prints the result or a friendly
+  message. `Use exactly as written`: the function name `safe_divide`, its two
+  parameters, `except ZeroDivisionError` (not a bare `except`), and `None` as the
+  zero-denominator return value (Warmup 4's tests depend on these). Required: the
+  `input()` calls are inside the `if __name__ == "__main__":` block. `Example —
+  adapt to your own layout`: the parameter names may differ as long as there are
+  two in that order, and the sample numbers, the `÷` symbol, and all message
+  wording are the student's own.
+- **Warmup 2 — Handle a Missing File** — attempts to open a file that does not
   exist and catches `FileNotFoundError`, printing a message instead of a
   traceback. `Use exactly as written`: `except FileNotFoundError`. `Example —
   adapt to your own layout`: the message wording — the assignment asks for "a
   helpful message," so any clear message passes; do not require the sample text.
   Required: the script runs to completion without showing a traceback.
-- **Warmup 4 — Virtual Environment Setup** — a script that imports `requests` and
-  prints its version, with the contents of a `pip freeze`-generated
-  `requirements.txt` pasted as a comment at the top. Required: `requests` is
-  imported, its version is printed, and a requirements comment block is present.
-  `Example — adapt to your own layout`: **every version number and the exact
-  package list — these depend on when the student installed, so
-  `requests==2.31.0` and the surrounding packages will not match. Do not fail a
-  different version or a different set of transitive dependencies.** Whether
-  `requirements.txt` is also committed as its own file is not specified by the
-  assignment — do not fail either choice. The virtual environment itself cannot be
-  seen by the reviewer; do not fail its absence.
+- **Warmup 3 — Install `pytest`** — a script that imports `pytest` and prints
+  `pytest.__version__`, with the pasted output of `pytest --version` and
+  `pip freeze` as comments at the top. Required: `pytest` is imported, its
+  version is printed, and both pasted outputs are present, with `pytest` listed in
+  the `pip freeze` output. `Example — adapt to your own layout`: **every version
+  number and the exact package list depend on the student's machine and install
+  date. Do not fail a different version or different packages.** The `pip
+  freeze` output may also list other packages the student installed earlier. The
+  virtual environment cannot be seen by the reviewer; do not fail its absence.
+- **Warmup 4 — Test Your Safe Division Function (`test_warmup1.py`)** — a test
+  file that imports `safe_divide` from `warmup1` and has at least three test
+  functions whose names start with `test_`: at least two success-path tests, one
+  of them with a result that is not a whole number, and at least one
+  failure-path test that checks that a zero denominator returns `None`, plus the
+  pasted `pytest` summary line as a comment at the top. Required: the tests use
+  `assert`, and the pasted summary shows no failures (for example `3 passed`).
+  `Example — adapt to your own layout`: test names, test values, and the number of
+  tests above three are the student's own. Accept `is None` or `== None` in the
+  failure-path test. The "check that your tests can fail" step is practice; do not
+  require evidence of it.
 - **Mini-Project — Defensive CSV Reader (`mini_project.py`)** — reads a messy CSV
   defensively and prints a summary. Required, because the assignment states each
   step: the file opening is wrapped in `try`/`except FileNotFoundError` (printing

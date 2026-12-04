@@ -105,6 +105,51 @@ greet("Luis")    # Output: Hello, Luis!
 
 When a caller doesn't provide a value, the default is used. Parameters with defaults must come *after* any required parameters in the function definition.
 
+### Checking a Function with `assert`
+
+When a function returns a value, you can check that the value is correct. Python has a statement for this called `assert`. An `assert` statement checks a condition:
+
+- If the condition is `True`, nothing happens, and the program continues.
+- If the condition is `False`, Python stops and raises an `AssertionError`.
+
+```python
+def square(number):
+    return number * number
+
+assert square(4) == 16
+assert square(0) == 0
+assert square(-3) == 9
+print("All checks passed.")  # Output: All checks passed.
+```
+
+Each `assert` line is a small **test**: it calls the function with a value you choose and compares the result with the answer you expect.
+
+Now imagine that the function has a bug:
+
+```python
+def square(number):
+    return number * 2   # Bug: doubles the number instead of squaring it
+
+assert square(2) == 4
+assert square(4) == 16
+print("All checks passed.")
+```
+
+Output:
+
+```
+Traceback (most recent call last):
+  File "squares.py", line 5, in <module>
+    assert square(4) == 16
+AssertionError
+```
+
+The traceback shows which check failed. `square(4)` did not return `16`, so the function has a bug. `"All checks passed."` never prints, because Python stops at the failed check.
+
+Notice that the first check, `square(2) == 4`, passed even though the function is wrong. This happens because 2 doubled is 4, and 2 squared is also 4. Choose test values that a wrong function would get wrong, and test more than one value.
+
+You will write `assert` checks for your own functions this week and next week. In Week 8, you will learn `pytest`, a tool that runs many tests at once and gives more detailed reports.
+
 ### 🎬 Video: Functions
 
 **"Python Tutorial for Beginners 8: Functions"** (Corey Schafer)
