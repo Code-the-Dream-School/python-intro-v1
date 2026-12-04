@@ -121,13 +121,28 @@ Then write a short script that prints a message of your choice — something tha
 
 ---
 
-### Warmup 4: Read an Error Message
+### Warmup 4: Fix a Script You Did Not Write
 
-Write a script that contains a deliberate bug — for example, use a variable name that hasn't been defined, or forget to convert a string to an integer before doing math. Run it, read the error message, then fix the bug. Add a comment block describing:
+Someone else wrote this tip calculator, and it has a bug. Copy it into `warmup4.py` exactly as written:
 
-1. What the error message said (paste it)
-2. What caused it
-3. How you fixed it
+```python
+print("Starting the tip calculator")
+bill = "40.50"
+bill = int(bill)
+tip = bill * 0.2
+print(f"Tip: {tip:.2f}")
+print(f"Total: {bill + tip:.2f}")
+```
+
+Do not run it yet. Write your answers as comments at the top of the file.
+
+1. **Predict.** Which lines will print before Python stops? Write your prediction.
+2. **Run.** Run `python warmup4.py` in your terminal. Paste the last line of the error message.
+3. **Read.** Which line number caused the error, according to the error message? In your own words, why did that line fail?
+4. **Explain.** Python stopped at the error. What happened to the lines after it?
+5. **Fix.** Change the code so the script runs and the bill is still 40.50. Run it again and paste the new output.
+
+> You are not graded on whether your prediction is correct. You are graded on your explanations and on a script that runs.
 
 **Save as:** `warmup4.py`
 
@@ -263,12 +278,19 @@ mechanics (fork, branch, PR base) are not graded from the code. Expected files:
   prints a "what I learned" message. `Example — adapt to your own layout`: the hash
   (`a3f91bc`) and commit message are samples — do not require the literal example;
   any real-looking log output and any learning message pass.
-- **Warmup 4 — Read an Error Message** — the file contains a deliberate bug that
-  the student then FIXED, so the submitted file runs cleanly, plus a comment naming
-  the error, its cause, and the fix. `Example — adapt to your own layout`: the
-  specific bug and error type are the student's choice — do not require a
-  particular one. Required: the submitted file runs without error (bug fixed, not
-  left broken).
+- **Warmup 4 — Fix a Script You Did Not Write** — `warmup4.py` contains the
+  provided tip calculator with the bug FIXED, so the submitted file runs cleanly,
+  plus five comment answers. `Use exactly as written`: the provided script,
+  apart from the fix. **Grade the explanations, not the prediction.** Do NOT fail
+  a student because the prediction (answer 1) was wrong. Sound answers:
+  (2) `ValueError: invalid literal for int() with base 10: '40.50'`;
+  (3) line 3, because `int()` cannot convert a string that contains a decimal
+  point; (4) the lines after the error never ran, so the tip and total were not
+  printed; (5) output `Tip: 8.10` and `Total: 48.60`. Accept any fix that keeps
+  the bill at 40.50, such as `float(bill)` on line 3, or `bill = 40.50` with the
+  conversion line removed. Required: the submitted file runs without error, and
+  the bill is still 40.50. A fix that changes the bill to a whole number (for
+  example `"40"`) avoids the bug instead of fixing it, so do not accept it.
 - **Mini-Project — Temperature Converter (`mini_project.py`)** — prompts for a
   Fahrenheit temperature with `input()`, converts it, and prints the result rounded
   to one decimal place using an f-string. `Use exactly as written`: the conversion
