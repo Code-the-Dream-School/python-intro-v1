@@ -7,6 +7,10 @@ These apply no matter which extension track you choose.
 - **Modular design:** All extension logic in reusable functions with clear parameters and return values
 - **Standard library usage:** Use at least one standard library module beyond `csv` (e.g., `os`, `datetime`)
 - **Version control:** All work committed and submitted via pull request; commit history shows incremental progress across both weeks
+- **Testing:** Add `pytest` tests for your extension to `test_main.py`, next to your Week 10 tests. Test the function that prepares your data, not the chart drawing or the file writing:
+  - **Option A:** at least three tests for the function that prepares your chart data, for example a function that counts records per category or picks the top 10. Test three cases: a normal case with values that you can work out by hand, an empty list, and one more case that could go wrong with your data. For example, test a record with a missing field, or more records than your chart shows.
+  - **Option B:** at least one test for each cleaning decision that you describe in your `## Data Cleaning Decisions` section, and at least three tests in total. Each test passes in a few records that you write by hand, with exactly the problem that the decision handles.
+  - Your tests must not call the API. Run `pytest` from your project folder. All of your tests, from both weeks, should pass.
 - **Video demo:** A screen-recorded video (2–4 min) walking through your running project and explaining one technical decision you made
 
 ---
@@ -33,6 +37,7 @@ These apply no matter which extension track you choose.
 Your final repository must include:
 
 - `main.py` — the entry point for your CLI tool
+- `test_main.py` — your Week 10 tests plus your new extension tests
 - Any additional `.py` files you created
 - `requirements.txt` — all third-party packages used
 - `README.md` — complete with project description, API used, how to run, CLI interactions, extension track, written explanation (Visualization or Data Cleaning Decisions section, depending on your track), and your video demo link
@@ -56,7 +61,7 @@ Record a 2–4 minute video showing your completed project. Include the link in 
 Your video should address:
 
 1. Run the complete project from `main.py` entry to output — show it working live.
-2. Show the extension deliverable (your chart or your CSV file) and explain one decision you made while building it.
+2. Show the extension deliverable (your chart or your CSV file) and explain one decision you made while building it. Then show the test that checks that decision, and run `pytest`.
 3. If you had more time, what would you add or improve?
 
 Requirements:
@@ -76,6 +81,7 @@ Upload to YouTube (unlisted) or Loom.
 |---|---|---|---|
 | **Extension Track** | Extension not attempted, or broken and does not run. | Extension requirements met: chart answers a stated question with appropriate labels (A), or CSV exported with cleaned data and written explanation (B). | Chart is polished and well-labeled (A), or data cleaning handles multiple edge cases with clear reasoning (B). Written explanation reflects genuine decision-making, not just a description of the code. |
 | **Modular Design** | Extension logic mixed into existing functions or written as one monolithic block. | Extension logic is in dedicated functions with clear parameters and return values. | Functions are well-named and single-purpose. The extension integrates cleanly with the Week 10 codebase. |
+| **Testing** | No tests for the extension, tests that call the API, or tests that fail. | At least three tests for the extension's data function. (A) Tests check the chart data for a normal case, an empty list, and one more case that could go wrong. (B) Each cleaning decision in the README has a test. All tests from both weeks pass. | Test data is chosen to catch specific bugs (for example, ties or more than 10 records for a top-10 chart), or tests cover edge cases beyond the decisions in the README. |
 | **Standard Library** | No standard library module used beyond `csv`. | At least one standard library module used appropriately. | Standard library usage is well-chosen and adds real value (e.g., `datetime` for timestamps, `os.path` for file handling). |
 | **Version Control** | All extension work in a single commit. | Multiple commits show incremental progress. Work submitted via pull request. | Commit messages are descriptive and reflect meaningful stages of development across both weeks. |
 | **Video Demo** | No video submitted, or video does not show the running program. | 2–4 minute video walks through the running project and explains one technical decision. | Technical explanation goes beyond what the code says to *why* the decision was made. |
@@ -167,8 +173,8 @@ commit history are not gradable from the code itself.
 
 **This week's diff contains both weeks' work.** The assignment tells students to update
 their Week 10 pull request from the same branch and explicitly not to squash their Week
-10 commits, so Week 10's `main.py`, its API fetching and parsing, and its CLI are all
-expected to be present. That earlier code is **not re-graded here** — do not fault its
+10 commits, so Week 10's `main.py`, its API fetching and parsing, its CLI, and its
+`test_main.py` tests are all expected to be present. That earlier code is **not re-graded here** — do not fault its
 quality, do not treat it as stray or duplicated, and never tell the student to remove or
 squash it. Grade the extension that Part II adds. The student also chose their own
 public API in Week 10, so the reviewer cannot know the response structure, field names,
@@ -209,6 +215,29 @@ or output values — grade structure and behavior, never the data.
   heading level if the section is clearly present. `Example — adapt to your own layout`:
   which fields were kept, every cleaning decision made, the CSV's column set, and the
   filename.
+- **Universal — Testing (`test_main.py`)** — the Week 10 tests stay, and the
+  student adds `pytest` tests for the extension's data function. Required, for the
+  chosen track only:
+  - **Option A:** at least three `test_` functions for the function that prepares
+    the chart data (counts, totals, a sorted or top-N list, or similar): a normal
+    case whose expected values can be worked out from the sample records, an empty
+    list, and one more case that could go wrong (a missing field, more records than
+    the chart shows, a tie, or similar). The chart-drawing function does not need a
+    test. If the student's chart code has no separate data function, that is a
+    Modular Design problem as well as a Testing one.
+  - **Option B:** at least one `test_` function for each cleaning decision
+    described in the `## Data Cleaning Decisions` section, and at least three in
+    total. Check the decisions in the README against the tests, and flag a
+    described decision that no test checks. The export function does not need a
+    test.
+  - Both tracks: sample records are written by hand in the test file (or loaded
+    from a small committed `.json` file); no test calls the API or uses
+    `requests`. Because the reviewer cannot run `pytest`, check that each `assert`
+    matches what the function would return for its sample data, and flag one that
+    clearly would not. `Use exactly as written`: the `test_` prefix on test
+    function names. `Example — adapt to your own layout`: the function names, the
+    sample records, the test names after `test_`, and whether the extension tests
+    sit in `test_main.py` or in a second `test_`-prefixed file.
 - **`main.py`** — still the entry point, carried forward from Week 10. `Use exactly as
   written`: the filename.
 - **Additional `.py` files** — any extra modules the student created are expected and
@@ -239,5 +268,8 @@ down, a student for omitting any of the following:**
 - **Descriptive commit messages** spanning both weeks. Multiple commits are required;
   their wording is not.
 - **A technical explanation in the video that goes beyond the code to the "why."**
+- **Tests beyond the required ones** — test data chosen to catch a specific bug
+  (ties, more than N records for a top-N chart) or edge cases beyond the README's
+  decisions. The Testing row's Exceeds column. The required tests meet the bar.
 
 </details>
