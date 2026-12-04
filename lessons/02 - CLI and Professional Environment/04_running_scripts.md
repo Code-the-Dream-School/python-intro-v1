@@ -95,7 +95,7 @@ The code ran successfully, it just didn't print anything. This is normal and not
 
 ## When Something Goes Wrong
 
-If your script has an error, Python will display the error message in the terminal instead of running the program. This is the same kind of traceback you learned about in Week 1's debugging lesson, just displayed in your terminal now instead of in the online IDE.
+If your script has an error, Python will display the error message in the terminal instead of running the program. This is the same kind of traceback you learned about in Week 1's debugging lesson, just displayed in your terminal now instead of in Google Colab.
 
 For example, save this buggy code as `broken.py`:
 
