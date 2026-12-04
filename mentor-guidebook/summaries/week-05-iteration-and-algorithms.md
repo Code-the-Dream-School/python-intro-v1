@@ -12,14 +12,15 @@
 ## The assignment — "Number Cruncher"
 Students build a set of warmup scripts plus a menu-driven data tool. Work goes in `week-5/assignment-5/`; submit a PR link plus a video reflection link.
 
-- **Part 1 — Warmups (4 separate files):** `warmup1.py` sum 1–100 with `for`/`range`; `warmup2.py` `while`-loop input validation for a positive integer (hint: `try`/`except` or `.isdigit()`); `warmup3.py` linear search over a name list, hand-rolled (no `.index()` / `in`); `warmup4.py` FizzBuzz 1–30 (check combined case first).
+- **Read First (new, `read_first.txt`):** Task A: a trace table for a step-count loop with `range(1, len(steps))`, which skips index 0 (prints 22500 instead of 26700). Task B: removing failing scores while looping over the list, which skips 48 (prints `[48, 90, 72]`). Students trace or predict, run, explain, and fix. Graded on the explanation and fix, not the prediction.
+- **Part 1 — Warmups (2 separate files):** `warmup1.py` `while`-loop input validation for a positive integer (hint: `try`/`except` or `.isdigit()`); `warmup2.py` FizzBuzz 1–30 (check combined case first). The old sum-to-100 and linear-search warmups were removed to make room for Read First.
 - **Part 2 — Mini-Project (`mini_project.py`):** copy a provided `numbers` list from `week-5/data/numbers.py`; `while`-loop menu with 5 options — min, max, linear search, sort, quit. Min/max/search must be hand-rolled (no `min()`/`max()`/`in`). Sort must be **bubble sort** (swap-until-no-swaps); pseudocode is provided. Menu redisplays until Quit.
 - **Video reflection (3–5 min):** `for` vs `while` and when to choose each; walk through one algorithm implemented; describe a loop bug hit this week and how it was found/fixed.
 
 ## Likely trouble spots
 - **Bubble sort termination** — lesson and assignment now both use the **swap-until-no-swaps** flag version (`swapped = False` at the top of each pass; repeat until a pass makes zero swaps). Sticking points: forgetting to reset `swapped = False` inside the loop (infinite loop), dropping the final zero-swap confirmation pass, or conflating bubble with selection sort.
 - **`while`-loop input validation** — `warmup2` needs `try`/`except` or `.isdigit()`; note `.isdigit()` alone rejects negatives but also can't parse them, and returns False for non-numeric — students often mishandle the "hello" vs "-3" cases separately.
-- **Off-by-one on sum/search** — `range(1, 101)` for 1–100 is a classic miss; also index vs value confusion in linear search (must report index).
+- **Off-by-one in `range`** — Read First Task A plants one on purpose; in the mini-project, watch for index vs value confusion in linear search (must report index).
 - **Infinite menu / validation loops** — forgetting to update the loop variable or to `break`/exit on Quit; watch for menus that never re-prompt or never stop.
 - **Bubble sort in place vs. returning** — mutating the shared `numbers` list across menu operations; some students sort a copy and the change doesn't persist.
 - **Comprehension overreach** — after learning comprehensions, students force complex multi-condition logic into one line where a loop is clearer.
