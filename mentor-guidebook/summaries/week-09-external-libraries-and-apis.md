@@ -1,37 +1,76 @@
-# Week 9 — External Libraries and APIs (Mentor Summary)
+# Assignment 9 Answer Key — External Libraries and APIs
 
-## Key concepts taught
-- **Installing `requests`** — first third-party lib for the project; `pip install requests`, then `pip freeze > requirements.txt`. Assumes venv active (introduced Week 8).
-- **GET requests** — `requests.get(url)` returns a `Response` object (not a string, not a dict).
-- **Status codes** — check `response.status_code` before parsing; table covers 200/400/401/404/429/500, with 4xx = client, 5xx = server.
-- **Response body** — `.text` (raw string) vs `.json()` (parsed Python object). `.content` mentioned as raw bytes.
-- **JSON ↔ Python mapping** — object→dict, array→list, string→str, number→int/float, true/false→True/False, null→None.
-- **What an API is** — restaurant analogy (menu = docs, order = request, food = JSON); framed around reading docs and finding the example response first.
-- **Query parameters** — pass via `params={}` (not manual f-string URL building); requests handles encoding. Examples: Open-Meteo, Agify.
-- **Error handling** — wrap in `try/except requests.exceptions.RequestException` (the base class covering ConnectionError, Timeout, HTTPError); `raise_for_status()` as the professional pattern for 4xx/5xx.
-- **API keys** — REST Countries (v5) requires a free key: students sign up at restcountries.com, store the key in the `RESTCOUNTRIES_API_KEY` environment variable, read it with `os.environ.get()`, and send it as `Authorization: Bearer <key>`. Never committed to the repo.
-- **Navigating nested JSON** — chain key/index lookups (`country["names"]["common"]`, `country["capitals"][0]["name"]`); trace structure before coding.
-- **Transform pattern** — loop raw response into a clean flat list-of-dicts (explicitly linked back to Week 7 CSV work).
-- **`.get()` for missing keys** — safe access with fallback; the `capital` one-liner is the recurring example.
-- **Fetch-and-return function** — network logic isolated in one function returning `[]` on failure; display logic kept separate. Framed as the direct structure of the Week 10 final project.
+## File Setup
 
-## The assignment — "Country Explorer CLI" (+ 4 warmups)
-Build an interactive CLI over the REST Countries API. Work goes in `week-9/assignment-9/`; submit PR link + video reflection link.
+- Forked `python-intro-homework` repo, `assignment-9` branch, work in `week-9/assignment-9/`. PR from `assignment-9` into `main`. **URL1** = PR link; URL2 = video (not assessed).
+- `requests` must be pip-installed (`pip install requests`) and reflected in `requirements.txt`. An `import requests` at the top of each file is expected.
+- Five files: `warmup1.py`–`warmup4.py`, `mini_project.py`.
+- API output is live and varies (ages, populations, country counts, order). Grade on shape and correct parsing, not exact values.
+- `week-9/data/sample_countries.json` is provided as a **structure reference only** (to understand the response shape before writing a parser) — students still fetch live from the API; a submission that reads the sample file instead of calling the API misses the point of the assignment.
 
-- **Warmup 1** (`warmup1.py`) — GET Agify, print status code + full JSON.
-- **Warmup 2** (`warmup2.py`) — access `name`/`age`; use `.get()` for a missing key with fallback.
-- **Warmup 3** (`warmup3.py`) — loop the REST Countries list at `["data"]["objects"]`, print first 10 `names.common` values.
-- **Warmup 4** (`warmup4.py`) — `try/except RequestException` + status check against a deliberately bad URL.
-- **Mini-project** (`mini_project.py`) — fetch all countries (paging with `limit=100` + `offset`) into a list of dicts (`name`, `capital`, `region`, `population`); `while`-loop menu with search-by-name (case-insensitive partial match), filter-by-region (sorted by population desc), quit; `.get()` for missing capitals; error handling on the initial fetch. Sample JSON provided at `week-9/data/sample_countries.json`.
-- **Video reflection** (3–5 min) — what JSON is / what `.json()` returns; raw response → list of dicts walkthrough; demo of handling missing data.
+## Warmup 1: Make Your First API Request — **Objective (hybrid)**
 
-## Likely trouble spots
-- **Network/environment friction** — live requests mean flaky wifi, timeouts, or a forgotten venv activation produce `ModuleNotFoundError: requests`. Confirm install + `requirements.txt` early.
-- **REST Countries key and paging** — missing/unset `RESTCOUNTRIES_API_KEY` or no `Authorization` header gives **401**; remind students the env var must be set again in each new terminal. Responses cap at 100 countries (25 by default), so a single request "works" but quietly misses most countries — check for a loop on `offset` / `["data"]["meta"]["more"]`. Old v3.1 URLs from tutorials or AI tools no longer work.
-- **Rate limiting (429)** — re-running scripts against the same API in a loop can trip limits; taught in the status table but easy to hit while debugging.
-- **`Response` object vs data** — printing `response` (shows `<Response [200]>`) or forgetting `.json()` and indexing a string.
-- **Nested-structure confusion** — the countries are two levels down at `["data"]["objects"]`; `country["names"]` is a dict, not the name; `capitals` is a list of dicts needing `[0]["name"]`. This is the core conceptual hurdle of the week.
-- **KeyError on missing `capitals`** — some territories have no capital; must use `.get()` not `["capitals"]`.
-- **Overwriting vs appending** — `result = {...}` inside the loop instead of `result.append({...})` (called out directly in a CFU).
-- **Catching the wrong exception** — using `HTTPError` alone (misses connection errors) or bare `Exception` (too broad) instead of `RequestException`.
-- **Leaked API keys** — watch for a key pasted directly into a `.py` file and committed. If it happens, have the student delete the key on their REST Countries API Keys page, create a new one, and move it into the environment variable.
+`requests.get("https://api.agify.io/?name=michael")`, then print status code and full JSON.
+
+```
+Status code: 200
+Response: {'name': 'michael', 'age': 40, 'count': 112758}
+```
+
+**Correct if:** uses `requests.get`, prints `response.status_code`, and prints `response.json()` (the parsed dict — printed with single quotes, not `response.text`). `age`/`count` values will vary.
+**Common miss:** printing `response.text` (a string with double-quoted JSON) or the raw `<Response [200]>` object instead of the parsed dict.
+
+## Warmup 2: Access Specific JSON Fields — **Objective (hybrid)**
+
+Same endpoint; pull `name` and `age`, then a missing key via `.get()` with a fallback.
+
+```
+Name: michael
+Predicted age: 40
+Birthday: Not available
+```
+
+**Correct if:** `data["name"]` / `data["age"]` accessed directly, and the missing key uses `.get("birthday", "Not available")` (or `.get()` + conditional) so no `KeyError`.
+**Common miss:** using `data["birthday"]` (crashes with `KeyError`), or catching the error with try/except instead of using `.get()` as instructed.
+
+## REST Countries API key (applies to Warmup 3 and the mini-project)
+
+REST Countries endpoints live under `https://api.restcountries.com/countries/v5`. Every request needs the student's free key, read from the `RESTCOUNTRIES_API_KEY` environment variable and sent as `headers={"Authorization": f"Bearer {API_KEY}"}`. Without it the API returns **401**. You can't see the student's key and shouldn't expect to; flag a key hardcoded into a committed file.
+
+## Warmup 3: Loop Through a JSON List — **Objective (hybrid)**
+
+`GET https://api.restcountries.com/countries/v5/region/Europe?response_fields=names.common,population` with the `Authorization` header, take the list at `response.json()["data"]["objects"]`, print `item["names"]["common"]`, first 10 only.
+
+```
+Albania
+Andorra
+Austria
+...
+```
+
+**Correct if:** the list is pulled from `["data"]["objects"]`, name reached via nested `item["names"]["common"]`, and output sliced to 10 (`[:10]` or a counter). Exact names/order vary by API.
+**Common miss:** looping over `response.json()` directly (that's a dict with one key, `"data"`), `item["names"]` (prints the whole nested dict), `item["name"]` (no such key — it's `names`), forgetting the 10-item limit, or no `Authorization` header (401).
+
+## Warmup 4: Handle Request Errors — **Objective (hybrid)**
+
+`requests.get` in `try`/`except requests.exceptions.RequestException`; also check status code before parsing. Test against a bad URL.
+
+```
+Error: Could not reach the server. Check your connection and try again.
+```
+
+**Correct if:** unreachable host caught by `except requests.exceptions.RequestException` and a friendly message printed; and a non-200 status is handled (`status_code != 200` check or `raise_for_status()`) rather than blindly parsing.
+**Common miss:** bare `except:` or catching `Exception`; catching only `ConnectionError` (misses timeouts/HTTP errors); no status check so `.json()` runs on error responses.
+
+## Part 2: Mini-Project — Country Explorer CLI — **Subjective (hybrid)**
+
+`GET https://api.restcountries.com/countries/v5?response_fields=names.common,capitals,region,population&limit=100` with the `Authorization` header, paged with `offset` until all countries are collected, parsed into a list of dicts with keys `name`, `capital`, `region`, `population`; menu loop with search-by-name, filter-by-region, quit.
+
+- **Fetch + parse:** initial request wrapped in `try`/`except` with a status/`raise_for_status()` check; each page's `["data"]["objects"]` transformed into clean flat dicts (name from `country["names"]["common"]`, capital from `country["capitals"][0]["name"]`). Failure prints a message and exits rather than crashing.
+- **Paging trap:** one request returns at most 100 countries (25 if `limit` is left out), and there are ~249. A submission with a single request runs fine but silently misses most countries, so search for "Zimbabwe" or filter "Oceania" comes back empty or short. Expect a loop that adds 100 to `offset` until `["data"]["meta"]["more"]` is false (one request per region is also fine). The whole fetch should happen once, before the menu loop: the free plan allows 1,000 requests/month.
+- **Search (option 1):** case-insensitive partial match (`term.lower() in name.lower()`); prints each match with capital, region, population.
+- **Filter (option 2):** region match (case-insensitive is fine) sorted by population descending (`sorted(..., key=..., reverse=True)`).
+- **Missing capital:** countries with no `capitals` key/empty list show `"N/A"` (via `.get()` or conditional) instead of raising `KeyError`/`IndexError`.
+- **Menu loop:** `while` loop with options 1–3; option 3 exits cleanly; invalid input handled without crashing (nice-to-have).
+
+**Common miss:** fetching only one page (25 or 100 countries); missing `Authorization` header (401); indexing `capitals[0]["name"]` unguarded (crashes on capital-less territories); search not case-insensitive; region results unsorted or ascending.
