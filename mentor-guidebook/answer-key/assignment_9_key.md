@@ -35,7 +35,7 @@ Birthday: Not available
 
 ## REST Countries API key (applies to Warmup 3 and the mini-project)
 
-REST Countries is the v5 API at `https://api.restcountries.com/countries/v5`; the old `restcountries.com/v3.1/...` endpoints have been taken down. Every request needs the student's free key, read from the `RESTCOUNTRIES_API_KEY` environment variable and sent as `headers={"Authorization": f"Bearer {API_KEY}"}`. Without it the API returns **401**. You can't see the student's key and shouldn't expect to; flag a key hardcoded into a committed file.
+REST Countries endpoints live under `https://api.restcountries.com/countries/v5`. Every request needs the student's free key, read from the `RESTCOUNTRIES_API_KEY` environment variable and sent as `headers={"Authorization": f"Bearer {API_KEY}"}`. Without it the API returns **401**. You can't see the student's key and shouldn't expect to; flag a key hardcoded into a committed file.
 
 ## Warmup 3: Loop Through a JSON List — **Objective (hybrid)**
 
@@ -49,7 +49,7 @@ Austria
 ```
 
 **Correct if:** the list is pulled from `["data"]["objects"]`, name reached via nested `item["names"]["common"]`, and output sliced to 10 (`[:10]` or a counter). Exact names/order vary by API.
-**Common miss:** looping over `response.json()` directly (that's a dict with one key, `"data"`), `item["names"]` (prints the whole nested dict), old v3.1 field names (`item["name"]`), forgetting the 10-item limit, or no `Authorization` header (401).
+**Common miss:** looping over `response.json()` directly (that's a dict with one key, `"data"`), `item["names"]` (prints the whole nested dict), `item["name"]` (no such key — it's `names`), forgetting the 10-item limit, or no `Authorization` header (401).
 
 ## Warmup 4: Handle Request Errors — **Objective (hybrid)**
 
@@ -67,7 +67,7 @@ Error: Could not reach the server. Check your connection and try again.
 `GET https://api.restcountries.com/countries/v5?response_fields=names.common,capitals,region,population&limit=100` with the `Authorization` header, paged with `offset` until all countries are collected, parsed into a list of dicts with keys `name`, `capital`, `region`, `population`; menu loop with search-by-name, filter-by-region, quit.
 
 - **Fetch + parse:** initial request wrapped in `try`/`except` with a status/`raise_for_status()` check; each page's `["data"]["objects"]` transformed into clean flat dicts (name from `country["names"]["common"]`, capital from `country["capitals"][0]["name"]`). Failure prints a message and exits rather than crashing.
-- **Paging trap:** there is no `/all` endpoint. One request returns at most 100 countries (25 if `limit` is left out), and there are ~249. A submission with a single request runs fine but silently misses most countries, so search for "Zimbabwe" or filter "Oceania" comes back empty or short. Expect a loop that adds 100 to `offset` until `["data"]["meta"]["more"]` is false (one request per region is also fine). The whole fetch should happen once, before the menu loop: the free plan allows 1,000 requests/month.
+- **Paging trap:** one request returns at most 100 countries (25 if `limit` is left out), and there are ~249. A submission with a single request runs fine but silently misses most countries, so search for "Zimbabwe" or filter "Oceania" comes back empty or short. Expect a loop that adds 100 to `offset` until `["data"]["meta"]["more"]` is false (one request per region is also fine). The whole fetch should happen once, before the menu loop: the free plan allows 1,000 requests/month.
 - **Search (option 1):** case-insensitive partial match (`term.lower() in name.lower()`); prints each match with capital, region, population.
 - **Filter (option 2):** region match (case-insensitive is fine) sorted by population descending (`sorted(..., key=..., reverse=True)`).
 - **Missing capital:** countries with no `capitals` key/empty list show `"N/A"` (via `.get()` or conditional) instead of raising `KeyError`/`IndexError`.
