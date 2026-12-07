@@ -1,32 +1,26 @@
-# Lesson 10 — Final Project Part I
+# Week 10 — Final Project Part I (Mentor Summary)
 
-**Lesson Overview**
+This is the mandatory core of the two-week final project: fetch from a public API, transform JSON into structured Python, and wrap it in a CLI. No new syntax — students integrate Weeks 6–9 skills into their own project. Delivered in two phases (core program, then CLI) plus planning (Phase 0).
 
-The final project spans two weeks. This week you build the foundation that every student completes: a Python program that connects to a real public API, transforms the data it returns, and lets a user interact with it through a command-line interface.
+## Key concepts taught
+- **API integration via `requests`** — `requests.get(url)` + `response.raise_for_status()` + `response.json()`; URL stored in a module-level constant, not hard-coded in the call.
+- **JSON → list-of-dicts transformation** — pull the record list out of the response (top-level list vs. dict-with-a-key), then extract 3–5 chosen fields into clean dicts. `.get(key, default)` for missing/`null` fields (avoids `KeyError`).
+- **`try/except` error handling** — wrap only the network call + status check; catch `requests.exceptions.RequestException`; return `[]` on failure so the program degrades gracefully instead of crashing.
+- **Modular functions** — `fetch_data()`, `process_data(records)`, `display_results(results)`, `main()`. One responsibility each; return values, not prints (except display). Students may rename/split.
+- **Required CLI tool with argument-based behavior** — accept input via `input()` prompts or `argparse`; implement at least one meaningful interaction (filter / lookup / compare); formatted output; unexpected input handled without crashing.
 
-Next week you'll extend what you build here by choosing one of two tracks — a data visualization or a data pipeline. Your Week 11 work builds directly on top of Week 10, so getting the core program right this week matters.
+## The assignment — "Final Project Part I"
+Build a CLI tool over a free public API (REST Countries needs the free API key from Week 9; Open Library and PokeAPI need none). Recommended APIs: **REST Countries**, **Open Library**, **PokeAPI** (other APIs need Cohort Instructional Leader sign-off). Two-phase build:
+- **Phase 1 (core):** connect via `requests`, parse JSON into a list of dicts, handle connection/status errors with `try/except`, organize into functions.
+- **Phase 2 (CLI):** accept user input, implement one meaningful interaction (filter a field / look up a record / compare two), display readable formatted output, handle bad input gracefully.
 
-* **Before you start coding, read through the [Final Project Overview](https://github.com/Code-the-Dream-School/python-intro-v1/blob/e806b92ce4fb9fb0341679952fceeb6ee2ae16ee/resources/final-project-overview.md) to understand the full two-week arc, the API options, and the rubric your project will be evaluated against.**
-* You'll clone a new starter repository (rather than the homework repo you've been using) for this project. You can find the starter repo here: https://github.com/Code-the-Dream-School/python-intro-final-project.
+Starter repo provides `main.py` stubs, `requirements.txt`, `README.md`. **Deliverables:** those three files (README must name the API + install/run steps + interaction description); PR from branch `week-10-final-project` with incremental commits (API / parse / CLI as separate commits); 3–5 min video walking through `fetch_data()`, a live CLI demo, and one code-organization decision.
 
-**Learning Objectives**
-
-This week, I can...
-
-* Explore a public API in the browser and identify the fields I'll use before writing any code.
-* Fetch data from an API, parse the response into a list of dictionaries, and wrap the call in `try/except`.
-* Build a CLI (command-line interface) that accepts user input, applies at least one meaningful interaction, and handles unexpected input without crashing.
-
-## Topics
-
-1. **[Planning Your Project](https://github.com/Code-the-Dream-School/python-intro-v1/blob/main/lessons/10%20-%20Final%20Project%20Part%20I/01_planning.md)**
-
-   Phase 0: exploring your API in the browser before writing code; identifying the fields you'll use; sketching your function signatures; setting up the starter repository
-
-3. **[Building the Core Program](https://github.com/Code-the-Dream-School/python-intro-v1/blob/main/lessons/10%20-%20Final%20Project%20Part%20I/02_core_program.md)**
-
-   Phase 1: fetching data with `requests`; parsing the JSON response into a list of dictionaries; wrapping calls in `try/except`; organizing logic into functions with clear parameters and return values
-
-5. **[Building the CLI](https://github.com/Code-the-Dream-School/python-intro-v1/blob/main/lessons/10%20-%20Final%20Project%20Part%20I/03_cli_tool.md)**
-
-   Phase 2: accepting user input with `input()` or `argparse`; implementing at least one meaningful interaction (filter, lookup, or comparison); formatting results for the terminal; handling unexpected input without crashing
+## Likely trouble spots
+- **Scope creep** — students over-plan (multiple interactions, menus, extra APIs) before one interaction works. Rubric needs only *one* meaningful interaction; push them to ship the minimal path first, add later.
+- **API choice / PokeAPI trap** — PokeAPI returns one record per request, so `fetch_data()` needs a loop over a name list with per-iteration `try/except`. Students who pick it expecting a single list-returning call get stuck; steer beginners to REST Countries or Open Library.
+- **Response shape confusion** — the biggest Phase 1 blocker is finding where the record list lives (top-level list vs. `data["docs"]`, or REST Countries v5's `data["data"]["objects"]`) and handling nested fields (`names.common`, `capitals[0]["name"]`, `author_name[0]`). Have them inspect `type(data)` / `data.keys()` before writing `process_data()`.
+- **Error handling at the wrong level** — wrapping the whole program in one `try/except` (hides real bugs) or catching too narrowly. It should wrap only the request+status lines and return `[]`; test by pointing `API_URL` at a bad host.
+- **Refactoring into functions** — treating functions as decoration: printing inside `fetch_data()`, no return values, or one giant `main()`. Rubric rewards clean separation (fetch/parse/display) and passing query params as arguments.
+- **CLI arg parsing** — `argparse` positional-vs-optional args and case-sensitive matching (`.lower()` both sides). Remind them `input()` is a valid, simpler choice; the filter/lookup/compare logic is identical either way.
+- **Version control** — single-commit submissions and forgetting the feature branch. Rubric explicitly grades incremental commits; nudge commit-per-phase early.
