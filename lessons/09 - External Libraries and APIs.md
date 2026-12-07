@@ -21,7 +21,7 @@ This week, I can...
 
 2. **[Calling a Public API and Handling the Response](https://github.com/Code-the-Dream-School/python-intro-v1/blob/main/lessons/09%20-%20External%20Libraries%20and%20APIs/02_calling_apis.md)**
    
-   What an API is and how public APIs work; reading API documentation to find endpoints and parameters; query parameters in URLs; combining `requests` with `try/except` for robust API calls; working with API keys (conceptual, using a keyless public API for practice)
+   What an API is and how public APIs work; reading API documentation to find endpoints and parameters; query parameters in URLs; combining `requests` with `try/except` for robust API calls; working with API keys (signing up for a free key and reading it from an environment variable)
 
 3. **[Connecting API Data to Dicts and Lists](https://github.com/Code-the-Dream-School/python-intro-v1/blob/main/lessons/09%20-%20External%20Libraries%20and%20APIs/03_api_data_structures.md)**
    

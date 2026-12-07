@@ -8,17 +8,19 @@ The most common sticking point in a project like this isn't writing Python, it's
 
 ## Step 1 — Choosing Your API
 
-You'll work with the same API across both weeks, so pick one that genuinely interests you. Three recommended options are listed below. All are free, require no API key, and return data that works well for this project.
+You'll work with the same API across both weeks, so pick one that genuinely interests you. Three recommended options are listed below. All are free and return data that works well for this project. Open Library and PokeAPI need no account; REST Countries needs the free API key you set up in Assignment 9.
 
 ### Option 1 — REST Countries
 
 A database of every country in the world, with data on population, area, region, languages, capital city, and more.
 
-- **Base endpoint:** `https://restcountries.com/v3.1/all`
+- **Base endpoint:** `https://api.restcountries.com/countries/v5` (all countries, paged) or `https://api.restcountries.com/countries/v5/region/{region}` (one region, e.g. `Europe`)
+- **API key:** required. Use the same free key and `RESTCOUNTRIES_API_KEY` environment variable from Assignment 9, sent in an `Authorization: Bearer ...` header. The free plan allows 1,000 requests per month.
+- **Note:** The countries are inside the response at `["data"]["objects"]`, not at the top level. Each request returns at most 100 countries on the free plan, and there are about 250 in total, so fetching *every* country takes a few requests. A single region fits in one request.
 - **CLI ideas:** filter countries by region, find the largest or most populous country, compare two countries side by side
 - **Option A:** bar chart of the top 10 countries by population or area
 - **Option B:** export a clean CSV of country names, regions, populations, and areas
-- **Docs:** https://restcountries.com
+- **Docs:** https://restcountries.com/docs/countries
 
 ### Option 2 — Open Library Search
 
@@ -41,13 +43,19 @@ A complete Pokémon database with stats (HP, attack, defense, speed, special att
 - **Option B:** build a list from user input and export each Pokémon's stats to CSV
 - **Docs:** https://pokeapi.co/docs/v2
 
-> **Using a different API:** If you'd like to use an API not listed here, check with your class's Cohort Instructional Leader (CIL) first. It must be free, require no API key for basic access, and return a list of records that can be structured as a list of dictionaries.
+> **Using a different API:** If you'd like to use an API not listed here, check with your class's Cohort Instructional Leader (CIL) first. It must be free (a free API key is fine, as long as you keep the key out of your code) and return a list of records that can be structured as a list of dictionaries.
 
 ---
 
 ## Step 2 — Explore Your API in the Browser
 
 Before opening VS Code, open your API's base URL directly in a browser tab. You'll see the raw JSON response.
+
+> **REST Countries:** Every request needs an API key, so the bare base URL returns a `401` error in the browser. To see the response shape without using your monthly requests, open this URL, which uses the API's public demo key:
+>
+> `https://api.restcountries.com/countries/v5?api-key=rc_live_demo&pretty`
+>
+> The demo key always returns one sample country (Canada) with every field, wrapped in the same `data` → `objects` structure a real request uses. It is not real query data, so use it only to learn the shape. Don't put your *own* key in a browser URL, because it gets saved in your browser history.
 
 Spend a few minutes reading it:
 

@@ -13,23 +13,34 @@ The job of `fetch_data()` is simple: make an HTTP request to your API and return
 Here's the basic pattern:
 
 ```python
+import os
 import requests
 
-API_URL = "https://restcountries.com/v3.1/all"  # replace with your URL
+API_URL = "https://api.restcountries.com/countries/v5/region/Europe"  # replace with your URL
+API_KEY = os.environ.get("RESTCOUNTRIES_API_KEY")
 
 def fetch_data():
-    response = requests.get(API_URL)
+    headers = {"Authorization": f"Bearer {API_KEY}"}
+    params = {
+        "response_fields": "names.common,capitals,region,population,area",
+        "limit": 100,
+    }
+    response = requests.get(API_URL, headers=headers, params=params)
     response.raise_for_status()
     return response.json()
 ```
 
-**Three things to notice:**
+> **Not using REST Countries?** Open Library and PokeAPI don't need a key. Leave out `API_KEY`, `headers`, and `params`, and call `requests.get(API_URL)`.
 
-1. **Put the URL in a variable, not directly in the call.** `requests.get(API_URL)` is easier to update and test than `requests.get("https://restcountries.com/v3.1/all")` buried inside a call. When you change APIs or update an endpoint, you change one line at the top.
+**Four things to notice:**
 
-2. **`response.raise_for_status()`** checks whether the server returned an error (a 4xx or 5xx status code). If it did, it raises an exception automatically. Without this line, a 404 or 500 response would look like a success — your program would just crash later when it tried to parse the bad response.
+1. **Put the URL in a variable, not directly in the call.** `requests.get(API_URL, ...)` is easier to update and test than a long URL typed inside the call. When you change APIs or update an endpoint, you change one line at the top.
 
-3. **Return the raw response, not a print statement.** `fetch_data()` shouldn't print anything. It should return data that another function can use. Functions that return values are far more flexible than functions that print directly.
+2. **Read the API key from the environment.** This is the same pattern as Assignment 9. The key never appears in your code, so it never ends up on GitHub. If `RESTCOUNTRIES_API_KEY` isn't set in your terminal, the request comes back with a `401` error. `params` lets `requests` build the query string for you: `response_fields` keeps only the fields you list, and `limit=100` asks for up to 100 countries (the default is 25).
+
+3. **`response.raise_for_status()`** checks whether the server returned an error (a 4xx or 5xx status code). If it did, it raises an exception automatically. Without this line, a 404 or 500 response would look like a success — your program would just crash later when it tried to parse the bad response.
+
+4. **Return the raw response, not a print statement.** `fetch_data()` shouldn't print anything. It should return data that another function can use. Functions that return values are far more flexible than functions that print directly.
 
 ### Test it now
 
@@ -49,30 +60,36 @@ Run the program. You should see a large blob of JSON printed to the terminal. Th
 
 The raw response from `fetch_data()` might be:
 
-- **A list directly**: `[{...}, {...}, {...}]` — REST Countries returns this.
-- **A dict with a list inside it**: `{"results": [{...}, {...}]}` — Open Library returns this.
+- **A dict with a list inside it**: the records are under one or more keys. REST Countries puts them at `data["data"]["objects"]`. Open Library puts them at `data["docs"]`.
+- **A list directly**: `[{...}, {...}, {...}]`. This is what you get if your `fetch_data()` builds the list itself, like the PokeAPI and "every country" examples later in this lesson.
 
 Your job in `process_data()` is to pull out the list, then extract just the fields you'll use.
 
-**If the response is already a list:**
+**If the response is a dict with a list inside (REST Countries):**
 
 ```python
-def process_data(records):
+def process_data(data):
+    records = data.get("data", {}).get("objects", [])
     result = []
     for record in records:
+        capitals = record.get("capitals") or []
         result.append({
-            "name": record.get("name", {}).get("common", "Unknown"),
+            "name": record.get("names", {}).get("common", "Unknown"),
+            "capital": capitals[0].get("name", "N/A") if capitals else "N/A",
             "population": record.get("population", 0),
             "region": record.get("region", "Unknown"),
+            "area": record.get("area", {}).get("kilometers", 0),
         })
     return result
 ```
 
-**If the response is a dict with a list inside:**
+A few REST Countries fields are nested: `names` is a dict, `capitals` is a list of dicts (some territories have none), and `area` is a dict with `kilometers` and `miles`. Each `.get()` above supplies a safe default, so one country with a missing field doesn't crash the loop.
+
+**If the response is a dict with a list inside (Open Library):**
 
 ```python
 def process_data(data):
-    records = data.get("docs", [])  # or "results", depending on your API
+    records = data.get("docs", [])
     result = []
     for record in records:
         result.append({
@@ -82,6 +99,8 @@ def process_data(data):
         })
     return result
 ```
+
+**If the response is already a list**, skip the first line and loop over it directly: `for record in records:`.
 
 **Replacing the field names:** The field names in the examples above are specific to REST Countries and Open Library. Replace them with the fields you identified in Phase 0. Use the exact key names from the JSON you read in your browser.
 
@@ -145,24 +164,29 @@ Right now, if the network is down or the API returns an error, your program will
 
 ```python
 def fetch_data():
+    headers = {"Authorization": f"Bearer {API_KEY}"}
+    params = {
+        "response_fields": "names.common,capitals,region,population,area",
+        "limit": 100,
+    }
     try:
-        response = requests.get(API_URL)
+        response = requests.get(API_URL, headers=headers, params=params)
         response.raise_for_status()
         return response.json()
     except requests.exceptions.RequestException as e:
         print(f"Error: could not fetch data. {e}")
-        return []
+        return {}
 ```
 
 **A few things to notice:**
 
 - **Catch at the right level.** The `try/except` wraps the network call and the status check — the two lines that can fail due to connection problems or bad server responses. It doesn't wrap the whole program. If `process_data()` crashes, that's a different bug and you want to see that traceback.
 
-- **Return an empty list on failure.** This lets the rest of the program keep running gracefully. When `main()` calls `process_data([])`, it will return an empty list, and the CLI can tell the user "no results" rather than crashing.
+- **Return an empty value on failure.** Match the type a successful call returns: `{}` if your API returns a dict (REST Countries, Open Library), `[]` if `fetch_data()` returns a list. When `main()` calls `process_data({})`, the `.get()` calls fall back to an empty list, and the CLI can tell the user "no results" rather than crashing.
 
 - **`requests.exceptions.RequestException`** is the base class for all `requests` errors — timeouts, connection errors, bad status codes raised by `.raise_for_status()`. Catching this one type handles all of them.
 
-> **Tip:** Test your error handling by temporarily changing `API_URL` to something invalid (like `"https://this-does-not-exist.example.com"`). Your program should print the error message and exit gracefully rather than crashing with a traceback.
+> **Tip:** Test your error handling by temporarily changing `API_URL` to something invalid (like `"https://this-does-not-exist.example.com"`). Your program should print the error message and exit gracefully rather than crashing with a traceback. If you're using REST Countries, also try running it in a new terminal where `RESTCOUNTRIES_API_KEY` isn't set: you should see a `401 Unauthorized` error message, not a traceback.
 
 ---
 
@@ -186,6 +210,53 @@ def main():
 Run this. If you see a count and a well-shaped dictionary, you're ready for Phase 2.
 
 If something is wrong, fix it now. A bug in `fetch_data()` or `process_data()` will be harder to track down once there's CLI code running on top of it.
+
+---
+
+## REST Countries: Fetching Every Country
+
+The `region` endpoint above returns one region, which fits in a single request. If your project needs **every** country (for example, "top 10 countries in the world by population"), use the base endpoint `https://api.restcountries.com/countries/v5` instead. The free plan returns at most 100 countries per request, and there are about 250, so you need to ask for the results in **pages**.
+
+Each response includes a `meta` dict next to `objects`:
+
+```json
+"meta": { "total": 249, "count": 100, "limit": 100, "offset": 0, "more": true }
+```
+
+`offset` tells the API how many countries to skip. `more` is `true` when there are still countries left to fetch. Keep requesting, moving `offset` forward each time, until `more` is `false`:
+
+```python
+API_URL = "https://api.restcountries.com/countries/v5"
+
+def fetch_data():
+    headers = {"Authorization": f"Bearer {API_KEY}"}
+    records = []
+    offset = 0
+    more = True
+
+    try:
+        while more:
+            params = {
+                "response_fields": "names.common,capitals,region,population,area",
+                "limit": 100,
+                "offset": offset,
+            }
+            response = requests.get(API_URL, headers=headers, params=params)
+            response.raise_for_status()
+            page = response.json()["data"]
+            records.extend(page["objects"])
+            more = page["meta"]["more"]
+            offset += 100
+    except requests.exceptions.RequestException as e:
+        print(f"Error: could not fetch data. {e}")
+        return []
+
+    return records
+```
+
+This version returns a **list** of country dicts (it has already pulled out `objects` for you), so in `process_data()` loop over the list directly instead of starting with `data.get("data", {})`.
+
+Each run of your program uses about 3 of your 1,000 free monthly requests. Fetch once when the program starts, never inside your CLI loop.
 
 ---
 

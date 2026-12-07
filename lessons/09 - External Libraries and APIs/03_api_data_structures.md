@@ -14,17 +14,17 @@ This lesson uses the [REST Countries API](https://restcountries.com/). The API r
  
 1. Create a free account at [restcountries.com/sign-up](https://restcountries.com/sign-up). The free plan does not require a credit card.
 2. Copy your API key from your account's **API Keys** page.
-3. Store the key in an environment variable called `REST_COUNTRIES_API_KEY`, so you do not have to type it into your code.
+3. Store the key in an environment variable called `RESTCOUNTRIES_API_KEY`, so you do not have to type it into your code.
 On macOS or Linux:
  
 ```bash
-export REST_COUNTRIES_API_KEY="paste-your-key-here"
+export RESTCOUNTRIES_API_KEY="paste-your-key-here"
 ```
  
 On Windows (PowerShell):
  
 ```powershell
-$env:REST_COUNTRIES_API_KEY="paste-your-key-here"
+$env:RESTCOUNTRIES_API_KEY="paste-your-key-here"
 ```
  
 These commands set the variable only for the current terminal window. If you open a new terminal, run the command again.
@@ -36,7 +36,7 @@ In Python, you read the key from the environment like this:
 ```python
 import os
  
-api_key = os.environ.get("REST_COUNTRIES_API_KEY")
+api_key = os.environ.get("RESTCOUNTRIES_API_KEY")
 ```
  
 You send the key with each request in a **header** called `Authorization`:
@@ -100,7 +100,7 @@ Once you understand the structure, extracting the fields you need is straightfor
 import os
 import requests
  
-api_key = os.environ.get("REST_COUNTRIES_API_KEY")
+api_key = os.environ.get("RESTCOUNTRIES_API_KEY")
  
 response = requests.get(
     "https://api.restcountries.com/countries/v5/region/Europe",
@@ -228,9 +228,9 @@ import os
 import requests
  
 def fetch_european_countries():
-    api_key = os.environ.get("REST_COUNTRIES_API_KEY")
+    api_key = os.environ.get("RESTCOUNTRIES_API_KEY")
     if not api_key:
-        print("Error: the REST_COUNTRIES_API_KEY environment variable is not set.")
+        print("Error: the RESTCOUNTRIES_API_KEY environment variable is not set.")
         return []
  
     url = "https://api.restcountries.com/countries/v5/region/Europe"
@@ -290,9 +290,9 @@ import requests
  
  
 def fetch_european_countries():
-    api_key = os.environ.get("REST_COUNTRIES_API_KEY")
+    api_key = os.environ.get("RESTCOUNTRIES_API_KEY")
     if not api_key:
-        print("Error: the REST_COUNTRIES_API_KEY environment variable is not set.")
+        print("Error: the RESTCOUNTRIES_API_KEY environment variable is not set.")
         return []
  
     url = "https://api.restcountries.com/countries/v5/region/Europe"

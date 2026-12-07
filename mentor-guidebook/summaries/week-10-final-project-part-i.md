@@ -10,7 +10,7 @@ This is the mandatory core of the two-week final project: fetch from a public AP
 - **Required CLI tool with argument-based behavior** — accept input via `input()` prompts or `argparse`; implement at least one meaningful interaction (filter / lookup / compare); formatted output; unexpected input handled without crashing.
 
 ## The assignment — "Final Project Part I"
-Build a CLI tool over a free, no-key public API. Recommended APIs: **REST Countries**, **Open Library**, **PokeAPI** (other APIs need Cohort Instructional Leader sign-off). Two-phase build:
+Build a CLI tool over a free public API (REST Countries needs the free API key from Week 9; Open Library and PokeAPI need none). Recommended APIs: **REST Countries**, **Open Library**, **PokeAPI** (other APIs need Cohort Instructional Leader sign-off). Two-phase build:
 - **Phase 1 (core):** connect via `requests`, parse JSON into a list of dicts, handle connection/status errors with `try/except`, organize into functions.
 - **Phase 2 (CLI):** accept user input, implement one meaningful interaction (filter a field / look up a record / compare two), display readable formatted output, handle bad input gracefully.
 
@@ -19,7 +19,7 @@ Starter repo provides `main.py` stubs, `requirements.txt`, `README.md`. **Delive
 ## Likely trouble spots
 - **Scope creep** — students over-plan (multiple interactions, menus, extra APIs) before one interaction works. Rubric needs only *one* meaningful interaction; push them to ship the minimal path first, add later.
 - **API choice / PokeAPI trap** — PokeAPI returns one record per request, so `fetch_data()` needs a loop over a name list with per-iteration `try/except`. Students who pick it expecting a single list-returning call get stuck; steer beginners to REST Countries or Open Library.
-- **Response shape confusion** — the biggest Phase 1 blocker is finding where the record list lives (top-level list vs. `data["docs"]`/`["results"]`) and handling nested fields (`name.common`, `author_name[0]`). Have them inspect `type(data)` / `data.keys()` before writing `process_data()`.
+- **Response shape confusion** — the biggest Phase 1 blocker is finding where the record list lives (top-level list vs. `data["docs"]`, or REST Countries' `data["data"]["objects"]`) and handling nested fields (`names.common`, `capitals[0]["name"]`, `author_name[0]`). Have them inspect `type(data)` / `data.keys()` before writing `process_data()`.
 - **Error handling at the wrong level** — wrapping the whole program in one `try/except` (hides real bugs) or catching too narrowly. It should wrap only the request+status lines and return `[]`; test by pointing `API_URL` at a bad host.
 - **Refactoring into functions** — treating functions as decoration: printing inside `fetch_data()`, no return values, or one giant `main()`. Rubric rewards clean separation (fetch/parse/display) and passing query params as arguments.
 - **CLI arg parsing** — `argparse` positional-vs-optional args and case-sensitive matching (`.lower()` both sides). Remind them `input()` is a valid, simpler choice; the filter/lookup/compare logic is identical either way.
