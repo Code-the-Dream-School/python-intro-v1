@@ -19,7 +19,7 @@ import os
 import requests
 
 API_URL = "https://api.restcountries.com/countries/v5/region/Europe"  # replace with your URL
-API_KEY = os.environ.get("RESTCOUNTRIES_API_KEY")
+API_KEY = os.environ.get("REST_COUNTRIES_API_KEY")
 
 def fetch_data():
     headers = {"Authorization": f"Bearer {API_KEY}"}
@@ -38,7 +38,7 @@ def fetch_data():
 
 1. **Put the URL in a variable, not directly in the call.** `requests.get(API_URL, ...)` is easier to update and test than a long URL typed inside the call. When you change APIs or update an endpoint, you change one line at the top.
 
-2. **Read the API key from the environment.** This is the same pattern as Assignment 9. The key never appears in your code, so it never ends up on GitHub. If `RESTCOUNTRIES_API_KEY` isn't set in your terminal, the request comes back with a `401` error. `params` lets `requests` build the query string for you: `response_fields` keeps only the fields you list, and `limit=100` asks for up to 100 countries (the default is 25).
+2. **Read the API key from the environment.** This is the same pattern as Assignment 9. The key never appears in your code, so it never ends up on GitHub. If `REST_COUNTRIES_API_KEY` isn't set in your terminal, the request comes back with a `401` error. `params` lets `requests` build the query string for you: `response_fields` keeps only the fields you list, and `limit=100` asks for up to 100 countries (the default is 25).
 
 3. **`response.raise_for_status()`** checks whether the server returned an error (a 4xx or 5xx status code). If it did, it raises an exception automatically. Without this line, a 404 or 500 response would look like a success — your program would just crash later when it tried to parse the bad response.
 
@@ -73,6 +73,8 @@ Your job in `process_data()` is to pull out the list, then extract just the fiel
 
 ```python
 def process_data(data):
+    if not data:
+        return []
     records = data.get("data", {}).get("objects", [])
     result = []
     for record in records:
@@ -87,12 +89,16 @@ def process_data(data):
     return result
 ```
 
+The first two lines handle a failed request. In Step 3, `fetch_data()` returns an empty list when the request fails. `if not data:` is true for an empty list (and for `None`), so `process_data()` returns an empty list right away instead of calling `.get()` on a list, which would crash.
+
 A few REST Countries fields are nested: `names` is a dict, `capitals` is a list of dicts (some territories have none), and `area` is a dict with `kilometers` and `miles`. Each `.get()` above supplies a safe default, so one country with a missing field doesn't crash the loop.
 
 **If the response is a dict with a list inside (Open Library):**
 
 ```python
 def process_data(data):
+    if not data:
+        return []
     records = data.get("docs", [])
     result = []
     for record in records:
@@ -104,7 +110,7 @@ def process_data(data):
     return result
 ```
 
-**Replacing the field names:** The field names in the examples above are specific to PokeAPI and Open Library. Replace them with the fields you identified in Phase 0. Use the exact key names from the JSON you read in your browser.
+**Replacing the field names:** The field names in the examples above are specific to REST Countries and Open Library. Replace them with the fields you identified in Phase 0. Use the exact key names from the JSON you read in your browser.
 
 ### Using `.get()` for fields that might be missing
 
@@ -177,7 +183,7 @@ def fetch_data():
         return response.json()
     except requests.exceptions.RequestException as e:
         print(f"Error: could not fetch data. {e}")
-        return {}
+        return []
 ```
 
 **A few things to notice:**
@@ -188,7 +194,7 @@ def fetch_data():
 
 - **`requests.exceptions.RequestException`** is the base class for all `requests` errors — timeouts, connection errors, bad status codes raised by `.raise_for_status()`. Catching this one type handles all of them.
 
-> **Tip:** Test your error handling by temporarily changing `API_URL` to something invalid (like `"https://this-does-not-exist.example.com"`). Your program should print the error message and exit gracefully rather than crashing with a traceback. If you're using REST Countries, also try running it in a new terminal where `RESTCOUNTRIES_API_KEY` isn't set: you should see a `401 Unauthorized` error message, not a traceback.
+> **Tip:** Test your error handling by temporarily changing `API_URL` to something invalid (like `"https://this-does-not-exist.example.com"`). Your program should print the error message and exit gracefully rather than crashing with a traceback. If you're using REST Countries, also try running it in a new terminal where `REST_COUNTRIES_API_KEY` isn't set: you should see a `401 Unauthorized` error message, not a traceback.
 
 ---
 
@@ -303,6 +309,10 @@ Now remove the `if not data:` check from `process_data()` and run `pytest` again
 
 ```
 FAILED test_main.py::test_failed_fetch - AttributeError: 'list' object has no...
+1 failed, 3 passed in 0.01s
+```
+
+The test caught the bug: without the check, `process_data([])` calls `.get()` on a list. Put the check back, and run `pytest` again to see all four tests pass.
 
 ---
 

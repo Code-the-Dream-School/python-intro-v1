@@ -581,7 +581,14 @@ the assignment explicitly tells students not to do that.
   keys the student chooses are their own, so do not fail a different key
   structure. Required: the request sends the student's API key in an
   `Authorization` header, and the data is fetched once at startup rather than on
-  every menu action (the free plan allows 1,000 requests per month).
+  every menu action (the free plan allows 1,000 requests per month). Required:
+  **all** countries are fetched. One request returns at most 100 countries (25
+  without `limit`), so this needs a loop that adds an `offset` to each request
+  and stops when `["data"]["meta"]["more"]` is false, as the assignment shows.
+  A program that makes a single request runs without an error but quietly misses
+  most countries: flag it. `Example — adapt to your own layout`: how the loop is
+  written (`while more:`, `while True` with `break`, or a `for` loop over offsets
+  that still checks `"more"`), and whether `limit` is 100.
 - **Test Your Parser (`test_mini_project.py`)** — at least four `pytest` test
   functions that load `sample_countries.json` and call the student's parsing
   function. Required checks: the result has 13 items; the first item has

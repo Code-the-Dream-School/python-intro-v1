@@ -117,7 +117,7 @@ def test_divide_by_zero_returns_none():
 ```
 
 **Correct if:** at least three `test_` functions, at least two on the success path (one with a non-whole result), at least one checking that a zero denominator returns `None`, and a pasted summary with no failures.
-**Common misses:** a file named `warmup1_test.py` or functions without the `test_` prefix (`no tests ran`); `ModuleNotFoundError` from running `pytest` in a different folder than `warmup1.py`; the `OSError` from top-level `input()` (see Warmup 1).
+**Common misses:** a test file whose name does not start with `test_` or end with `_test` (for example `warmup1_tests.py` or `tests.py`), or test functions without the `test_` prefix (`no tests ran`) — note that `warmup1_test.py` **does** run, because pytest collects both `test_*.py` and `*_test.py`, but the assignment asks for `test_warmup1.py`; `ModuleNotFoundError` from running `pytest` in a different folder than `warmup1.py`; the `OSError` from top-level `input()` (see Warmup 1).
 
 ---
 

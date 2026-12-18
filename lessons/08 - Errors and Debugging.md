@@ -35,6 +35,6 @@ This week, I can...
 
    What `pip` is and how it connects to PyPI; why global package installation causes problems; what a virtual environment is and how it solves those problems; creating and activating `.venv`; `pip freeze > requirements.txt` and `pip install -r requirements.txt`
 
-5. **[Testing Your Code with `pytest`](https://github.com/Code-the-Dream-School/python-intro-v1/blob/main/lessons/08%20-%20Errors%20and%20Debugging/05_testing_with_pytest.md)**
+5. **[Testing Your Code with `pytest`](https://github.com/Code-the-Dream-School/python-intro-v1/blob/main/lessons/08%20-%20Errors%20and%20Debugging/05_testing_your_code_with_pytest.md)**
 
    What a test is; installing `pytest`; test files and test functions named `test_`; running `pytest` and reading its report; reading a failing test; testing the success path and the failure path; keeping `input()` out of tested code with `if __name__ == "__main__":`. This lesson is also the testing introduction for Python for Data Analysis and Python for Cloud & AI.

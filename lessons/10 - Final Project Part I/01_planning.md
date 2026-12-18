@@ -17,7 +17,7 @@ You'll work with the same API across both weeks, so pick one that genuinely inte
 A database of every country in the world, with data on population, area, region, languages, capital city, and more.
 
 - **Base endpoint:** `https://api.restcountries.com/countries/v5` (all countries, paged) or `https://api.restcountries.com/countries/v5/region/{region}` (one region, e.g. `Europe`)
-- **API key:** required. Use the same free key and `RESTCOUNTRIES_API_KEY` environment variable from Assignment 9, sent in an `Authorization: Bearer ...` header. The free plan allows 1,000 requests per month.
+- **API key:** required. Use the same free key and `REST_COUNTRIES_API_KEY` environment variable from Assignment 9, sent in an `Authorization: Bearer ...` header. The free plan allows 1,000 requests per month.
 - **Note:** The countries are inside the response at `["data"]["objects"]`, not at the top level. Each request returns at most 100 countries on the free plan, and there are about 250 in total, so fetching *every* country takes a few requests. A single region fits in one request.
 - **CLI ideas:** filter countries by region, find the largest or most populous country, compare two countries side by side
 - **Option A:** bar chart of the top 10 countries by population or area

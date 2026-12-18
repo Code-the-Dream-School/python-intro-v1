@@ -87,17 +87,18 @@ Error: Could not reach the server. Check your connection and try again.
 
 ## Part 2: Mini-Project — Country Explorer CLI — **Subjective (hybrid)**
 
-`GET https://api.restcountries.com/countries/v5?response_fields=names.common,capitals,region,population` with the `Authorization` header, parsed into a list of dicts with keys `name`, `capital`, `region`, `population`; menu loop with search-by-name, filter-by-region, quit.
+`GET https://api.restcountries.com/countries/v5?response_fields=names.common,capitals,region,population&limit=100` (plus `offset`, see paging below) with the `Authorization` header, parsed into a list of dicts with keys `name`, `capital`, `region`, `population`; menu loop with search-by-name, filter-by-region, quit.
 
 - **Fetch + parse, kept separate:** a fetch function (or block) makes the request inside `try`/`except` with a status check, and prints a message and exits on failure. A separate parsing function takes the `response.json()` dict and returns the clean list (name from `country["names"]["common"]`, capital from `country["capitals"][0]["name"]` with a guard). The parsing function does not call the API.
+- **Paging (fetch every country):** one request returns at most 100 countries (25 without `limit`), and there are about 250. The fetch loops: it adds `offset` (0, 100, 200) to each request, adds that page's `["data"]["objects"]` to one list, and stops when `["data"]["meta"]["more"]` is `false`. Any loop shape is fine as long as it stops on `"more"`.
 - **Main guard:** the API key check, the fetch, and the menu are inside `if __name__ == "__main__":`. A top-level `exit()` in the key check makes `pytest` stop with `INTERNALERROR` / `SystemExit` and "no tests ran".
 - **Search (option 1):** case-insensitive partial match (`term.lower() in name.lower()`); prints each match with capital, region, population.
 - **Filter (option 2):** region match (case-insensitive is fine) sorted by population descending (`sorted(..., key=..., reverse=True)`).
 - **Missing capital:** places with an empty `capitals` list or no `capitals` key show `"N/A"` instead of raising `IndexError`/`KeyError`.
 - **Menu loop:** `while` loop with options 1–3; option 3 exits cleanly; invalid input handled without crashing (nice-to-have).
-- **One fetch:** data is fetched once at startup, not on every menu choice (free plan: 1,000 requests a month).
+- **One fetch:** all pages are fetched once at startup (about 3 requests), not on every menu choice (free plan: 1,000 requests a month).
 
-**Common miss:** parsing mixed into the fetch so it cannot be tested alone; key check at the top level; guarding `capitals` with `country["capitals"]` (crashes on a missing key); search not case-insensitive; region results unsorted or ascending.
+**Common miss:** a single request with no paging loop (the program runs, but search finds only the first 100 countries, so a search for "Zimbabwe" finds nothing); a paging loop that never updates `offset` or never reads `"more"` (it repeats the first page forever); parsing mixed into the fetch so it cannot be tested alone; key check at the top level; guarding `capitals` with `country["capitals"]` (crashes on a missing key); search not case-insensitive; region results unsorted or ascending.
 
 ## Part 2: Test Your Parser — **Objective (hybrid)**
 
