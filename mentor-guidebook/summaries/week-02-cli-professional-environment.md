@@ -31,7 +31,7 @@ Work happens in a new `assignment-2` branch, in `week-2/assignment-2/`. Submit a
 
 ## Likely trouble spots
 
-- **Read First messages differ by machine** — macOS (zsh), Linux (bash), and Windows (Git Bash) word these errors differently, and the Python message on macOS can start with a long path. Students may think they did it wrong. Grade the meaning. The main point is that the first word of the message shows which program complained.
+- **Read First messages differ by machine** — macOS (zsh), Linux (bash), and Windows (Git Bash) word these errors differently, and the Python message on macOS can start with a long path. Students may think they did it wrong. Grade the meaning. The main point is that the first word of the message shows which program complained. The Running Scripts lesson teaches this rule ("Who reported the error?", with `gti status` and `ls homework_files` examples), so Read First is practice of a taught idea.
 - **`git status` before Week 3** — students see untracked files and "changes to be committed" before the Week 3 lesson names those states. That is intended: they describe what they see now, and Week 3 gives them the vocabulary.
 
 - **PR base defaults to the upstream repo** — the single most-flagged mistake. On a fork, GitHub pre-fills base as `Code-the-Dream-School/...`; students must switch it to `your-username/python-intro-homework`. A PR URL containing `Code-the-Dream-School` = wrong target, close and reopen.

@@ -52,6 +52,12 @@ If you use a key that doesn't exist, Python raises a `KeyError`:
 print(student["email"])    # KeyError: 'email'
 ```
 
+Keys must match **exactly**, including capital letters. `"Name"` and `"name"` are two different keys, so `student["Name"]` also raises a `KeyError`, even though the dictionary has a `"name"` key:
+
+```python
+print(student["Name"])     # KeyError: 'Name'
+```
+
 To avoid this, use the `get()` method, which returns `None` (or a default you specify) if the key is missing:
 
 ```python

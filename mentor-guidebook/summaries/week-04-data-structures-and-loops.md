@@ -25,7 +25,7 @@ Normal Git workflow: `assignment-4` branch, `week-4/assignment-4/` folder, submi
 
 ## Likely trouble spots
 
-- **Two names for one list (Read First Task A)** — the lesson covers mutability but not aliasing, so most students will predict wrong. That is expected. Check that the explanation says both names refer to the same list.
+- **Two names for one list (Read First Task A)** — the Lists and Tuples lesson now teaches this ("Two Names for One List", with a `weekdays`/`schedule` example and the `[:]` copy), so Task A is practice of a taught idea. Some students will still predict wrong; only the explanation and fix are graded. Check that the explanation says both names refer to the same list.
 
 - **Manual top-scorer loop** — the assignment bans `max()`, so students must hand-roll the max-tracking pattern (init a best score + name, compare each iteration). Common bug: not updating both variables together, or initializing badly.
 - **`{}` is a dict, not a set** — empty-set gotcha called out in the lesson; watch for it in warmup3.

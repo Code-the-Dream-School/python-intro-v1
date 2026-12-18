@@ -4,6 +4,7 @@
   * Navigate to a project folder and run a Python script from the terminal
   * Read your program's output in the terminal
   * Recognize what an error looks like when running a script from the command line
+  * Tell whether an error message came from Python, from the terminal, or from another program
   * Understand the workflow for running and testing scripts going forward
 
 ---
@@ -129,6 +130,44 @@ Notice a few things:
 - Python even suggests a fix: "Did you mean: 'name'?"
 
 Read the last line first, fix the issue in VS Code, save the file, and run it again. This is the development loop you'll use from now on: **edit in VS Code, run in the terminal, read the output, repeat**.
+
+### Who reported the error?
+
+Not every error message in the terminal comes from Python. Before you try to fix an error, find out which program reported it. The first word of the message usually tells you.
+
+**The terminal reported it.** The terminal itself (also called the **shell**) reports a problem when it cannot run your command at all. Its messages start with the shell's name: `zsh` on macOS, or `bash` in Git Bash on Windows. For example, if you type `gti status` instead of `git status`:
+
+```
+zsh: command not found: gti
+```
+
+In Git Bash, the same mistake looks like this:
+
+```
+bash: gti: command not found
+```
+
+The shell could not find a program named `gti`, so nothing else ran. The fix is in what you typed, not in your code.
+
+**Another program reported it.** Commands such as `ls`, `cd`, and `git` report their own problems, and their messages usually start with the command's name. For example, `ls homework_files` in a folder with no `homework_files` folder prints:
+
+```
+ls: homework_files: No such file or directory
+```
+
+The wording is a little different on Windows, but the message still starts with `ls:`.
+
+**Python reported it.** When Python runs your script and finds a problem, it prints a **traceback**, like the `NameError` above. A traceback starts with `Traceback (most recent call last):`, names your `.py` file and a line number, and ends with an error type. Some short Python messages start with the word `python` instead of a traceback.
+
+Knowing who reported the error tells you where to look:
+
+| Who reported it | How the message usually starts | Where to look |
+|---|---|---|
+| The terminal (shell) | `zsh:` or `bash:` | The command you typed: spelling, spaces, or a program that is not installed |
+| Another program | The program's name, such as `ls:` or `git:` | The command's arguments, such as a file or folder name, or the folder you are in |
+| Python | `Traceback`, or `python:` | Your code (for a traceback), or the file name and folder (for `python:`) |
+
+Error messages are worded differently on different computers. Do not try to memorize them. Look for the first word, and read the rest of the message to see what went wrong.
 
 ### AI Prompt: Scaffold Removal
 
