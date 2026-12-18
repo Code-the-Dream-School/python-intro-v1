@@ -4,6 +4,8 @@
 
 This is the final week of the course!
 
+> **Reminder:** keep working in the same `python-intro-final-project` repository and `week-10-final-project` branch you used in Week 10 — not your homework repo. Not sure which repo you're in? Run `git remote -v`; you should see `python-intro-final-project`.
+
 Week 11 has two options. Both take what you built in Week 10 and add a meaningful layer on top. Read this page before you start building, then go to your chosen track's lesson and read it before writing any code.
 
 **Learning Objectives**
