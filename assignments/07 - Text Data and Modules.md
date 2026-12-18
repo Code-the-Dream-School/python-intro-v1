@@ -15,6 +15,76 @@ The PR URL should look like `github.com/your-username/python-intro-homework/pull
 
 ---
 
+## Read First: Bugs in File Code
+
+This week you will read two short programs that work with files. Both programs run, but neither does what the programmer wanted.
+
+Write your answers in a plain text file named `read_first.txt` in your `assignment-7/` folder. To run the code, copy it into a new practice file in the same folder, and run it from that folder. You do not need to submit the practice file or the files that the programs create.
+
+### Task A: Who has the top score?
+
+First, create a file named `quiz_scores.csv` in your `assignment-7/` folder with exactly this content:
+
+```
+name,score
+Ana,9
+Ben,10
+Cleo,7
+```
+
+This program should find the student with the highest score. Copy it exactly as written:
+
+```python
+import csv
+
+best_name = ""
+best_score = ""
+with open("quiz_scores.csv") as file:
+    reader = csv.reader(file)
+    for row in reader:
+        if row[1] > best_score:
+            best_name = row[0]
+            best_score = row[1]
+
+print("Top student:", best_name, "with", best_score)
+```
+
+This program has **two** bugs. You will find them one at a time.
+
+1. **Predict.** What will the program print?
+2. **Run.** Run the program and write the real output.
+3. **Explain the first bug.** Why does the output contain the words `name` and `score`?
+4. **Fix the first bug.** Add one line that fixes it, run the program again, and write the new output.
+5. **Explain the second bug.** The new output names the wrong student. Ben has the highest score. Why did the program choose Ana? Think about what type of value `row[1]` is.
+6. **Fix the second bug.** Write a corrected version of the program that prints `Top student: Ben with 10`.
+
+### Task B: Where did the visitors go?
+
+This program should keep a list of every visitor in a file. Copy it exactly as written:
+
+```python
+def log_visit(name):
+    with open("visits.txt", "w") as file:
+        file.write(name + "\n")
+
+log_visit("Ana")
+log_visit("Ben")
+log_visit("Cleo")
+
+with open("visits.txt") as file:
+    print(file.read())
+```
+
+1. **Predict.** What will the program print?
+2. **Run.** Run the program and write the real output.
+3. **Explain.** What happened to Ana and Ben?
+4. **Fix.** Change one thing so that all three names are kept. Write the corrected line.
+5. **Run it again.** Run your fixed program a second time, without deleting `visits.txt`. What is in the file now, and why?
+
+> You are not graded on whether your predictions are correct. You are graded on your explanations and your fixes.
+
+---
+
 ## Part 1: Warmup Exercises
 
 Complete each of the following short exercises as a separate Python file. Data files for this week are in the `week-7/data/` folder — reference them from your `assignment-7/` working directory using the path `../data/filename`.
@@ -40,11 +110,19 @@ Use `.strip()` to remove the trailing newline from each line before printing.
 
 ---
 
-### Warmup 2: Read a CSV with DictReader
+### Warmup 2: Parse a CSV with a Function, and Test It
 
-Use `csv.DictReader` to read `../data/students.csv` — it has three columns: `name`, `subject`, and `score`. Print each student's name and score on a single line.
+`../data/students.csv` has three columns: `name`, `subject`, and `score`. The first data row is `Jazmine,Math,88`.
 
-Example output — the names and scores come from the provided CSV:
+1. Write a function `load_students(path)` that uses `csv.DictReader` to read the file at `path` and returns a list of dictionaries. Inside the function, convert each `score` to an `int` before you add the row to the list.
+2. Call the function and store the result in a variable named `students`.
+3. Below that, write at least three `assert` statements that test what the function returned:
+   - one that checks how many students were loaded (open the CSV and count the data rows yourself),
+   - one that checks the first student's name,
+   - one that checks that the first student's score is the number `88`, not the string `"88"`.
+4. Finally, print each student's name and score on a single line.
+
+Example output for step 4 (the names and scores come from the provided CSV):
 
 ```
 Jazmine: 88
@@ -53,6 +131,8 @@ Sara: 91
 Marcus: 83
 Priya: 95
 ```
+
+Test your tests: remove the `int()` conversion from your function for a moment and run the file. One of your `assert` statements should fail. Put the conversion back before you submit.
 
 **Save as:** `warmup2.py`
 
@@ -212,8 +292,33 @@ not fail a path, and do not fail anything that depends on seeing the provided da
 files, since the reviewer cannot read them. Submission mechanics (branch, PR base)
 are not graded from the code. This repo is cumulative — folders from earlier weeks
 are expected to remain; do not tell the student to remove prior-week work.
-Expected files: `warmup1.py`, `warmup2.py`, `warmup3.py`, `warmup4.py`,
-`mini_project.py`, and the generated `food_report.txt`.
+Expected files: `read_first.txt`, `warmup1.py`, `warmup2.py`, `warmup3.py`,
+`warmup4.py`, `mini_project.py`, and the generated `food_report.txt`. Students may
+also include a practice file and the files the Read First programs create
+(`quiz_scores.csv`, `visits.txt`). Do NOT fail a submission for including them or
+leaving them out.
+
+- **Read First — Task A: Who has the top score? (`read_first.txt`)** — six
+  answers. **Grade the explanations and fixes, not the prediction.** Do NOT fail
+  a student because a prediction was wrong. The first real output is
+  `Top student: name with score`. (3) A sound explanation says that
+  `csv.reader` returns the header row as a normal row, so the program compared
+  the word `"score"` too, and it counted as the highest. (4) The fix is
+  `next(reader)` after creating the reader; the new output is
+  `Top student: Ana with 9`. Also accept switching to `csv.DictReader` if the
+  rest of the code is changed to match. (5) A sound explanation says that the
+  scores are strings, and Python compares strings character by character, so
+  `"10"` is less than `"9"` because `"1"` comes before `"9"`. (6) The final
+  program converts the score with `int()` (or `float()`) before comparing, and
+  starts `best_score` at a number such as `0` or `-1`. It must print
+  `Top student: Ben with 10`.
+- **Read First — Task B: Where did the visitors go? (`read_first.txt`)** — five
+  answers. **Grade the explanations and fix, not the prediction.** The real
+  output is `Cleo` only. (3) A sound explanation says that `"w"` mode
+  overwrites the file each time it is opened, so each call erased the name
+  before it. (4) The fix changes `"w"` to `"a"`. (5) After a second run, the file
+  holds the three names twice (six lines), because `"a"` adds to whatever is
+  already in the file, including names from the first run.
 
 - **Warmup 1 — Read a Text File Line by Line** — opens `notes.txt` in a `with`
   block, reads it line by line, and prints each line prefixed with its number,
@@ -222,12 +327,22 @@ Expected files: `warmup1.py`, `warmup2.py`, `warmup3.py`, `warmup4.py`,
   number on each line, and `.strip()`. `Example — adapt to your own layout`: the
   file's text and the exact prefix punctuation — the reviewer cannot see
   `notes.txt`, so do not fail differing content or wording.
-- **Warmup 2 — Read a CSV with DictReader** — uses `csv.DictReader` to read
-  `students.csv` (columns `name`, `subject`, `score`) and prints each student's
-  name and score on one line. `Use exactly as written`: `csv.DictReader` (not
-  `csv.reader` or manual splitting), and the column names `name`, `subject`, and
-  `score`. `Example — adapt to your own layout`: the names and scores come from
-  the provided CSV, and the separator between name and score is the student's own.
+- **Warmup 2 — Parse a CSV with a Function, and Test It** — a function
+  `load_students(path)` that reads `students.csv` with `csv.DictReader`,
+  converts each `score` to `int`, and returns a list of dictionaries; the result
+  stored in `students`; at least three `assert` statements; then each name and
+  score printed on one line. `Use exactly as written`: the function name
+  `load_students`, `csv.DictReader`, and the column names `name`, `subject`, and
+  `score`. Required: the function returns the list (it does not print it), the
+  score is converted with `int()` inside the function, and there are at least
+  three asserts: one on the number of students, one on the first student's
+  name, and one that checks the first score equals the integer `88` (for
+  example `assert students[0]["score"] == 88`). The file must run without an
+  `AssertionError`. `Example — adapt to your own layout`: the reviewer cannot
+  see the CSV, so do not fail the expected count or other test values beyond the
+  first row (`Jazmine`, `88`), and the separator between name and score is the
+  student's own. The "test your tests" step (temporarily removing `int()`) is
+  practice; do not require evidence of it.
 - **Warmup 3 — Use the os Module** — one script that prints the working directory
   with `os.getcwd()`, checks the expenses file with `os.path.exists()` and prints
   one of the two messages, then builds the path from its parts with

@@ -4,7 +4,27 @@
 
 - Work done in the forked `python-intro-homework` repo, on an `assignment-3` branch, inside `week-3/assignment-3/`.
 - Each warmup and the mini-project is a **separate `.py` file**: `warmup1.py`, `warmup2.py`, `warmup3.py`, `warmup4.py`, `mini_project.py`.
+- Read First answers go in `read_first.txt`. A practice file for running the Read First code may or may not be present; either is fine.
 - Submitted via a pull request from `assignment-3` into `main`. **URL1** = the PR link; URL2 = video (not assessed).
+
+---
+
+## Read First — Task A: Which branch runs? — **Graded on the explanation and fix**
+
+Real output: `Grade: B` for both 95 and 85.
+
+**Explanation:** No score can print `Grade: A`. Every score that is 90 or higher is also 80 or higher, so the first branch (`score >= 80`) catches it, and Python skips the rest of the chain. The `elif score >= 90` branch can never run.
+**Fix:** check `score >= 90` first, then `score >= 80`, then `score >= 70`. Accept a sentence or code.
+**Common misses:** predicting `Grade: A` for 95 (expected, and a good explanation opportunity); explaining that "Python checks every condition and picks the best one." Only the first true branch runs.
+**Mentor note:** this is the same ordering rule that Warmup 1 and Warmup 2 depend on. Students who explain it here usually get those right.
+
+## Read First — Task B: Why does it always continue? — **Graded on the explanation and fix**
+
+Real output for the input `no`: `Continuing...`
+
+**Explanation:** Python reads the condition as `(answer == "yes") or ("y")`. The right side is the string `"y"` by itself, not a comparison. A non-empty string is truthy, so the whole condition is always true, whatever the user types. The word "truthy" is not required if the idea is clear.
+**Fix:** `if answer == "yes" or answer == "y":`. Also accept versions with `.lower()`, or any correct condition where `no` prints `Stopping.`
+**Common misses:** fixing it as `if answer == ("yes" or "y"):`. This runs, but `("yes" or "y")` is just `"yes"`, so typing `y` now stops. Point it out in feedback; it is the same bug in a new place.
 
 ---
 
@@ -34,17 +54,15 @@ You are a Teen.
 
 ## Warmup 3: Boolean Expression Practice — **Objective** (results) + **Subjective** (reasoning)
 
-Prints five expressions with a `#` comment on each explaining *why*. Literal results:
+Prints three expressions with a `#` comment on each explaining *why*. Literal results:
 
 ```
 False
 True
-False
-False
 True
 ```
 
-**Correct if:** all five results match above (`not True and False`→False; `True or False and False`→True; `not (5 > 3)`→False; `10 == 10 and 4 != 4`→False; `not False or not True`→True), **and** each line carries a comment whose reasoning is sound. Check the precedence explanations: #2 must note `and` binds before `or`; #5 must note `not` applies to each operand first.
+**Correct if:** all three results match above (`not True and False`→False; `True or False and False`→True; `not False or not True`→True), **and** each line carries a comment whose reasoning is sound. Check the precedence explanations: #2 must note `and` binds before `or`; #3 must note `not` applies to each operand first.
 **Common miss:** correct output but missing/hand-wavy comments; reasoning that ignores precedence (e.g. reading #2 left-to-right as `(True or False) and False`→False — wrong result and wrong logic).
 
 ## Warmup 4: Sign and Parity — **Objective**

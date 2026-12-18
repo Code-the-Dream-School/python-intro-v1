@@ -65,6 +65,64 @@ Work through the sections in order. You don't need to delete earlier sections as
 
 ---
 
+### Read First
+
+Before you write any code this week, you will read some code. Programmers read code every day, and reading it carefully is a skill you can practice. Every assignment in this course starts with a short Read First section.
+
+Do both tasks below in a **new, separate Colab cell**, not in the cell that holds your script. Write your answers as comments (lines that start with `#`) at the top of your script. You only need to submit your comments. You do not need to submit the code from these tasks.
+
+#### Task A: Predict, then run
+
+Read each line below, but do not run it yet. For each line, write down what you think Python will print.
+
+Copy these lines exactly as written:
+
+```python
+print(int("42") + 8)
+print("42" + "8")
+print(int(7.9))
+print(10 / 2)
+print(float("3") * 2)
+```
+
+Now run the cell and compare the real output with your predictions. For each line where your prediction was different, write one sentence that explains why Python printed what it did. If all of your predictions were correct, choose one line and explain why it prints what it does.
+
+> **You are not graded on whether your predictions are correct.** You are graded on your explanations. A wrong prediction with a clear explanation is a strong answer. Make your predictions before you run the code, because a wrong prediction shows you exactly what to learn next.
+
+#### Task B: Read the traceback
+
+Copy this code exactly as written into your separate cell and run it. When it asks for your age, type a number.
+
+```python
+age = input("How old are you? ")
+print("Next year you will be", age + 1)
+```
+
+Python stops and shows an error message. Read the message from the bottom up. Then write these four answers as comments:
+
+1. The type of error.
+2. The line of code that caused the error.
+3. What the error means, in your own words.
+4. A corrected version of that line.
+
+Your comments can follow this layout. This is an example, so adapt it as you like:
+
+```python
+# READ FIRST
+# Task A
+# Line 1: I predicted ___. Python printed ___.
+# (Write one line like this for each of the five lines.)
+# Explanation: ___
+#
+# Task B
+# 1. Error type: ___
+# 2. Line that caused it: ___
+# 3. What it means: ___
+# 4. Corrected line: ___
+```
+
+---
+
 ### Section 1: Variables and Types
 
 Declare one variable of each of the four basic types below, then print each variable along with its type using `type()`:
@@ -185,11 +243,38 @@ Include the video link in the `URL2` field in the submission form.
 
 ### Required Deliverables/Tasks
 
-All five sections live in one file, `assignment-1.py`, added in order. Earlier
-sections stay above later ones — do NOT fail a submission for keeping earlier
-sections in the file. Submission mechanics (GitHub branch, pull request) are not
-graded from the code.
+All five sections live in one file, `assignment-1.py`, added in order, with the
+Read First answers as comments at the top. Earlier sections stay above later
+ones — do NOT fail a submission for keeping earlier sections in the file.
+Submission mechanics (GitHub branch, pull request) are not graded from the code.
 
+- **Read First — Task A: Predict, then run** — comments at the top of the file
+  that record a prediction and the real output for each of the five lines, plus
+  at least one sentence explaining a difference between a prediction and the real
+  output. If every prediction was correct, the student instead explains why one
+  line prints what it does. **Grade the explanation, not the prediction.** Do NOT
+  fail a student because a prediction was wrong; a wrong prediction with a sound
+  explanation is a strong answer. The real outputs are `50`, `428`, `7`, `5.0`,
+  and `6.0`. If a recorded real output does not match these, mention it in
+  feedback, but do not fail for it. An explanation is sound if it names the
+  actual cause, for example: `int()` drops the decimal part instead of rounding,
+  `/` always returns a float, or `+` joins two strings instead of adding numbers.
+  `Example — adapt to your own layout`: the comment template is a suggestion, and
+  any readable format is fine.
+- **Read First — Task B: Read the traceback** — four comment answers: (1) the
+  error type, `TypeError`; (2) the line that caused it,
+  `print("Next year you will be", age + 1)` (also accept "line 2"); (3) an
+  explanation in the student's own words that `input()` returns a string and
+  Python cannot add a string and an integer; (4) a corrected line, such as
+  `print("Next year you will be", int(age) + 1)`. Also accept a fix that
+  converts on the first line, such as `age = int(input(...))`. Accept any
+  wording that shows the student understands the cause. `Example — adapt to your
+  own layout`.
+- **Read First — code snippets** — the five Task A lines and the Task B code are
+  practice code. Do NOT fail a submission for leaving them out of
+  `assignment-1.py`. If a student left the Task B code in the script without
+  commenting it out, the script stops with a `TypeError`; mention this in
+  feedback, but do not fail for it.
 - **Section 1 — Variables and Types** — four variables, one each of `str`, `int`,
   `float`, and `bool`, each printed with `type()`. `Example — adapt to your own
   layout`: do not fail values that differ from `Alex`/`27`/`5.9`/`True`; the four

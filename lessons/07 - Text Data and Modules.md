@@ -9,6 +9,7 @@ This week, I can...
 
 * Read from and write to .txt and .csv files using `open()` and the `with` statement.
 * Parse a CSV file into a list of dictionaries and access fields by header name.
+* Find bugs in file code that do not cause an error message, and write `assert` tests for a function that reads a file.
 * Import and use modules from Python's standard library (`csv`, `os`, `datetime`).
 * Decide when to import an existing module versus writing my own solution.
 

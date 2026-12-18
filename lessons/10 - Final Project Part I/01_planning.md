@@ -17,7 +17,7 @@ You'll work with the same API across both weeks, so pick one that genuinely inte
 A database of every country in the world, with data on population, area, region, languages, capital city, and more.
 
 - **Base endpoint:** `https://api.restcountries.com/countries/v5` (all countries, paged) or `https://api.restcountries.com/countries/v5/region/{region}` (one region, e.g. `Europe`)
-- **API key:** required. Use the same free key and `RESTCOUNTRIES_API_KEY` environment variable from Assignment 9, sent in an `Authorization: Bearer ...` header. The free plan allows 1,000 requests per month.
+- **API key:** required. Use the same free key and `REST_COUNTRIES_API_KEY` environment variable from Assignment 9, sent in an `Authorization: Bearer ...` header. The free plan allows 1,000 requests per month.
 - **Note:** The countries are inside the response at `["data"]["objects"]`, not at the top level. Each request returns at most 100 countries on the free plan, and there are about 250 in total, so fetching *every* country takes a few requests. A single region fits in one request.
 - **CLI ideas:** filter countries by region, find the largest or most populous country, compare two countries side by side
 - **Option A:** bar chart of the top 10 countries by population or area
@@ -89,6 +89,8 @@ Describe the one core interaction in one sentence. For example: *"A user can typ
 **5. Where could things go wrong?**
 Name two things that could fail at runtime — a bad network connection, a missing field, unexpected user input — and where in your code you'd handle each one.
 
+Keep this list. In Phase 1, you will write tests for your parsing function, and a missing field from this list is a good first test.
+
 ---
 
 ## Step 4 — Set Up Your Final Project Repository
@@ -120,7 +122,7 @@ From now until the end of the course, every `git` command for your project runs 
 ```
 python-intro-final-project/
 ├── main.py           ← Start here. Function stubs are defined; you write the bodies.
-├── requirements.txt  ← Add third-party packages here (start with: requests)
+├── requirements.txt  ← Add third-party packages here (start with: requests and pytest)
 └── README.md         ← Fill this in as you build. Required for submission.
 ```
 
@@ -161,7 +163,7 @@ python -m venv .venv
 source .venv/bin/activate       # macOS/Linux
 # .venv\Scripts\activate        # Windows
 
-pip install requests
+pip install requests pytest
 pip freeze > requirements.txt
 python main.py                  # Should run without errors (does nothing yet)
 ```

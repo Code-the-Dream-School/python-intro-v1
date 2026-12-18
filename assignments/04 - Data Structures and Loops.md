@@ -15,6 +15,53 @@ The PR URL should look like `github.com/your-username/python-intro-homework/pull
 
 ---
 
+## Read First: Lists and Dictionaries
+
+Before you write any code this week, you will read two short programs. Write your answers in a plain text file named `read_first.txt` in your `assignment-4/` folder. To run the code, copy it into a new practice file in the same folder. You do not need to submit the practice file.
+
+### Task A: Two names for one list
+
+You make a copy of your grocery list for your roommate. Then your roommate adds bread to their list. Copy this code exactly as written:
+
+```python
+my_list = ["eggs", "milk", "rice"]
+roommate_list = my_list
+roommate_list.append("bread")
+
+print("My list:", my_list)
+print("Roommate's list:", roommate_list)
+```
+
+Do not run it yet. Answer these questions in `read_first.txt`:
+
+1. **Predict.** What will each line print?
+2. **Run.** Run the program and write the real output.
+3. **Explain.** Look at `my_list`. Why does it contain what it does? Think about what the line `roommate_list = my_list` really does.
+4. **Fix.** Change one line so that adding bread to `roommate_list` does not change `my_list`. Write the corrected line, and check that it works.
+
+### Task B: Read a `KeyError`
+
+This program looks up a student's score by name. Copy it exactly as written:
+
+```python
+scores = {"Jazmine": 88, "Luis": 74, "Sara": 91}
+
+name = input("Whose score do you want? ")
+print(name, "scored", scores[name])
+```
+
+Run it and type `luis`, with a lowercase `l`. Then answer these questions in `read_first.txt`:
+
+1. Paste the last line of the error message.
+2. The error message shows only one word after `KeyError:`. What is that word, and what does it tell you?
+3. Why did the program fail, when Luis is in the dictionary?
+4. Write a corrected version of the program so that typing `luis` prints Luis's score, and typing a name that is not in the dictionary prints a friendly message instead of an error.
+5. Another student stored the same data in two lists: `names = ["Jazmine", "Luis", "Sara"]` and `scores = [88, 74, 91]`. For this program, why is a dictionary a better choice than two lists?
+
+> You are not graded on whether your predictions are correct. You are graded on your explanations and your fixes.
+
+---
+
 ## Part 1: Warmup Exercises
 
 Complete each of the following short exercises as a separate Python file.
@@ -175,8 +222,39 @@ organizational conventions — do NOT fail correct code for sitting in a differe
 folder or path; the reviewer cannot see the student's filesystem. Submission
 mechanics (branch, PR base) are not graded from the code. This repo is
 cumulative — folders from earlier weeks are expected to remain; do not tell the
-student to remove prior-week work. Expected files: `warmup1.py`, `warmup2.py`,
-`warmup3.py`, `mini_project.py`.
+student to remove prior-week work. Expected files: `read_first.txt`,
+`warmup1.py`, `warmup2.py`, `warmup3.py`, `mini_project.py`. Students may also
+include a practice file used to run the Read First code. Do NOT fail a
+submission for including it or leaving it out.
+
+- **Read First — Task A: Two names for one list (`read_first.txt`)** — four
+  answers: a prediction, the real output, an explanation, and a fix. **Grade the
+  explanation and the fix, not the prediction.** Do NOT fail a student because a
+  prediction was wrong. The real output is
+  `My list: ['eggs', 'milk', 'rice', 'bread']` and
+  `Roommate's list: ['eggs', 'milk', 'rice', 'bread']`. A sound explanation says
+  that `roommate_list = my_list` does not make a new list: both names refer to
+  the same list, so a change through one name is seen through the other. The
+  word "alias" is not required. Accept any fix that makes a separate list, such
+  as `roommate_list = my_list.copy()`, `roommate_list = my_list[:]`, or
+  `roommate_list = list(my_list)`.
+- **Read First — Task B: Read a `KeyError` (`read_first.txt`)** — five answers.
+  (1) `KeyError: 'luis'`. (2) The word is `'luis'`, the key that Python could
+  not find. (3) Dictionary keys must match exactly, including capitalization,
+  and the key is `"Luis"`, not `"luis"`. (4) A corrected program that does both
+  things: it finds Luis when the user types `luis`, and it handles a missing name
+  without an error (for example with `.get()` and a default, or an
+  `if name in scores:` check). Accept any method that finds Luis, for
+  example making the dictionary keys lowercase and calling `.lower()` on the
+  input, or calling `.title()` or `.capitalize()` on the input. Students know
+  `.lower()` from Week 1; `.title()` and `.capitalize()` are not taught, but they
+  are correct. `Example — adapt to your own layout`: the
+  friendly message wording is the student's own. `try`/`except` is not taught
+  yet, but do not fail a student who uses it correctly. (5) A sound answer says
+  that a dictionary connects each name directly to its score, so the program
+  can look up a score by name in one step. With two lists, the program must find
+  the name's position in one list and then use that position in the other, and
+  the two lists can get out of order.
 
 - **Warmup 1 — List Operations** — a hardcoded list of 8 numbers, then four
   printed results: the first item, the last item using a negative index, a slice

@@ -15,27 +15,74 @@ The PR URL should look like `github.com/your-username/python-intro-homework/pull
 
 ---
 
+## Read First: Loops That Run Without an Error
+
+This week you will read two loops that run without an error message but give the wrong answer. These are called **silent bugs**, because Python does not tell you that anything is wrong. To find them, you need to follow the loop one step at a time.
+
+Write your answers in a plain text file named `read_first.txt` in your `assignment-5/` folder. To run the code, copy it into a new practice file in the same folder. You do not need to submit the practice file.
+
+### Task A: Trace a loop
+
+This program should add up a week of daily step counts. Copy it exactly as written:
+
+```python
+steps = [4200, 6100, 3900, 7500, 5000]
+total = 0
+
+for i in range(1, len(steps)):
+    total += steps[i]
+
+print("Total steps:", total)
+```
+
+Do not run it yet.
+
+1. **Trace.** Make a trace table in `read_first.txt`. A trace table has one column for each variable and one row for each time the loop runs. Use the columns `i`, `steps[i]`, and `total`, and fill in each row by reading the code, not by running it. You can use this layout:
+
+   ```
+   i | steps[i] | total
+   --+----------+------
+     |          |
+   ```
+
+2. **Predict.** Based on your trace table, what will the program print?
+3. **Run.** Run the program and write the real output. Then add up the five step counts yourself. Is the program's answer correct?
+4. **Explain.** Which step count is missing from the total, and which part of the code causes this?
+5. **Fix.** Write a corrected `for` line.
+
+### Task B: Changing a list while you loop over it
+
+This program should remove every failing score (below 60) and keep the passing scores. Copy it exactly as written:
+
+```python
+scores = [55, 48, 90, 72, 40]
+
+for score in scores:
+    if score < 60:
+        scores.remove(score)
+
+print("Passing scores:", scores)
+```
+
+Do not run it yet.
+
+1. **Predict.** What will the program print?
+2. **Run.** Run the program and write the real output.
+3. **Trace.** Add the line `print("Checking", score)` as the first line inside the loop and run it again. Which scores did the loop check, and which score did it never check?
+4. **Explain.** Why did the loop skip that score? Think about what happens to the positions of the other scores when one score is removed.
+5. **Fix.** Write a corrected version of the program that does not change `scores` while looping over it.
+
+> You are not graded on whether your predictions or your first trace are correct. You are graded on your explanations and your fixes. A trace that does not match the real output is useful, because it shows you exactly where your reading of the code was different from what Python does.
+
+---
+
 ## Part 1: Warmup Exercises
 
 Complete each of the following short exercises as a separate Python file.
 
 ---
 
-### Warmup 1: Sum with a For Loop
-
-Use a `for` loop with `range()` to calculate the sum of all integers from 1 to 100. Print the result.
-
-Example output — your message wording might differ:
-
-```
-The sum of 1 to 100 is 5050.
-```
-
-**Save as:** `warmup1.py`
-
----
-
-### Warmup 2: Input Validation with a While Loop
+### Warmup 1: Input Validation with a While Loop
 
 Use a `while` loop that repeatedly asks the user to enter a positive integer. If the user enters anything that isn't a positive integer, print a message and ask again. Once valid input is received, print it and stop. The example session below shows the format — your inputs and message wording might differ:
 
@@ -50,31 +97,11 @@ Got it: 7
 
 > **Hint:** You'll need `try`/`except` to handle non-numeric input — or you can check `str.isdigit()`.
 
-**Save as:** `warmup2.py`
+**Save as:** `warmup1.py`
 
 ---
 
-### Warmup 3: Linear Search
-
-Start with a hardcoded list of names. Ask the user to enter a name. Loop through the list and print whether the name was found and at what index — or a not-found message if it isn't in the list. The examples below show the format for two different searches — your names, index, and message wording might differ:
-
-```
-Enter a name to search for: Marcus
-Found "Marcus" at index 3.
-```
-
-```
-Enter a name to search for: Zara
-"Zara" was not found in the list.
-```
-
-Do not use Python's `.index()` method or the `in` operator — implement the search yourself with a loop.
-
-**Save as:** `warmup3.py`
-
----
-
-### Warmup 4: FizzBuzz
+### Warmup 2: FizzBuzz
 
 Loop from 1 to 30 and print one word per line:
 - `"FizzBuzz"` if the number is divisible by both 3 and 5
@@ -84,7 +111,7 @@ Loop from 1 to 30 and print one word per line:
 
 Check the combined case first.
 
-**Save as:** `warmup4.py`
+**Save as:** `warmup2.py`
 
 ---
 
@@ -217,26 +244,45 @@ organizational conventions — do NOT fail correct code for sitting in a differe
 folder or path; the reviewer cannot see the student's filesystem. Submission
 mechanics (branch, PR base) are not graded from the code. This repo is
 cumulative — folders from earlier weeks are expected to remain; do not tell the
-student to remove prior-week work. Expected files: `warmup1.py`, `warmup2.py`,
-`warmup3.py`, `warmup4.py`, `mini_project.py`.
+student to remove prior-week work. Expected files: `read_first.txt`,
+`warmup1.py`, `warmup2.py`, `mini_project.py`. Students may also include a
+practice file used to run the Read First code. Do NOT fail a submission for
+including it or leaving it out. This assignment has two warmups, not four. Do
+NOT ask for a sum-to-100 script or a separate linear-search warmup.
 
-- **Warmup 1 — Sum with a For Loop** — a `for` loop with `range()` that sums the
-  integers 1 through 100 and prints the result. `Use exactly as written`: the sum
-  is 5050. `Example — adapt to your own layout`: the message wording ("The sum of
-  1 to 100 is 5050.") is the student's own.
-- **Warmup 2 — Input Validation with a While Loop** — a `while` loop that keeps
+- **Read First — Task A: Trace a loop (`read_first.txt`)** — five answers: a
+  trace table with the columns `i`, `steps[i]`, and `total`, a prediction, the
+  real output, an explanation, and a corrected `for` line. **Grade the
+  explanation and the fix, not whether the trace or prediction was correct.** Do
+  NOT fail a student whose trace starts at `i = 0`; that is a wrong prediction,
+  and the explanation should then name the difference. The trace table must be
+  present and have one row per loop step. The correct trace has four rows:
+  `1 | 6100 | 6100`, `2 | 3900 | 10000`, `3 | 7500 | 17500`, `4 | 5000 | 22500`.
+  The real output is `Total steps: 22500`; the correct total is 26700. A sound
+  explanation says that the first step count (4200, at index 0) is missing
+  because `range(1, len(steps))` starts at 1. Accept any fix that includes index
+  0, such as `for i in range(len(steps)):` or `for step in steps:` with the next
+  line changed to match. `Example — adapt to your own layout`: any readable table
+  layout is fine.
+- **Read First — Task B: Changing a list while you loop over it
+  (`read_first.txt`)** — five answers. **Grade the explanation and the fix, not
+  the prediction.** The real output is `Passing scores: [48, 90, 72]`. With the
+  added print line, the loop checks 55, 90, 72, and 40, and never checks 48. A
+  sound explanation says that removing 55 moves every later score one position
+  to the left, so 48 moves into the position the loop has already checked, and
+  the loop continues with 90. Accept any fix that does not change `scores` while
+  looping over it, such as building a new list with `.append()` (the method the
+  lesson shows), a list comprehension, or looping over a copy (`scores[:]`). The
+  fixed program must print `[90, 72]`.
+
+- **Warmup 1 — Input Validation with a While Loop** — a `while` loop that keeps
   asking until it receives a positive integer, printing a message on invalid input
   and printing the value once valid. Required: non-numeric input is handled without
   crashing (`try`/`except` or `.isdigit()` — either is fine), and negatives and
   zero are rejected. `Example — adapt to your own layout`: the sample transcript
   (-3, hello, 7) and all prompt and message wording are the student's own — grade
   the behavior, not the strings.
-- **Warmup 3 — Linear Search** — a hardcoded list of names; ask for a name; find
-  it with the student's own loop, printing the index when found and a not-found
-  message otherwise. Required: **no `.index()` and no `in` operator** — the search
-  is written as a loop. `Example — adapt to your own layout`: the names (Marcus,
-  Zara), the index (3), and the message wording all depend on the student's list.
-- **Warmup 4 — FizzBuzz** — a loop from 1 to 30 printing one word per line:
+- **Warmup 2 — FizzBuzz** — a loop from 1 to 30 printing one word per line:
   FizzBuzz for multiples of both 3 and 5, Fizz for 3 only, Buzz for 5 only, and
   the number itself otherwise. `Use exactly as written`: the strings `FizzBuzz`,
   `Fizz`, and `Buzz`. Required: the combined case is checked first, so 15 and 30

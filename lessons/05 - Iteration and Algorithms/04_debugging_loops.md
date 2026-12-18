@@ -147,34 +147,50 @@ Fix: move `total = 0` to before the loop.
 
 ## Mutating a List While Iterating
 
-Changing a list while you're looping over it causes unpredictable behavior. Python might skip items or raise errors.
+When you remove items from a list while you loop over it, the loop can skip items. Python does not raise an error, so the result looks correct until you check it carefully.
+
+This loop should remove every even number:
 
 ```python
 # Bug: removing items while iterating
-numbers = [1, 2, 3, 4, 5]
+numbers = [1, 2, 4, 5]
 for num in numbers:
+    print("Checking", num)
     if num % 2 == 0:
         numbers.remove(num)
-print(numbers)   # Output: [1, 3, 5]? Maybe... but not always reliable
+print(numbers)
 ```
+
+Output:
+
+```
+Checking 1
+Checking 2
+Checking 5
+[1, 4, 5]
+```
+
+The loop never checked `4`, so `4` is still in the list. A `for` loop moves through a list one position at a time. When the loop removes `2` from position 1, every later item moves one position to the left, so `4` moves into position 1. The loop has already checked position 1, so it moves on to position 2, which now holds `5`.
+
+This bug only appears when two items that should be removed are next to each other. With a list like `[1, 2, 3, 4, 5]`, the same loop gives the correct answer, which makes the bug easy to miss.
 
 The safe approach is to build a new list instead:
 
 ```python
-numbers = [1, 2, 3, 4, 5]
+numbers = [1, 2, 4, 5]
 odds = []
 for num in numbers:
     if num % 2 != 0:
         odds.append(num)
-print(odds)   # Output: [1, 3, 5] (always reliable)
+print(odds)   # Output: [1, 5]
 ```
 
 Or use a list comprehension:
 
 ```python
-numbers = [1, 2, 3, 4, 5]
+numbers = [1, 2, 4, 5]
 odds = [num for num in numbers if num % 2 != 0]
-print(odds)   # Output: [1, 3, 5]
+print(odds)   # Output: [1, 5]
 ```
 
 ---

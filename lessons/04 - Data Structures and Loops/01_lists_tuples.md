@@ -2,6 +2,7 @@
 
 **Objective**: By the end of this lesson, you will be able to:
   * Create and modify lists using indexing, slicing, and key methods
+  * Predict what happens when two variables refer to the same list, and make a real copy
   * Understand the difference between mutable and immutable data
   * Use tuples for fixed collections of data
   * Choose between a list and a tuple based on whether the data should change
@@ -115,6 +116,44 @@ print(letters[-2:])    # Output: ['D', 'E'] (last two items)
 ```
 
 Slicing creates a **new list**. The original list is not changed.
+
+You can add a third number, the **step**: `list[start:end:step]`. A step of `2` takes every second item. A step of `-1` goes backward, so `[::-1]` gives the whole list in reverse order. Leaving out both `start` and `end`, as in `[:]`, gives a copy of the whole list.
+
+```python
+letters = ["A", "B", "C", "D", "E"]
+
+print(letters[::2])    # Output: ['A', 'C', 'E'] (every second item)
+print(letters[::-1])   # Output: ['E', 'D', 'C', 'B', 'A'] (reversed)
+print(letters[:])      # Output: ['A', 'B', 'C', 'D', 'E'] (a copy)
+```
+
+### Two Names for One List
+
+When you write `new_name = old_name` with a list, Python does **not** make a copy. It gives the same list a second name. Both names refer to one list, so a change through either name shows up in both:
+
+```python
+weekdays = ["Mon", "Tue", "Wed"]
+schedule = weekdays          # a second name for the same list
+schedule.append("Thu")
+
+print(weekdays)   # Output: ['Mon', 'Tue', 'Wed', 'Thu']
+print(schedule)   # Output: ['Mon', 'Tue', 'Wed', 'Thu']
+```
+
+Only one list exists here, and `append()` changed it. This happens because lists are mutable.
+
+To get a separate list that you can change on its own, make a real copy with `[:]`:
+
+```python
+weekdays = ["Mon", "Tue", "Wed"]
+schedule = weekdays[:]       # a new list with the same items
+schedule.append("Thu")
+
+print(weekdays)   # Output: ['Mon', 'Tue', 'Wed']
+print(schedule)   # Output: ['Mon', 'Tue', 'Wed', 'Thu']
+```
+
+Use a copy whenever you want to change a list but keep the original as it was.
 
 ### Iterating Over a List
 
@@ -285,6 +324,27 @@ colors[0] = "yellow"
 <summary>Answer</summary>
 
 **B) `["B", "C"]`.** Slicing with `[1:3]` starts at index 1 (included) and stops before index 3 (excluded).
+
+</details>
+
+**Question 5:** What does this code print?
+
+```python
+colors = ["red", "green"]
+backup = colors
+backup.append("blue")
+print(len(colors))
+```
+
+* A) `2`
+* B) `3`
+* C) An error
+* D) `["red", "green", "blue"]`
+
+<details>
+<summary>Answer</summary>
+
+**B) `3`.** `backup = colors` does not copy the list. Both names refer to the same list, so `append()` adds `"blue"` to it, and `colors` now has three items. To keep `colors` unchanged, write `backup = colors[:]`.
 
 </details>
 

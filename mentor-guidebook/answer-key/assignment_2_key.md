@@ -3,9 +3,28 @@
 ## File Setup
 
 - Work happens in the student's **forked** `python-intro-homework` repo (URL should read `github.com/their-username/...`, not `Code-the-Dream-School`), on an `assignment-2` branch, inside a `week-2/assignment-2/` folder.
-- Five files, run locally from the terminal: `warmup1.py`, `warmup2.py`, `warmup3.py`, `warmup4.py`, `mini_project.py`.
+- Six files: `read_first.txt`, plus five scripts run locally from the terminal: `warmup1.py`, `warmup2.py`, `warmup3.py`, `warmup4.py`, `mini_project.py`.
 - Submitted as a **pull request** from `assignment-2` into `main` **on their own fork**. **URL1** = the PR link; URL2 = video (not assessed). If the PR URL contains `Code-the-Dream-School`, it's pointed at the wrong base.
 - The warmups require students to **paste the terminal command(s) and output as comments** in the `.py` files. That pasted text is the proof-of-work — for warmups, verify it's plausible and matches what the script actually does.
+
+---
+
+## Read First: Terminal Error Messages — **Graded on the explanations**
+
+Answers go in `read_first.txt`. For each command: the pasted message, which program reported it, and what went wrong. The exact text varies by operating system and terminal, so compare the meaning, not the wording. Sample messages:
+
+| Command | bash / Git Bash | zsh (macOS default) | Reported by | What went wrong |
+|---|---|---|---|---|
+| `python not_a_real_file.py` | `python: can't open file '/full/path/not_a_real_file.py': [Errno 2] No such file or directory` | same | Python | There is no file with that name in the current folder. |
+| `pyhton --version` | `bash: pyhton: command not found` | `zsh: command not found: pyhton` | the terminal | `pyhton` is misspelled, so no program has that name. |
+| `cd week-9000` | `bash: cd: week-9000: No such file or directory` | `cd: no such file or directory: week-9000` | the terminal | There is no folder with that name in the current folder. |
+
+On macOS, the Python message may start with a long path to the Python program (for example `/Library/Frameworks/Python.framework/.../Python:`). That path still means Python reported the error.
+
+**Question 4** (the first error, for a file that does exist): the terminal is in a different folder from the file; the name is misspelled or has different capitalization; or the extension is different (`.txt` instead of `.py`). Any two real causes pass.
+
+**Correct if:** all three commands have a message, a program, and an explanation, and question 4 has two causes.
+**Common misses:** saying "Python" for all three. The word at the start of the message (`bash`, `zsh`, or the Python path) shows which program reported the error. Students who see this have learned the main point of the task.
 
 ---
 
@@ -43,7 +62,27 @@ You said today is April 24, 2026.
 
 ## Warmup 3: First Git Commit — **Objective** (with subjective proof-of-work)
 
-Pastes `git log --oneline` output as a comment, then prints a short "what I learned" message.
+Pastes two `git status` outputs (before and after `git add .`) with a short description of the difference, then pastes `git log --oneline` output as a comment, and prints a short "what I learned" message.
+
+```python
+# git status before git add:
+# On branch assignment-2
+# Untracked files:
+#   (use "git add <file>..." to include in what will be committed)
+#     ./
+# nothing added to commit but untracked files present (use "git add" to track)
+#
+# git status after git add:
+# On branch assignment-2
+# Changes to be committed:
+#   (use "git restore --staged <file>..." to unstage)
+#     new file:   read_first.txt
+#     new file:   warmup1.py
+#     new file:   warmup2.py
+#
+# What changed: before git add, Git saw the new files but was not
+# going to save them. After git add, they are listed as changes to be committed.
+```
 
 ```python
 # git log --oneline output:
@@ -53,23 +92,35 @@ Pastes `git log --oneline` output as a comment, then prints a short "what I lear
 print("This week I learned how to run Python from the terminal and commit with Git.")
 ```
 
+**`git status` reading — correct if:** both outputs are present and the description says the files moved from untracked to "changes to be committed" (any wording). Do not require the terms "staged" or "untracked"; they are taught in Week 3. Before `git add`, Git may list the folder (`./` or `week-2/`) instead of each file. That is correct.
 **Correct if:** comment shows real-looking `git log --oneline` output (short hash + message) with at least one meaningful commit, and the script prints a learning message.
 **Common miss:** no pasted log, or a placeholder/copy-paste of the example verbatim rather than their own commit.
 
-## Warmup 4: Read an Error Message — **Objective** (with subjective explanation)
+## Warmup 4: Fix a Script You Did Not Write — **Graded on the explanations** (plus a script that runs)
 
-A deliberate bug, run and read, then **fixed** so the file runs cleanly, plus a comment describing (1) the error text, (2) the cause, (3) the fix.
+Students copy a provided tip calculator with a planted bug: `int("40.50")` on line 3. They predict what prints, run it, read the error, explain it, and fix it.
 
 ```python
-# 1. Error: NameError: name 'nam' is not defined
-# 2. Cause: typo — referenced 'nam' instead of 'name'
-# 3. Fix: corrected the variable name to 'name'
-name = "Sam"
-print(f"Hello, {name}!")
+# 1. Prediction: I think "Starting the tip calculator" prints, then an error.
+# 2. Error: ValueError: invalid literal for int() with base 10: '40.50'
+# 3. Line 3. int() can only convert a string that looks like a whole number,
+#    and "40.50" has a decimal point.
+# 4. Python stopped at line 3, so lines 4-6 never ran. The tip and total
+#    were never printed.
+# 5. Output after the fix:
+#    Starting the tip calculator
+#    Tip: 8.10
+#    Total: 48.60
+print("Starting the tip calculator")
+bill = "40.50"
+bill = float(bill)
+tip = bill * 0.2
+print(f"Tip: {tip:.2f}")
+print(f"Total: {bill + tip:.2f}")
 ```
 
-**Correct if:** the submitted file runs without error (bug is fixed) and the comment names a real error type (`NameError`, `TypeError`, `SyntaxError`, etc.), what caused it, and how it was resolved.
-**Common miss:** leaving the file broken (only introducing the bug, never fixing it); vague explanation that doesn't name the actual error or cause.
+**Correct if:** the file runs, the bill is still 40.50, the output is `Tip: 8.10` / `Total: 48.60`, and answers 3 and 4 explain the cause and why the later lines did not run. Do not grade the prediction.
+**Common misses:** changing the bill to `"40"` so `int()` works (this hides the bug instead of fixing it); predicting that every line before the bug *and* after it prints. The lesson example has the bug on the last line, so "lines after the error never run" is the new idea here.
 
 ## Mini-Project: Temperature Converter — **Objective**
 

@@ -9,9 +9,11 @@ The tools are new (the `requests` library, JSON, HTTP status codes) but the unde
 
 This week, I can...
 
-* Mke a GET request with `requests.get()` and parse the JSON response.
+* Make a GET request with `requests.get()` and parse the JSON response.
 * Read API documentation, construct a request with query parameters, and handle common HTTP status codes.
 * Navigate nested JSON and build a clean list of dictionaries from raw API response data.
+* Read a saved API response before I write code that parses it, and find the cases that could break my parser.
+* Test my parsing function with `pytest` and a saved response, without calling the API.
 
 ## Topics
 
@@ -25,4 +27,4 @@ This week, I can...
 
 3. **[Connecting API Data to Dicts and Lists](https://github.com/Code-the-Dream-School/python-intro-v1/blob/main/lessons/09%20-%20External%20Libraries%20and%20APIs/03_api_data_structures.md)**
    
-   Navigating nested JSON (dicts inside lists inside dicts); extracting and transforming relevant fields; building a clean list of dicts from raw API response data; writing a function that fetches and returns structured data
+   Navigating nested JSON (dicts inside lists inside dicts); extracting and transforming relevant fields; building a clean list of dicts from raw API response data; writing a function that fetches and returns structured data; testing a parsing function with a saved response and `json.load()`

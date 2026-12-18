@@ -4,23 +4,51 @@
 
 - Forked `python-intro-homework` repo, `assignment-5` branch, work inside `week-5/assignment-5/`.
 - Submitted as a PR from `assignment-5` into `main`. **URL1** = the PR link; URL2 = video (not assessed).
-- Separate `.py` files: `warmup1.py`, `warmup2.py`, `warmup3.py`, `warmup4.py`, plus `mini_project.py`.
+- Separate `.py` files: `warmup1.py`, `warmup2.py`, plus `mini_project.py`.
+- Read First answers go in `read_first.txt`. A practice file for running the Read First code may or may not be present; either is fine.
+- The assignment previously had four warmups. "Sum with a For Loop" and "Linear Search" were removed: Read First Task A now covers accumulation, and the mini-project already requires a linear search.
 - The mini-project copies the provided `numbers` list from `week-5/data/numbers.py` into the script — expect the list pasted near the top.
 
 ---
 
-## Warmup 1: Sum with a For Loop — **Objective**
+## Read First — Task A: Trace a loop — **Graded on the explanation and fix**
 
-For loop over `range()` summing integers 1–100.
+Correct trace table:
 
 ```
-The sum of 1 to 100 is 5050.
+i | steps[i] | total
+--+----------+------
+1 | 6100     | 6100
+2 | 3900     | 10000
+3 | 7500     | 17500
+4 | 5000     | 22500
 ```
 
-**Correct if:** total is `5050`, produced by a loop (e.g. `for n in range(1, 101): total += n`).
-**Common miss:** `range(1, 100)` (off-by-one — stops at 99, gives 4950) or `range(100)` (0–99). Only `range(1, 101)` is correct.
+Real output: `Total steps: 22500`. The correct total is 26700.
+**Explanation:** `range(1, len(steps))` starts at index 1, so `steps[0]` (4200) is never added.
+**Fix:** `for i in range(len(steps)):`, or `for step in steps:` with `total += step`.
+**Common misses:** a trace that starts at `i = 0` (the student read what the code *should* do, not what it does; that is a good explanation opportunity, not a failure); a trace that runs to `i = 5` (this would cause an `IndexError`, so it shows confusion about where `range` stops).
 
-## Warmup 2: Input Validation with a While Loop — **Objective**
+## Read First — Task B: Changing a list while you loop over it — **Graded on the explanation and fix**
+
+Real output: `Passing scores: [48, 90, 72]`. The 48 should have been removed.
+With `print("Checking", score)` added, the loop checks 55, 90, 72, 40. It never checks 48.
+**Explanation:** removing 55 moves every later score one position to the left. 48 moves into position 0, which the loop has already checked, so the loop continues at position 1 with 90.
+**Fix:** build a new list instead of changing the one being looped over:
+
+```python
+scores = [55, 48, 90, 72, 40]
+passing = []
+for score in scores:
+    if score >= 60:
+        passing.append(score)
+print("Passing scores:", passing)
+```
+
+Also accept a list comprehension or looping over a copy (`for score in scores[:]:`). The fixed program prints `[90, 72]`.
+**Mentor note:** the debugging-loops lesson shows the same bug with `[1, 2, 4, 5]` (the `4` is skipped) and explains why. Students who read it closely should recognize the pattern; the task checks that they can explain it with different data.
+
+## Warmup 1: Input Validation with a While Loop — **Objective**
 
 `while` loop that re-prompts until a positive integer is entered, then reports it and stops.
 
@@ -36,24 +64,7 @@ Got it: 7
 **Correct if:** the loop repeats on bad input and exits only on a valid positive integer; non-numeric input (`hello`) is handled without crashing — via `try`/`except` or `str.isdigit()`.
 **Common miss:** no guard against non-numeric text → `ValueError` crash; accepting `0` or negatives as valid; validating only once instead of looping.
 
-## Warmup 3: Linear Search — **Objective**
-
-Hardcoded list of names; prompt for a name; hand-rolled loop reports found index or "not found."
-
-```
-Enter a name to search for: Marcus
-Found "Marcus" at index 3.
-```
-
-```
-Enter a name to search for: Zara
-"Zara" was not found in the list.
-```
-
-**Correct if:** the search is a manual loop (e.g. `for i in range(len(names))` comparing `names[i]`), reporting the index on a match and a not-found message otherwise.
-**Common miss:** using `.index()` or the `in` operator — the assignment forbids both; flag as a correctness issue. Also watch for printing "not found" inside the loop on every mismatch instead of once after the loop ends.
-
-## Warmup 4: FizzBuzz — **Objective**
+## Warmup 2: FizzBuzz — **Objective**
 
 Loop 1–30, one word per line, combined case checked first.
 
@@ -108,5 +119,5 @@ Each option must be **hand-rolled** — the assignment forbids `min()`, `max()`,
 ```
 
 **Correct if:** all five options work; min/max/search/sort are implemented manually; sort is bubble sort with the `swapped` flag terminating the passes; the menu reappears after each operation and exits only on Quit.
-**Common miss (flag as correctness issue):** any banned built-in (`min`, `max`, `.index()`, `in`, `sorted`, `.sort()`); a sort that isn't bubble sort (e.g. selection sort or a fixed pass count instead of the swap-flag loop). Also watch for a menu that doesn't loop back, or option-3 search reusing the forbidden `in`.
+**Common miss (flag as correctness issue):** any banned built-in (`min`, `max`, `.index()`, `in`, `sorted`, `.sort()`); a sort that isn't bubble sort (e.g. selection sort or a fixed pass count instead of the swap-flag loop). Also watch for a menu that doesn't loop back, or option-3 search reusing the forbidden `in`. In the search, watch for printing "not found" inside the loop on every mismatch instead of once after the loop ends (this note moved here from the removed Linear Search warmup).
 **Menu formatting (subjective):** exact banner/spacing is free — accept any readable layout; only invalid-choice handling and clean redisplay matter.

@@ -15,6 +15,62 @@ The PR URL should look like `github.com/your-username/python-intro-homework/pull
 
 ---
 
+## Read First: Logic Bugs
+
+Before you write any code this week, you will read two short programs that someone else wrote. Both programs run without an error message, but both give the wrong answer. A bug like this is harder to find than a crash, because Python does not tell you that anything is wrong.
+
+Write your answers in a plain text file named `read_first.txt` in your `assignment-3/` folder. To run the code, copy it into a new practice file in the same folder. You do not need to submit the practice file.
+
+### Task A: Which branch runs?
+
+Copy this code exactly as written:
+
+```python
+score = 95
+
+if score >= 80:
+    grade = "B"
+elif score >= 90:
+    grade = "A"
+elif score >= 70:
+    grade = "C"
+else:
+    grade = "F"
+
+print("Grade:", grade)
+```
+
+Do not run it yet. Answer these questions in `read_first.txt`:
+
+1. **Predict.** What will this program print when `score` is `95`? What will it print when `score` is `85`?
+2. **Run.** Run the program with each score and write the real output.
+3. **Explain.** Is there any score that prints `Grade: A`? Explain why or why not, in your own words.
+4. **Fix.** Describe how to change the code so that a score of 95 prints `Grade: A`. You can describe the change in a sentence or write the corrected code.
+
+### Task B: Why does it always continue?
+
+Copy this code exactly as written:
+
+```python
+answer = input("Do you want to continue? (yes/no) ")
+
+if answer == "yes" or "y":
+    print("Continuing...")
+else:
+    print("Stopping.")
+```
+
+Do not run it yet. Answer these questions in `read_first.txt`:
+
+1. **Predict.** What will this program print if the user types `no`?
+2. **Run.** Run the program and type `no`. Write the real output.
+3. **Explain.** Why does the program print this? Look at each side of the word `or` separately.
+4. **Fix.** Write a corrected version of the `if` line so that the program continues only when the user types `yes` or `y`.
+
+> You are not graded on whether your predictions are correct. You are graded on your explanations and your fixes.
+
+---
+
 ## Part 1: Warmup Exercises
 
 Complete each of the following short exercises as a separate Python file.
@@ -66,13 +122,11 @@ You are a Teen.
 
 ### Warmup 3: Boolean Expression Practice
 
-Write a script that evaluates the five expressions below and prints each one with its result. Add a comment on each line explaining *why* the result is what it is:
+Write a script that evaluates the three expressions below and prints each one with its result. Add a comment on each line explaining *why* the result is what it is:
 
 ```python
 print(not True and False)
 print(True or False and False)
-print(not (5 > 3))
-print(10 == 10 and 4 != 4)
 print(not False or not True)
 ```
 
@@ -224,7 +278,28 @@ Work happens in the student's forked `python-intro-homework` repo, on an
 organizational conventions — do NOT fail correct code for sitting in a different
 folder or path; the reviewer cannot see the student's filesystem. Submission
 mechanics (branch, PR base) are not graded from the code. Expected files:
-`warmup1.py`, `warmup2.py`, `warmup3.py`, `warmup4.py`, `mini_project.py`.
+`read_first.txt`, `warmup1.py`, `warmup2.py`, `warmup3.py`, `warmup4.py`,
+`mini_project.py`. Students may also include a practice file used to run the
+Read First code. Do NOT fail a submission for including it or leaving it out.
+
+- **Read First — Task A: Which branch runs? (`read_first.txt`)** — four
+  answers: predictions for scores 95 and 85, the real outputs, an explanation,
+  and a fix. **Grade the explanation and the fix, not the predictions.** Do NOT
+  fail a student because a prediction was wrong. The real output is
+  `Grade: B` for both scores. A sound explanation says that no score can print
+  `Grade: A`, because any score that is 90 or higher is also 80 or higher, so the
+  first branch (`>= 80`) runs and Python skips the rest of the chain. A sound fix
+  checks `>= 90` before `>= 80`. Accept the fix as a sentence or as code.
+- **Read First — Task B: Why does it always continue? (`read_first.txt`)** —
+  four answers: a prediction for the input `no`, the real output, an
+  explanation, and a corrected `if` line. **Grade the explanation and the fix,
+  not the prediction.** The real output is `Continuing...`. A sound explanation
+  says that the right side of `or` is the string `"y"` by itself, which is truthy
+  (a non-empty string), so the whole condition is always true. Students do not
+  need to use the word "truthy" if the idea is clear. Sound fixes include
+  `if answer == "yes" or answer == "y":`. Also accept a fix that adds
+  `.lower()`, or another correct condition, as long as `no` now prints
+  `Stopping.`
 
 - **Warmup 1 — Letter Grades** — a hardcoded `score`, then an `if`/`elif`/`else`
   chain that prints the letter grade using the table (90–100 A, 80–89 B, 70–79 C,
@@ -236,10 +311,9 @@ mechanics (branch, PR base) are not graded from the code. Expected files:
   using `and` to bound the ranges (0–12 Child, 13–17 Teen, 18–64 Adult, 65+
   Senior). `Example — adapt to your own layout`: the age (16) comes from input.
   Required: `int()` conversion, and ranges bounded so they don't overlap.
-- **Warmup 3 — Boolean Expression Practice** — prints the five given expressions,
+- **Warmup 3 — Boolean Expression Practice** — prints the three given expressions,
   each with a `#` comment explaining why. `Use exactly as written`: evaluate
-  exactly the five expressions shown; the results are `False`, `True`, `False`,
-  `False`, `True`. `Example — adapt to your own layout`: the comment wording is the
+  exactly the three expressions shown; the results are `False`, `True`, `True`. `Example — adapt to your own layout`: the comment wording is the
   student's own — accept any sound reasoning; do not require the literal sample
   comment text.
 - **Warmup 4 — Sign and Parity** — `input()` → number, then two **separate**

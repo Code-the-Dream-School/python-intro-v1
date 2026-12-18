@@ -143,6 +143,8 @@ This installs every package at exactly the right version. Your teammate's enviro
 
 **When to update it:** Any time you install a new package for the project, re-run `pip freeze > requirements.txt` to keep the file current.
 
+**You already have one.** Your `python-intro-homework` repository has a `requirements.txt` at the top level. Code the Dream maintains it, and it lists the packages for this course, starting with `pytest`, a testing tool you will use in the next section. In this week's assignment, you will install from it with `pip install -r requirements.txt`. That is exactly what a new teammate does when they join a project.
+
 ---
 
 ### AI Prompt: Retrieval Practice

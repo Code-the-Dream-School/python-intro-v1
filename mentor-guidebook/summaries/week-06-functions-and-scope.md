@@ -14,16 +14,19 @@
 
 ## The assignment — "Functions & Scope"
 
-Four standalone warmup files plus a refactor of the Week 5 mini-project.
+Read First, three standalone warmup files, and a refactor of the Week 5 mini-project.
+
+- **Read First (new, `read_first.txt`):** Task A: `average()` prints instead of returning, so `result` is `None`; students write `assert average([80, 90, 70]) == 80.0`, watch it fail, and fix the function. Task B: `level_up(level)` changes only its local parameter, so the final level stays 1; students fix it with `return`. Graded on the explanations and fixes, not the predictions.
 
 - **Warmup 1 — Default params:** `greet(name, greeting="Hello")` called three ways (positional, custom, keyword arg). `warmup1.py`
 - **Warmup 2 — Return values:** `celsius_to_fahrenheit` / `fahrenheit_to_celsius`, f-strings rounded to 1 decimal. `warmup2.py`
-- **Warmup 3 — Scope:** trigger a `NameError` (paste it in a comment, then comment out the line), then show `return` fixing it. `warmup3.py`
-- **Warmup 4 — Validation:** `is_valid_score(score)` returns bool for int 0–100; drive with `input()` inside an `if`. `warmup4.py`
+- **Warmup 3 — Validation with tests:** `is_valid_score(score)` returns bool for int 0–100; at least four `assert` tests on the edges (0, 100, -1, 101) before the `input()` line; drive with `input()` inside an `if`. `warmup3.py`
 - **Part 2 — Refactor the Number Cruncher:** new file; copy the `numbers` list from Week 5. Required functions: `find_min`, `find_max` (loop-based, no builtins), `search` (returns index or `-1`), `bubble_sort` (returns a **new** list, no in-place), `show_menu`, `main` (while loop dispatcher). No logic outside functions except the list def and `main()` call. Print "Found/Not found" from `main()`, not from `search`.
 - **Video reflection (3–5 min):** `return` vs `print`, walk one function's inputs/output, show where functions cleaned up code + tie to Git history. Submit PR link (URL1) + video (URL2) into `assignment-6`.
 
 ## Likely trouble spots
+
+- **First `assert` tests** — `assert` is new this week (one short section in the defining-functions lesson). Students may change the expected value to make a failing test pass. Remind them that a failing test means the function needs fixing. Week 8 builds on this with `pytest`.
 
 - **`return` vs `print`** — the central confusion. Students print inside a function and expect a usable value; `result = f(...)` then holds `None`. The Predict-Then-Check exercise targets exactly this.
 - **Reassignment doesn't mutate the global** — passing a variable in, reassigning the param, and expecting the outer variable to change (the `score`/`update_score` snippet). Local-shadowing is unintuitive here.
@@ -32,4 +35,4 @@ Four standalone warmup files plus a refactor of the Week 5 mini-project.
 - **`search` doing its own printing** — spec says `search` only returns the index; the "Found at index X" / "Not found" print belongs in `main()`. Easy to conflate.
 - **Logic leaking outside functions** — Part 2 forbids top-level logic except the list and `main()` call; leftover stray code from the Week 5 version is common.
 - **Keyword arguments** — used in Warmup 1 but not actually taught in the lessons; some students won't know `greet(name, greeting="...")` call syntax.
-- **`global` temptation** — a few will reach for `global` (Warmup 3 / mini-project) instead of return; the lessons discourage it, so nudge toward parameters + return.
+- **`global` temptation** — a few will reach for `global` (Read First Task B / mini-project) instead of return; the lessons discourage it, so nudge toward parameters + return.
