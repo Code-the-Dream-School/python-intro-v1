@@ -2,6 +2,8 @@
 
 You already know how to use `requests`, write `try/except` blocks, and organize code into functions. Phase 1 is about putting those pieces together in the context of your own project, with real data.
 
+> **Before you start:** run `git remote -v` in your terminal and make sure you see `python-intro-final-project`. If you see `python-intro-homework`, you're in your old homework repo — go back to [Step 4 of Planning Your Project](01_planning.md#step-4--set-up-your-final-project-repository).
+
 This lesson walks you through each step. **Work through it sequentially**. The most common mistake in a phase like this is writing too much code at once before testing any of it.
 
 ---
