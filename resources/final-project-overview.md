@@ -8,6 +8,18 @@ By the end of the project, you'll have a complete, working Python program that d
 
 ---
 
+## Where Your Project Lives
+
+> ⚠️ **Your final project goes in a NEW repository, not your homework repo.**
+>
+> For Weeks 10 and 11, you'll work in your own fork of the [python-intro-final-project](https://github.com/Code-the-Dream-School/python-intro-final-project) starter repo. Do **not** add your project to `python-intro-homework`, and don't create a `week-10` folder there.
+>
+> **Quick check:** in your project folder, run `git remote -v`. You should see `python-intro-final-project`. If you see `python-intro-homework`, you're in the wrong repo — go back to [Step 4 of Planning Your Project](https://github.com/Code-the-Dream-School/python-intro-v1/blob/main/lessons/10%20-%20Final%20Project%20Part%20I/01_planning.md#step-4--set-up-your-final-project-repository).
+
+You'll set up this repository at the start of Week 10. Both weeks of project work, your pull requests, and your final submission all happen there.
+
+---
+
 ## Timeline
 
 ### Week 10 — Core Program + CLI Tool
@@ -55,17 +67,19 @@ Clean, process, and export your data to a structured CSV file for external use.
 
 ## Choosing Your API
 
-You'll work with the same API across both weeks, so pick one that genuinely interests you. Three recommended options are listed below. All are free, require no API key, and return data that works well for this project.
+You'll work with the same API across both weeks, so pick one that genuinely interests you. Three recommended options are listed below. All are free and return data that works well for this project. Open Library and PokeAPI need no account; REST Countries needs the free API key you set up in Assignment 9.
 
 ### Option 1 — REST Countries
 
 A database of every country in the world, with data on population, area, region, languages, capital city, and more.
 
-- **Base endpoint:** `https://restcountries.com/v3.1/all`
+- **Base endpoint:** `https://api.restcountries.com/countries/v5` (all countries, paged) or `https://api.restcountries.com/countries/v5/region/{region}` (one region, e.g. `Europe`)
+- **API key:** required. Use the same free key and `RESTCOUNTRIES_API_KEY` environment variable from Assignment 9, sent in an `Authorization: Bearer ...` header. The free plan allows 1,000 requests per month. Never put your key directly in your code — your repository is public.
+- **Note:** The countries are inside the response at `["data"]["objects"]`, not at the top level. Each request returns at most 100 countries on the free plan, and there are about 250 in total, so fetching *every* country takes a few requests. A single region fits in one request.
 - **CLI ideas:** filter countries by region, find the largest or most populous country, compare two countries side by side
 - **Option A:** bar chart of the top 10 countries by population or area
 - **Option B:** export a clean CSV of country names, regions, populations, and areas
-- **Docs:** https://restcountries.com
+- **Docs:** https://restcountries.com/docs/countries
 
 ### Option 2 — Open Library Search
 
@@ -88,13 +102,13 @@ A complete Pokémon database with stats (HP, attack, defense, speed, special att
 - **Option B:** build a list from user input and export each Pokémon's stats to CSV
 - **Docs:** https://pokeapi.co/docs/v2
 
-> **Using a different API:** If you'd like to use an API not listed here, check with your class's Cohort Instructional Leader (CIL) first. It must be free, require no API key for basic access, and return a list of records that can be structured as a list of dictionaries.
+> **Using a different API:** If you'd like to use an API not listed here, check with your class's Cohort Instructional Leader (CIL) first. It must be free (a free API key is fine, as long as you keep the key out of your code) and return a list of records that can be structured as a list of dictionaries.
 
 ---
 
 ## Deliverables
 
-By the end of Week 11, your project repository should contain:
+By the end of Week 11, your `python-intro-final-project` repository (your fork of the starter repo — **not** your homework repo) should contain:
 
 - [ ] `main.py` — the entry point for your CLI tool
 - [ ] Any additional `.py` files for your module code
