@@ -57,6 +57,7 @@ Check these off before you open a new file:
 - [ ] `process_data()` returns a list of dictionaries with the fields you need
 - [ ] Your CLI tool accepts user input and displays results
 - [ ] All Week 10 work is committed and submitted via pull request
+- [ ] Your project is in your `python-intro-final-project` repo, not your homework repo (`git remote -v` shows `python-intro-final-project`)
 
 If any of these aren't true yet, fix those issues before starting Week 11. Extension code built on a broken foundation will be harder to debug and harder to submit.
 
