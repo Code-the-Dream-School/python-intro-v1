@@ -4,6 +4,8 @@
 
 The most common sticking point in a project like this isn't writing Python, it's figuring out *what* to write. Students who skip straight to code often end up rewriting functions multiple times because they didn't know what shape their data was in.
 
+> ⚠️ **Heads up:** your final project lives in a **new repository**, not your homework repo. You'll set it up in [Step 4](#step-4--set-up-your-final-project-repository) below — don't skip it, and don't add project code to `python-intro-homework`.
+
 ---
 
 ## Step 1 — Choosing Your API
@@ -89,14 +91,34 @@ Name two things that could fail at runtime — a bad network connection, a missi
 
 ---
 
-## Step 4 — Set Up the Starter Repository
+## Step 4 — Set Up Your Final Project Repository
 
-Clone the [starter repository](https://github.com/Code-the-Dream-School/python-intro-final-project) and verify your environment before writing any project code.
+> ⚠️ **This project uses a NEW repository.** Your homework repo (`python-intro-homework`) is finished — don't put any final project code there, and don't create a `week-10` folder in it. Everything for Weeks 10 and 11 goes in the new repo you set up below.
+
+1. Go to the [starter repository](https://github.com/Code-the-Dream-School/python-intro-final-project) and click **Fork**. This creates your own copy at `your-username/python-intro-final-project`.
+2. In your terminal, **move out of your homework folder first** (for example, `cd ..` until you're in the folder that *contains* `python-intro-homework`). Cloning inside your homework folder would put one repo inside another.
+3. Clone **your fork** (not the Code the Dream original):
+
+   ```bash
+   git clone https://github.com/your-username/python-intro-final-project.git
+   cd python-intro-final-project
+   ```
+
+4. Confirm you're in the right place:
+
+   ```bash
+   git remote -v
+   ```
+
+   You should see `your-username/python-intro-final-project`. If you see `python-intro-homework` or `Code-the-Dream-School`, stop and redo the steps above (or ask your CIL or a mentor for help).
+5. Open the `python-intro-final-project` folder in VS Code.
+
+From now until the end of the course, every `git` command for your project runs inside this folder.
 
 **Starter repository structure:**
 
 ```
-final-project/
+python-intro-final-project/
 ├── main.py           ← Start here. Function stubs are defined; you write the bodies.
 ├── requirements.txt  ← Add third-party packages here (start with: requests)
 └── README.md         ← Fill this in as you build. Required for submission.
