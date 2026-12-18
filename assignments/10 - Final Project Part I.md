@@ -2,7 +2,7 @@
 
 ## Project Requirements
 
-Make sure you've read through the [Final Project Overview](https://github.com/Code-the-Dream-School/python-intro-v1/blob/main/resources/final-project-overview.md) to understand the full two-week arc and the API options. The rubric this part is graded against is in the Rubric section below.
+Read through the [Final Project Overview](https://github.com/Code-the-Dream-School/python-intro-v1/blob/main/resources/final-project-overview.md) to understand the full two-week arc and the API options.
 
 > ⚠️ **Your final project goes in a NEW repository, not your homework repo.**
 >
