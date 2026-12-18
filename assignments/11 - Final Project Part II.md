@@ -1,5 +1,11 @@
 # Assignment 11 — Final Project Part II
 
+> ⚠️ **Keep working in your final project repository, not your homework repo.**
+>
+> All Week 11 work goes in the same `python-intro-final-project` repo (your fork of the [starter repo](https://github.com/Code-the-Dream-School/python-intro-final-project)) and the same `week-10-final-project` branch you used in Week 10.
+>
+> **Quick check:** in your project folder, run `git remote -v`. You should see `python-intro-final-project`. If you see `python-intro-homework`, your project is in the wrong repo — see [Step 4 of Planning Your Project](https://github.com/Code-the-Dream-School/python-intro-v1/blob/main/lessons/10%20-%20Final%20Project%20Part%20I/01_planning.md#step-4--set-up-your-final-project-repository) and reach out to your CIL or a mentor before you submit.
+
 ## Universal Requirements
 
 These apply no matter which extension track you choose.
@@ -34,7 +40,7 @@ These apply no matter which extension track you choose.
 
 **Required files**
 
-Your final repository must include:
+Your `python-intro-final-project` repository (**not** your homework repo) must include:
 
 - `main.py` — the entry point for your CLI tool
 - `test_main.py` — your Week 10 tests plus your new extension tests
@@ -93,7 +99,7 @@ Upload to YouTube (unlisted) or Loom.
 
 ## Review: The GitHub Cycle
 
-This is your repeatable workflow. This week you continue on the same feature branch you created in Week 10 (`week-10-final-project`), so you do not create a new one. Use that branch name in every command below, unless your class workflow uses a different one.
+This is your repeatable workflow. Run every command below inside your `python-intro-final-project` folder, not your homework folder (`git remote -v` tells you which repo you're in). This week you continue on the same feature branch you created in Week 10 (`week-10-final-project`), so you do not create a new one. Use that branch name in every command below, unless your class workflow uses a different one.
 
 **Get a clean starting point:**
 
@@ -103,7 +109,7 @@ git pull origin main
 git checkout week-10-final-project   # your existing branch from Week 10
 ```
 
-`origin` is your fork. `git pull origin main` syncs your local main with your fork on GitHub; it's normal to see "Already up to date."
+`origin` is your fork of the final project starter repo (`your-username/python-intro-final-project`). `git pull origin main` syncs your local main with your fork on GitHub; it's normal to see "Already up to date."
 
 **Save your progress:**
 
@@ -118,7 +124,7 @@ Repeat `add → commit → push` as often as you like. Committing often gives yo
 
 **Open your pull request:**
 
-On GitHub, open a pull request from `week-10-final-project` into main. Confirm the base repository is your own fork (`your-username/python-intro-homework`), not `Code-the-Dream-School`.
+On GitHub, open a pull request from `week-10-final-project` into main. Confirm the base repository is your own fork of the final project (`your-username/python-intro-final-project`) — not your homework repo, and not `Code-the-Dream-School`.
 
 > **NOTE: In previous weeks you would submit your pull request, merge it, and build on that work the following week.  This week is the** 
 > **last week of class, so your project will be finalized this week.  Instead of submitting a pull request for AI to review, you will**
@@ -139,7 +145,7 @@ git pull origin main          # bring the merged changes back to your local mach
 * `git push` says your branch has "no upstream"? You haven't pushed this branch before. Run `git push origin week-10-final-project` to create it on your fork.
 
 **Submit your work:**
-Use the button on the bottom of your lesson page to submit the link to your repository.  The link you submit should look similar to this: `https://github.com/yourUsername/yourRepositoryName` where `yourUsername` is your GitHub username and `yourRepositoryName` is the name of the repository that holds all of your final project work. **NOTE:** This is different from all past weeks in that you are submitting a repository link not a pull request link. 
+Use the button on the bottom of your lesson page to submit the link to your repository.  The link you submit should look like this: `https://github.com/yourUsername/python-intro-final-project`, where `yourUsername` is your GitHub username. Do **not** submit your `python-intro-homework` repository. **NOTE:** This is different from all past weeks in that you are submitting a repository link not a pull request link. 
 
 </details>
 
@@ -161,15 +167,21 @@ must NOT be failed for anything in Option B, and vice versa. Check the PR descri
 or `README.md` to see which track they chose, then grade only that track's
 requirements. Doing both is not expected and earns no penalty either way.
 
-`Example — adapt to your own layout`: the repo layout is not specified — the required
-files may sit at the repo root, in a `week-11/` folder, or in a project folder of the
-student's choosing, and the chart or CSV may be saved anywhere. Do NOT fail correct work
+The project lives in its **own repository** (the student's fork of
+`python-intro-final-project`), not in the homework repo used in Weeks 1–9.
+`Example — adapt to your own layout`: the required files normally sit at the repo root,
+as in the starter repo, but may be in a subfolder of the student's choosing, and the
+chart or CSV may be saved anywhere. Do NOT fail correct work
 over file locations; the reviewer cannot see the student's filesystem. The Git workflow
 reference at the bottom of the page uses `week-10-final-project`, the Week 10 feature
 branch, but this assignment says to reuse it "depending on your class workflow" — so do
 not require any particular branch name, and never expect an `assignment-11` branch.
 Submission mechanics and
-commit history are not gradable from the code itself.
+commit history are not gradable from the code itself. If the submission visibly contains
+earlier weeks' homework folders (for example `assignment-9/`) or the link points to a
+`python-intro-homework` repo, the student has likely built the project in their homework
+repo by mistake: do not fail the code for this, but tell them their project belongs in
+the `python-intro-final-project` repo and to contact their CIL or a mentor to move it.
 
 **This week's diff contains both weeks' work.** The assignment tells students to update
 their Week 10 pull request from the same branch and explicitly not to squash their Week

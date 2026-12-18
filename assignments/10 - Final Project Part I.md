@@ -2,7 +2,13 @@
 
 ## Project Requirements
 
-Make sure you've read through the [Final Project Overview](https://github.com/Code-the-Dream-School/python-intro-v1/blob/main/resources/final-project-overview.md) to understand the full two-week arc and the API options. The rubric this part is graded against is in the Rubric section below.
+Read through the [Final Project Overview](https://github.com/Code-the-Dream-School/python-intro-v1/blob/main/resources/final-project-overview.md) to understand the full two-week arc and the API options.
+
+> ⚠️ **Your final project goes in a NEW repository, not your homework repo.**
+>
+> For Weeks 10 and 11, you'll work in your own fork of the [python-intro-final-project](https://github.com/Code-the-Dream-School/python-intro-final-project) starter repo. Do **not** add your project to `python-intro-homework`, and don't create a `week-10` folder there.
+>
+> **Quick check:** in your project folder, run `git remote -v`. You should see `python-intro-final-project`. If you see `python-intro-homework`, you're in the wrong repo — go back to [Step 4 of Planning Your Project](https://github.com/Code-the-Dream-School/python-intro-v1/blob/main/lessons/10%20-%20Final%20Project%20Part%20I/01_planning.md#step-4--set-up-your-final-project-repository).
 
 ### Phase 1: Core Program
 
@@ -43,7 +49,7 @@ Complete after Phase 1.
 
 **Required files**
 
-Your repository must include:
+Your `python-intro-final-project` repository (your fork of the starter repo, **not** your homework repo) must include:
 
 - `main.py` — the entry point for your CLI tool
 - `test_main.py` — your `pytest` tests for your parsing function
@@ -52,7 +58,7 @@ Your repository must include:
 
 **Pull request**
 
-Submit your work by opening a pull request from a feature branch (use `week-10-final-project` as the branch name). Your PR description should briefly explain what you built and which API you chose.
+Submit your work by opening a pull request **in your `python-intro-final-project` repo** from a feature branch (use `week-10-final-project` as the branch name). Your PR description should briefly explain what you built and which API you chose.
 
 Your commit history should show incremental progress: at minimum, separate commits for getting the API working, parsing the data, adding the tests, and adding the CLI. Do not submit everything in a single commit.
 
@@ -99,7 +105,10 @@ Open the dropdown box below:
 
 ## Review: The GitHub Cycle
 
-This is your repeatable workflow. For the final project your branch is `week-10-final-project`, so use that branch name in every command below.
+This is your repeatable workflow, with two differences for the final project:
+
+* **Different repo.** Run every command below inside your `python-intro-final-project` folder, not your homework folder. Run `git remote -v` first if you're not sure where you are.
+* **Different branch name.** Your branch is `week-10-final-project`, so use that branch name in every command below.
 
 **Get a clean starting point:**
 
@@ -109,7 +118,7 @@ git pull origin main
 git checkout -b week-10-final-project
 ```
 
-`origin` is your fork. `git pull origin main` syncs your local main with your fork on GitHub; it's normal to see "Already up to date."
+`origin` is your fork of the final project starter repo (`your-username/python-intro-final-project`). `git pull origin main` syncs your local main with your fork on GitHub; it's normal to see "Already up to date."
 
 **Save your progress:**
 
@@ -124,11 +133,11 @@ Repeat `add → commit → push` as often as you like. Committing often gives yo
 
 **Open your pull request:**
 
-On GitHub, open a pull request from `week-10-final-project` into main. Confirm the base repository is your own fork (`your-username/python-intro-homework`), not `Code-the-Dream-School`.
+On GitHub, open a pull request from `week-10-final-project` into main. Confirm the base repository is your own fork of the final project (`your-username/python-intro-final-project`) — not your homework repo, and not `Code-the-Dream-School`.
 
 **Submit your assignment:**
 
-Use the button on the bottom of your lesson page to submit the link to your pull request.
+Use the button on the bottom of your lesson page to submit the link to your pull request. The link should start with `https://github.com/your-username/python-intro-final-project/pull/`. If it says `python-intro-homework`, you're in the wrong repo.
 
 **Close the loop:**
 
@@ -159,15 +168,20 @@ git pull origin main          # bring the merged changes back to your local mach
 ### Required Deliverables/Tasks
 
 This is **Part I of a two-week final project**, submitted from a feature branch named
-`week-10-final-project` with a pull request. `Example — adapt to your own layout`: the
-repo layout is not specified by this assignment — the four required files may sit at
-the repo root, in a `week-10/` folder, or in a project folder of the student's choosing.
+`week-10-final-project` with a pull request. The project lives in its **own repository**
+(the student's fork of `python-intro-final-project`), not in the homework repo used in
+Weeks 1–9. `Example — adapt to your own layout`: the required files normally sit at the
+repo root, as in the starter repo, but may be in a subfolder of the student's choosing.
 Do NOT fail correct work over where the files live; the reviewer cannot see the
 student's filesystem. The branch for this assignment is `week-10-final-project`, not an
 `assignment-10` branch — do not require the earlier weeks' naming. Submission mechanics
 (fork, branch, PR base) and commit history
-are not gradable from the code itself. This repo is cumulative — folders from earlier
-weeks are expected to remain; do not tell the student to remove prior-week work. The
+are not gradable from the code itself. Earlier homework folders are **not** expected in
+this repo. If the submission visibly contains earlier weeks' assignment folders (for
+example `assignment-9/`) or the PR is in a `python-intro-homework` repo, the student has
+likely built the project in their homework repo by mistake: do not fail the code for
+this, but point them to the `python-intro-final-project` starter repo and Step 4 of the
+Planning lesson so they can move their work before Week 11. The
 project assumes the virtual environment and `requirements.txt` habit from Assignment 8;
 the reviewer cannot see a virtual environment, so do not fail its absence.
 

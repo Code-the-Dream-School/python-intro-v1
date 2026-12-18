@@ -230,7 +230,7 @@ Use the REST Countries API to build an interactive command-line tool. This is th
 
 **Fetch URL:**
 ```
-https://api.restcountries.com/countries/v5?response_fields=names.common,capitals,region,population
+https://api.restcountries.com/countries/v5?response_fields=names.common,capitals,region,population&limit=100
 ```
 
 **Sample Response:**
@@ -240,7 +240,7 @@ https://api.restcountries.com/countries/v5?response_fields=names.common,capitals
         "objects": [
             {
                 "names": {
-                    "official": "Republic of Albania"
+                    "common": "Albania"
                 },
                 "capitals": [
                     {
@@ -273,7 +273,7 @@ https://api.restcountries.com/countries/v5?response_fields=names.common,capitals
             },
             {
                 "names": {
-                    "official": "Principality of Andorra"
+                    "common": "Andorra"
                 },
                 "capitals": [
                     {
@@ -309,6 +309,20 @@ https://api.restcountries.com/countries/v5?response_fields=names.common,capitals
 Your program should:
 
 1. Fetch all countries from the API when the script starts. Parse the JSON into a list of dictionaries, each with these keys: `name`, `capital`, `region`, `population`.
+
+> **Getting every country takes more than one request.** The API sends back at most 100 countries per request (25 if you leave out `limit`), and there are about 250 countries. Next to `"objects"`, each response has a `"meta"` dict like `{"total": 249, "count": 100, "limit": 100, "offset": 0, "more": true}`. Add an `offset` parameter to skip the countries you already have, and keep requesting in a `while` loop until `"more"` is `false`:
+>
+> ```python
+> all_countries = []
+> offset = 0
+> more = True
+> while more:
+>     # request the URL above, adding offset to the query string
+>     # add this page's ["data"]["objects"] to all_countries
+>     # read ["data"]["meta"]["more"], and add 100 to offset
+> ```
+>
+> This uses 3 requests each time your script starts, so fetch only once, before the menu loop.
 2. Display a menu in a `while` loop:
 
 ```

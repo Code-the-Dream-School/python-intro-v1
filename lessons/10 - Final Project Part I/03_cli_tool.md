@@ -260,4 +260,4 @@ Before moving on, check these off:
 - [ ] `display_results()` prints output that's readable — not raw dicts
 - [ ] `main()` calls `fetch_data()`, `process_data()`, and `display_results()` in the right order
 
-If all five are true, your Week 10 project is complete. Commit your work and submit your pull request, then head to Week 11.
+If all five are true, your Week 10 project is complete. Commit your work and submit your pull request **in your `python-intro-final-project` repo** (not your homework repo), then head to Week 11.

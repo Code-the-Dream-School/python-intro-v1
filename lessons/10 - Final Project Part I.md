@@ -9,13 +9,23 @@
 
 ---
 
-## Section 1: API Integration — **Objective + Subjective**
+* **Before you start coding, read through the [Final Project Overview](https://github.com/Code-the-Dream-School/python-intro-v1/blob/e806b92ce4fb9fb0341679952fceeb6ee2ae16ee/resources/final-project-overview.md) to understand the full two-week arc, the API options, and the rubric your project will be evaluated against.**
+
+> ⚠️ **Your final project goes in a NEW repository, not your homework repo.**
+>
+> For Weeks 10 and 11, you'll work in your own fork of the [python-intro-final-project](https://github.com/Code-the-Dream-School/python-intro-final-project) starter repo. Do **not** add your project to `python-intro-homework`, and don't create a `week-10` folder there. [Step 4 of Planning Your Project](https://github.com/Code-the-Dream-School/python-intro-v1/blob/main/lessons/10%20-%20Final%20Project%20Part%20I/01_planning.md#step-4--set-up-your-final-project-repository) walks you through the setup.
+>
+> **Quick check:** in your project folder, run `git remote -v`. You should see `python-intro-final-project`. If you see `python-intro-homework`, you're in the wrong repo.
 
 **Objective (hard rule):** The program must actually call the API with `requests` and use live data. Hardcoded/pasted JSON or a canned list fails outright.
 
 **Passing has:** `requests.get(URL)`, `response.raise_for_status()`, and `response.json()`; URL held in a variable (or built from args), not buried inline.
 
 **Failing misses:** no `raise_for_status()` (bad status silently treated as success); URL/params hardcoded inside the call with no clear organization.
+* Explore a public API in the browser and identify the fields I'll use before writing any code.
+* Fetch data from an API, parse the response into a list of dictionaries, and wrap the call in `try/except`.
+* Build a CLI (command-line interface) that accepts user input, applies at least one meaningful interaction, and handles unexpected input without crashing.
+* Write `pytest` tests for the function that transforms my API data, using sample records copied from a real response, without calling the API.
 
 **Note for PokeAPI:** each request returns one Pokémon, so a passing submission must **loop** and make one request per name/ID, appending each result. A single `requests.get` for PokeAPI cannot produce a dataset — flag it.
 
@@ -26,6 +36,7 @@
 **Failing misses:** returns the raw response untouched; crashes on a missing/`null` field via `record["key"]`; or never isolates the record list.
 
 **Response-shape confusion to watch:** REST Countries `v5` returns a dict with the list under `data` → `objects`; Open Library nests records under `docs`; PokeAPI returns one dict per request, so `fetch_data()` builds the list. A common bug is iterating the top-level dict instead of the inner list — check they located the list correctly.
+   Phase 1: fetching data with `requests`; parsing the JSON response into a list of dictionaries; wrapping calls in `try/except`; organizing logic into functions with clear parameters and return values; testing `process_data()` with sample data and `pytest`
 
 ## Section 3: Error Handling — **Subjective**
 

@@ -2,6 +2,8 @@
 
 You already know how to use `requests`, write `try/except` blocks, and organize code into functions. Phase 1 is about putting those pieces together in the context of your own project, with real data.
 
+> **Before you start:** run `git remote -v` in your terminal and make sure you see `python-intro-final-project`. If you see `python-intro-homework`, you're in your old homework repo — go back to [Step 4 of Planning Your Project](01_planning.md#step-4--set-up-your-final-project-repository).
+
 This lesson walks you through each step. **Work through it sequentially**. The most common mistake in a phase like this is writing too much code at once before testing any of it.
 
 ---
@@ -13,23 +15,34 @@ The job of `fetch_data()` is simple: make an HTTP request to your API and return
 Here's the basic pattern:
 
 ```python
+import os
 import requests
 
-API_URL = "https://openlibrary.org/search.json?author=tolkien"  # replace with your URL
+API_URL = "https://api.restcountries.com/countries/v5/region/Europe"  # replace with your URL
+API_KEY = os.environ.get("RESTCOUNTRIES_API_KEY")
 
 def fetch_data():
-    response = requests.get(API_URL)
+    headers = {"Authorization": f"Bearer {API_KEY}"}
+    params = {
+        "response_fields": "names.common,capitals,region,population,area",
+        "limit": 100,
+    }
+    response = requests.get(API_URL, headers=headers, params=params)
     response.raise_for_status()
     return response.json()
 ```
 
-**Three things to notice:**
+> **Not using REST Countries?** Open Library and PokeAPI don't need a key. Leave out `API_KEY`, `headers`, and `params`, and call `requests.get(API_URL)`.
 
-1. **Put the URL in a variable, not directly in the call.** `requests.get(API_URL)` is easier to update and test than `requests.get("https://openlibrary.org/search.json?author=tolkien")` buried inside a call. When you change APIs or update an endpoint, you change one line at the top.
+**Four things to notice:**
 
-2. **`response.raise_for_status()`** checks whether the server returned an error (a 4xx or 5xx status code). If it did, it raises an exception automatically. Without this line, a 404 or 500 response would look like a success — your program would just crash later when it tried to parse the bad response.
+1. **Put the URL in a variable, not directly in the call.** `requests.get(API_URL, ...)` is easier to update and test than a long URL typed inside the call. When you change APIs or update an endpoint, you change one line at the top.
 
-3. **Return the raw response, not a print statement.** `fetch_data()` shouldn't print anything. It should return data that another function can use. Functions that return values are far more flexible than functions that print directly.
+2. **Read the API key from the environment.** This is the same pattern as Assignment 9. The key never appears in your code, so it never ends up on GitHub. If `RESTCOUNTRIES_API_KEY` isn't set in your terminal, the request comes back with a `401` error. `params` lets `requests` build the query string for you: `response_fields` keeps only the fields you list, and `limit=100` asks for up to 100 countries (the default is 25).
+
+3. **`response.raise_for_status()`** checks whether the server returned an error (a 4xx or 5xx status code). If it did, it raises an exception automatically. Without this line, a 404 or 500 response would look like a success — your program would just crash later when it tried to parse the bad response.
+
+4. **Return the raw response, not a print statement.** `fetch_data()` shouldn't print anything. It should return data that another function can use. Functions that return values are far more flexible than functions that print directly.
 
 > **If your API needs a key:** REST Countries does. Read the key from an environment variable and send it in an `Authorization` header, the same way you did in Assignment 9. Never write the key in your code.
 
@@ -51,32 +64,36 @@ Run the program. You should see a large blob of JSON printed to the terminal. Th
 
 The raw response from `fetch_data()` might be:
 
-- **A list directly**: `[{...}, {...}, {...}]` — your PokeAPI `fetch_data()` builds a list like this, with one dict per Pokémon (see the PokeAPI section at the end of this lesson).
-- **A dict with a list inside it**: `{"docs": [{...}, {...}]}` — Open Library returns this, with the list under `"docs"`. REST Countries also returns a dict: the list is under `"data"`, then `"objects"`.
+- **A dict with a list inside it**: the records are under one or more keys. REST Countries puts them at `data["data"]["objects"]`. Open Library puts them at `data["docs"]`.
+- **A list directly**: `[{...}, {...}, {...}]`. This is what you get if your `fetch_data()` builds the list itself, like the PokeAPI and "every country" examples later in this lesson.
 
 Your job in `process_data()` is to pull out the list, then extract just the fields you'll use.
 
-**If the response is already a list:**
+**If the response is a dict with a list inside (REST Countries):**
 
 ```python
-def process_data(records):
+def process_data(data):
+    records = data.get("data", {}).get("objects", [])
     result = []
     for record in records:
+        capitals = record.get("capitals") or []
         result.append({
-            "name": record.get("name", "Unknown"),
-            "height": record.get("height", 0),
-            "weight": record.get("weight", 0),
+            "name": record.get("names", {}).get("common", "Unknown"),
+            "capital": capitals[0].get("name", "N/A") if capitals else "N/A",
+            "population": record.get("population", 0),
+            "region": record.get("region", "Unknown"),
+            "area": record.get("area", {}).get("kilometers", 0),
         })
     return result
 ```
 
-**If the response is a dict with a list inside:**
+A few REST Countries fields are nested: `names` is a dict, `capitals` is a list of dicts (some territories have none), and `area` is a dict with `kilometers` and `miles`. Each `.get()` above supplies a safe default, so one country with a missing field doesn't crash the loop.
+
+**If the response is a dict with a list inside (Open Library):**
 
 ```python
 def process_data(data):
-    if not data:
-        return []  # fetch_data() returned an empty list because the request failed
-    records = data.get("docs", [])  # or "results", depending on your API
+    records = data.get("docs", [])
     result = []
     for record in records:
         result.append({
@@ -149,13 +166,18 @@ Right now, if the network is down or the API returns an error, your program will
 
 ```python
 def fetch_data():
+    headers = {"Authorization": f"Bearer {API_KEY}"}
+    params = {
+        "response_fields": "names.common,capitals,region,population,area",
+        "limit": 100,
+    }
     try:
-        response = requests.get(API_URL)
+        response = requests.get(API_URL, headers=headers, params=params)
         response.raise_for_status()
         return response.json()
     except requests.exceptions.RequestException as e:
         print(f"Error: could not fetch data. {e}")
-        return []
+        return {}
 ```
 
 **A few things to notice:**
@@ -166,7 +188,7 @@ def fetch_data():
 
 - **`requests.exceptions.RequestException`** is the base class for all `requests` errors — timeouts, connection errors, bad status codes raised by `.raise_for_status()`. Catching this one type handles all of them.
 
-> **Tip:** Test your error handling by temporarily changing `API_URL` to something invalid (like `"https://this-does-not-exist.example.com"`). Your program should print the error message and exit gracefully rather than crashing with a traceback.
+> **Tip:** Test your error handling by temporarily changing `API_URL` to something invalid (like `"https://this-does-not-exist.example.com"`). Your program should print the error message and exit gracefully rather than crashing with a traceback. If you're using REST Countries, also try running it in a new terminal where `RESTCOUNTRIES_API_KEY` isn't set: you should see a `401 Unauthorized` error message, not a traceback.
 
 ---
 
@@ -281,12 +303,6 @@ Now remove the `if not data:` check from `process_data()` and run `pytest` again
 
 ```
 FAILED test_main.py::test_failed_fetch - AttributeError: 'list' object has no...
-========================= 1 failed, 3 passed in 0.05s ==========================
-```
-
-The three tests with sample data still pass, because the parsing logic is correct. Only the failure-path test fails. Without this test, you would find this bug only when the network failed during a demo. Put the check back before you continue.
-
-> If `pytest` stops with `OSError: pytest: reading from stdin while output is captured!`, your `main.py` calls `input()` outside a function. Keep all of your program's code inside `main()`, and keep the `if __name__ == "__main__":` block from the starter file. The Week 8 lesson on `pytest` covers this and other common problems.
 
 ---
 

@@ -4,21 +4,25 @@
 
 The most common sticking point in a project like this isn't writing Python, it's figuring out *what* to write. Students who skip straight to code often end up rewriting functions multiple times because they didn't know what shape their data was in.
 
+> ⚠️ **Heads up:** your final project lives in a **new repository**, not your homework repo. You'll set it up in [Step 4](#step-4--set-up-your-final-project-repository) below — don't skip it, and don't add project code to `python-intro-homework`.
+
 ---
 
 ## Step 1 — Choosing Your API
 
-You will work with the same API across both weeks, so pick one that genuinely interests you. Three recommended options are listed below. All are free and return data that works well for this project. Open Library and PokeAPI need no API key. REST Countries needs the free key that you set up in Assignment 9.
+You'll work with the same API across both weeks, so pick one that genuinely interests you. Three recommended options are listed below. All are free and return data that works well for this project. Open Library and PokeAPI need no account; REST Countries needs the free API key you set up in Assignment 9.
 
 ### Option 1 — REST Countries
 
 A database of every country in the world, with data on population, area, region, languages, capital city, and more.
 
-- **Base endpoint:** `https://api.restcountries.com/countries/v5` (send your key in an `Authorization` header, as you did in Assignment 9)
+- **Base endpoint:** `https://api.restcountries.com/countries/v5` (all countries, paged) or `https://api.restcountries.com/countries/v5/region/{region}` (one region, e.g. `Europe`)
+- **API key:** required. Use the same free key and `RESTCOUNTRIES_API_KEY` environment variable from Assignment 9, sent in an `Authorization: Bearer ...` header. The free plan allows 1,000 requests per month.
+- **Note:** The countries are inside the response at `["data"]["objects"]`, not at the top level. Each request returns at most 100 countries on the free plan, and there are about 250 in total, so fetching *every* country takes a few requests. A single region fits in one request.
 - **CLI ideas:** filter countries by region, find the largest or most populous country, compare two countries side by side
 - **Option A:** bar chart of the top 10 countries by population or area
 - **Option B:** export a clean CSV of country names, regions, populations, and areas
-- **Docs:** https://restcountries.com
+- **Docs:** https://restcountries.com/docs/countries
 
 ### Option 2 — Open Library Search
 
@@ -41,7 +45,7 @@ A complete Pokémon database with stats (HP, attack, defense, speed, special att
 - **Option B:** build a list from user input and export each Pokémon's stats to CSV
 - **Docs:** https://pokeapi.co/docs/v2
 
-> **Using a different API:** If you'd like to use an API not listed here, check with your class's Cohort Instructional Leader (CIL) first. It must be free for the number of requests your project makes and return a list of records that can be structured as a list of dictionaries. An API that needs a free API key is fine. Keep the key in an environment variable, the same way you did with REST Countries in Assignment 9, and never commit it.
+> **Using a different API:** If you'd like to use an API not listed here, check with your class's Cohort Instructional Leader (CIL) first. It must be free (a free API key is fine, as long as you keep the key out of your code) and return a list of records that can be structured as a list of dictionaries.
 
 ---
 
@@ -49,7 +53,11 @@ A complete Pokémon database with stats (HP, attack, defense, speed, special att
 
 Before opening VS Code, open your API's base URL directly in a browser tab. You'll see the raw JSON response.
 
-If your API needs a key, such as REST Countries, the browser cannot send it, so you will see an error instead of data. Read the saved response from Assignment 9, `sample_countries.json`, to see the structure. In Phase 1, you will also learn how to save a full response from your own code.
+> **REST Countries:** Every request needs an API key, so the bare base URL returns a `401` error in the browser. To see the response shape without using your monthly requests, open this URL, which uses the API's public demo key:
+>
+> `https://api.restcountries.com/countries/v5?api-key=rc_live_demo&pretty`
+>
+> The demo key always returns one sample country (Canada) with every field, wrapped in the same `data` → `objects` structure a real request uses. It is not real query data, so use it only to learn the shape. Don't put your *own* key in a browser URL, because it gets saved in your browser history.
 
 Spend a few minutes reading it:
 
@@ -85,14 +93,34 @@ Keep this list. In Phase 1, you will write tests for your parsing function, and 
 
 ---
 
-## Step 4 — Set Up the Starter Repository
+## Step 4 — Set Up Your Final Project Repository
 
-Clone the [starter repository](https://github.com/Code-the-Dream-School/python-intro-final-project) and verify your environment before writing any project code.
+> ⚠️ **This project uses a NEW repository.** Your homework repo (`python-intro-homework`) is finished — don't put any final project code there, and don't create a `week-10` folder in it. Everything for Weeks 10 and 11 goes in the new repo you set up below.
+
+1. Go to the [starter repository](https://github.com/Code-the-Dream-School/python-intro-final-project) and click **Fork**. This creates your own copy at `your-username/python-intro-final-project`.
+2. In your terminal, **move out of your homework folder first** (for example, `cd ..` until you're in the folder that *contains* `python-intro-homework`). Cloning inside your homework folder would put one repo inside another.
+3. Clone **your fork** (not the Code the Dream original):
+
+   ```bash
+   git clone https://github.com/your-username/python-intro-final-project.git
+   cd python-intro-final-project
+   ```
+
+4. Confirm you're in the right place:
+
+   ```bash
+   git remote -v
+   ```
+
+   You should see `your-username/python-intro-final-project`. If you see `python-intro-homework` or `Code-the-Dream-School`, stop and redo the steps above (or ask your CIL or a mentor for help).
+5. Open the `python-intro-final-project` folder in VS Code.
+
+From now until the end of the course, every `git` command for your project runs inside this folder.
 
 **Starter repository structure:**
 
 ```
-final-project/
+python-intro-final-project/
 ├── main.py           ← Start here. Function stubs are defined; you write the bodies.
 ├── requirements.txt  ← Add third-party packages here (start with: requests and pytest)
 └── README.md         ← Fill this in as you build. Required for submission.

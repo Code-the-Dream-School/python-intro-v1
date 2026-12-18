@@ -8,7 +8,9 @@
 - Repo must contain `main.py`, `test_main.py` (Week 10 tests plus new extension tests), any other `.py` files, `requirements.txt`, `README.md`, and the track deliverable: a `.png` (Option A) **or** a sample `.csv` (Option B).
 - Extension is built on the Week 10 project — output varies by student's chosen API. Grade on structure and correctness, not exact values.
 
----
+> **Reminder:** keep working in the same `python-intro-final-project` repository and `week-10-final-project` branch you used in Week 10 — not your homework repo. Not sure which repo you're in? Run `git remote -v`; you should see `python-intro-final-project`.
+
+Week 11 has two options. Both take what you built in Week 10 and add a meaningful layer on top. Read this page before you start building, then go to your chosen track's lesson and read it before writing any code.
 
 ## Universal Requirements — apply to BOTH tracks
 

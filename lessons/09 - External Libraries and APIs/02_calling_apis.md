@@ -221,7 +221,7 @@ response = requests.get(url, params=params, headers=headers)
 
 API keys let the server identify your account, enforce rate limits, and charge you if the service isn't free.
 
-**This week you'll use keyless public APIs**. But as you build bigger projects with CTD, you'll encounter APIs that require keys. When you do: **never paste an API key directly into your Python file.** Instead, store them in a .env file at the root of your project and read them with the python-dotenv library. This will be our standard practice in future Python courses.
+**This week you'll use both kinds.** The weather and Agify examples need no key, but the REST Countries API in the next lesson and the assignment does, so you'll sign up for a free key there. Whenever you use a key: **never paste it directly into your Python file.** This week you'll store it in an environment variable and read it with `os.environ.get()`. In future Python courses you'll also learn to keep keys in a `.env` file and read them with the python-dotenv library.
 
 ---
 
